@@ -54,7 +54,7 @@ never edits a roadmap row, task or issue; it reports, and humans decide.
 | Asana | BOB App project | `1204489225205419` |
 | Asana | BOB V2 milestone | `1217949875186079` |
 | Asana | BOB official launch (place and date open) | `1217552489272192` |
-| Jira | BOB project (`BA-*` keys) | via `JiraAPI` |
+| Jira | BOB project (`BA-*` keys), cloudId `17835775-46a2-4e51-989d-809d887c4db5` | via `JiraAPI` |
 
 One database holds both apps. The `Product` field says which (BOB / Curaprox app /
 Shared; empty = BOB). The Curated Treatment Plan Roadmap (`4eeb7d12…`) was merged
