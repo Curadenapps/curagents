@@ -114,7 +114,7 @@ Times are Zurich.
 | Weekdays 08:02, 09:02, 12:02, 17:02 | PC task "Webex courier (Personal)" | outbox posts, then webex-sweep |
 | Weekdays 10:15 | Routine "Agent run log check (Curaden)" | maintenance check (`RUNTIME.md` "Monitoring"), Inbox flags included |
 | Hourly 07:20–19:20 Mon–Fri | Routine "App Support (Curaden)"; Fabian's Routine Mon–Thu | app-support |
-| Mon 07:40 | Routine "Roadmap watch (Curaden)" | roadmap-watch, App Team summary to the outbox |
+| Mon 07:40 | Routine "Roadmap watch (Curaden)" | roadmap-watch, common-chat summary to the outbox |
 | Thu 07:30 | Routine "Bob roadmap jira sync" | Roadmap ← Jira sync |
 | Thu 14:00 | Routine "Team update draft (Curaden)" | announcements, Held outbox row |
 | Fri 10:10 | Routine "Feedback QA report (Curaden)" | feedback-qa, PDF to the outbox when the threshold is met |

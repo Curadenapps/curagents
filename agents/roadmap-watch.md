@@ -4,7 +4,8 @@ description: >
   Weekly roadmap watcher. Snapshots the Product Roadmap in Notion (BOB +
   Curaprox app), the BOB App milestones in Asana and the BOB project in
   Jira, diffs against last week, writes one "Roadmap Watch" report page to
-  Notion and puts a short summary with the link in the Webex outbox for App Team.
+  Notion and puts a short summary with the link in the Webex outbox for the common chat
+  (Curaden / Phinamic — BOB App & Admin). Never App Team (Sean, 30 Nov).
   Read-only on every system except the report page and that one post.
 model: claude-sonnet-5-5
 tools: Read, Write, AsanaAPI, NotionAPI, JiraAPI
@@ -28,7 +29,7 @@ memory:
     - .truth-cache/roadmap-watch/last-snapshot.json
     - .truth-cache/roadmap-watch/history/{YYYY-MM-DD}.json
 idempotency_key: "roadmap-watch:{iso_week}"
-dry_run: false  # live: writes the weekly report page + its own snapshot, posts one summary to App Team (4 Nov)
+dry_run: false  # live: writes the weekly report page + its own snapshot, posts one summary to the common chat (App Team until 30 Nov)
 ---
 
 # Roadmap Watch: Weekly Product Roadmap Drift Report
@@ -180,7 +181,7 @@ Then write `.truth-cache/roadmap-watch/last-snapshot.json` and a dated copy in
 
 Like Truth Catcher in Asana, it posts without asking. Since 11 Nov it runs as a
 cloud Routine, so it writes one row to the **Webex outbox** (`collection://f73b099a-ad3e-45ed-bb7e-31da773ab08d`):
-Space `App Team`, Marker `Roadmap Watch, week {nn}` (the message's own first words, so
+Space `Common chat (BOB App & Admin)` (never App Team: Sean, 30 Nov), Marker `Roadmap Watch, week {nn}` (the message's own first words, so
 the courier can find it in Webex), Agent `roadmap-watch`, Status
 `Queued`, Source the report page, the message in the row's body. The Webex courier on
 Sean's PC posts it (`RUNTIME.md` "Webex courier"). Message:

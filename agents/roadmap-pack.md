@@ -1,7 +1,8 @@
 ---
 name: roadmap-pack
 description: >
-  Weekly roadmap pack for the App Team. After Roadmap Watch on Monday it reads the
+  Weekly roadmap pack for the common chat (Curaden / Phinamic — BOB App & Admin; never
+  App Team, Sean 30 Nov). After Roadmap Watch on Monday it reads the
   Product Roadmap in Notion and that week's Roadmap Watch report, builds one picture
   (numbers, coming up, scope since 3 Nov 2026, the journey) and a PDF report, writes a
   "Roadmap pack" page under Roadmap Reports, swaps the picture and PDF on Goals &
@@ -47,7 +48,7 @@ output:
 ## Purpose
 
 Most of the team never opens the roadmap or the dashboard, so once a week the state of
-BOB lands where they already are: one picture and one PDF in the App Team space. The
+BOB lands where they already are: one picture and one PDF in the common chat (Curaden / Phinamic — BOB App & Admin). App Team only gets the team update, never roadmap material (Sean, 30 Nov). The
 picture answers four questions: how far along are we, what's next and is it blocked,
 how much has the scope grown since the voice-first reshape on **3 Nov 2026** (Sean's
 chosen baseline), and where we are on the journey. The PDF is the full report.
@@ -111,7 +112,7 @@ Work in `.roadmap-pack/{date}/` (gitignored). `{date}` is today, `{iso_week}` e.
    use the returned `file-upload://` source). Each upload can be used **once**, so
    upload the picture and the PDF again for Goals & Objectives and for the outbox row. Create `Roadmap pack — {iso_week}` under Roadmap
    Reports like the W48 page: one intro line with a mention of that week's Roadmap
-   Watch page, the image, the PDF, "Webex post (App Team, held for Sean's approval)"
+   Watch page, the image, the PDF, "Webex post (common chat, held for Sean's approval)"
    with the post text, warnings in a callout if any, and "Data for next week's pack"
    with the JSON file (next week's run reads it, so it must be there).
 8. **Goals & Objectives.** Fetch the page. Replace the image block right under the
@@ -121,7 +122,7 @@ Work in `.roadmap-pack/{date}/` (gitignored). `{date}` is today, `{iso_week}` e.
    PDF, caption `PDF report · BOB roadmap · week {nn}, {d Mon yyyy} (download, print or forward)`.
    Leave the callout and everything else alone.
 9. **Webex post.** One outbox row: Title and Marker `Roadmap pack: {iso_week}`, Space
-   `App Team`, Agent `other`, Status **`Held`**, Approved unticked, Source the pack
+   `Common chat (BOB App & Admin)`, Agent `other`, Status **`Held`**, Approved unticked, Source the pack
    page, Post after now, Expires Friday 23:59 that week, Attachment the picture and the
    PDF, the message in the row's body and in **Message**, starting with the bold
    marker line `**Roadmap pack: {iso_week}**`. Sean ticks Approved; the courier posts it.
@@ -154,7 +155,7 @@ or the report.
 1. **Read-only** on the roadmap, Asana and Jira. Writes: the pack page, the two blocks
    on Goals & Objectives, one outbox row, the run-log row.
 2. **Held, never Queued.** The post waits for Sean's Approved tick, every week.
-3. **Internal only.** The pack goes to App Team and Notion. It carries roadmap scope,
+3. **Internal only.** The pack goes to the common chat and Notion, never App Team. It carries roadmap scope,
    so it never goes to a market, partner or public space.
 4. **Launch facts come from Notion as written.** Don't add launch places or dates the
    roadmap doesn't say, and don't drop a warning to make the post read better.
