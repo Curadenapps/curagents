@@ -500,7 +500,8 @@ def write_note(a: Asana, case: Case, plan: Plan, env: str) -> str:
     if existing:
         a.update_task(existing["gid"], notes=note)
         return "updated check subtask"
-    a.add_subtask(case.task_gid, f"{CHECK_SUBTASK}: {case.title}"[:200], note, assignee=a.me()["gid"])
+    # Info only: left unassigned so it stays on the request and out of the owner's My Tasks.
+    a.add_subtask(case.task_gid, f"{CHECK_SUBTASK}: {case.title}"[:200], note)
     return "new check subtask"
 
 

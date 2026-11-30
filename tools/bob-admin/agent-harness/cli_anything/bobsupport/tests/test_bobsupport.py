@@ -419,7 +419,7 @@ def test_sweep_creates_check_subtask_without_change_subtask(world):
     world.tasks.pop("222")
     run("sweep", "--post")
     new = [t for t in world.tasks.values() if t.get("name", "").startswith("Admin Console check")]
-    assert len(new) == 1 and new[0]["assignee"] == "1196321462158324"
+    assert len(new) == 1 and not new[0].get("assignee")  # info only: stays out of My Tasks
     run("sweep", "--post")
     assert len([t for t in world.tasks.values() if t.get("name", "").startswith("Admin Console check")]) == 1
 
