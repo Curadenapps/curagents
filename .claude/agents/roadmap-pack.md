@@ -1,6 +1,6 @@
 ---
 name: roadmap-pack
-description: Weekly roadmap pack (one picture + PDF report of the BOB roadmap, scope since 3 Nov 2026) for the App Team; Notion pack page, Goals & Objectives picture, held Webex outbox row. Use for 'roadmap pack', 'weekly roadmap pack', 'roadmap picture'.
+description: Weekly roadmap pack (one picture + PDF report of the BOB roadmap, scope since 3 Nov 2026) for the Webex common chat (Curaden / Phinamic), never App Team; Notion pack page, Goals & Objectives picture, held Webex outbox row. Use for 'roadmap pack', 'weekly roadmap pack', 'roadmap picture'.
 model: claude-sonnet-5-5
 ---
 
