@@ -398,7 +398,9 @@ the practices, their emails and what matched. Handle it as a class (a) request w
 these differences:
 
 - **Route: Asana**, always: the reply asks them something, and their answer decides
-  a change in BOB Admin. The invite run adds them once the owner ticks Review.
+  a change in BOB Admin. The invite run adds them once the owner ticks Review, or
+  once a team member answered on the task by hand; the `Email address` in the notes
+  is the address it invites ("Invite run" step 3).
 - **The reply** (voice and sign-off as usual, in the language of their country):
   they registered BOB {twice / n times}, with two different email addresses
   (never write the addresses in the comment); ask which email address they want to
@@ -843,6 +845,11 @@ in to Asana. Each run:
    submitter, and the text doesn't end with the automated sign-off "(automated)") and
    no follower matching the form email. Comments from App Support itself still wait
    for the ticked Review subtask. At most 10 per run in all.
+   **Duplicate sign-up tasks count as form tasks here** (Fabian, 1 Dec 2026, after the
+   1 Dec run skipped four of them): the tasks the practice approval run creates
+   ("Duplicate sign-ups" above, notes ending "created by the practice approval run
+   (bob-admin)") are invited like any form task, both on a ticked Review and on a
+   hand-written team comment. Their `Email address` line is the form email.
 4. **Invite**, one task at a time, in the browser:
    1. Open the form task. If Asana bounces to "Opening link in Asana…", click "open
       this link in your browser".
