@@ -3,7 +3,7 @@
 // Core map characters (content modules register the rest through Legend):
 //   #  solid rock            =  one-way ledge (jump up through, hold down + jump to drop)
 //   ^  hazard (sugar spikes: hurts, then returns you to safe ground)
-//   |  interdental slit: solid, but a Prime dash passes through
+//   | I H  clogged interdental gap, size S / M / L: solid until cleaned with the matching brush (gaps.ts)
 //   P  plaque wall: solid until scrubbed away with the blade (drops shine, can hide a path)
 //   S  rinse fountain (save point)       @  start position for a new game
 //   1-9 door markers. Put them in the edge row or column; walking off that edge uses the nearest one.
