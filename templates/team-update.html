@@ -72,9 +72,11 @@
   .stop .s { font-size: 8pt; color: var(--grey); }
 
   .next-list { columns: 2; column-gap: 8mm; margin: 0; padding-left: 4mm; }
+  .next-list { break-inside: avoid; }
   .next-list li { break-inside: avoid; margin-bottom: 1.5mm; }
 
-  .sources { break-before: page; padding-top: 14mm; }
+  /* Sections flow on rather than forcing a new page, so a few overflow lines never sit alone on a blank page. */
+  .sources { margin-top: 12mm; }
   .sources td, .sources th { font-size: 8pt; }
   .sources a { color: var(--blue); text-decoration: none; word-break: break-all; }
   .muted { color: var(--grey); }
@@ -82,7 +84,8 @@
   footer { position: fixed; bottom: 0; left: 0; right: 0; padding: 0 16mm 8mm; display: flex; justify-content: space-between;
            font-size: 7.5pt; color: var(--grey); }
   footer .bar { position: absolute; left: 16mm; right: 16mm; top: -3mm; border-top: 1px solid var(--light); }
-  .detail { break-before: page; padding-top: 14mm; }
+  .detail { margin-top: 12mm; }
+  .detail .kicker, .detail h2, .detail .intro { break-after: avoid; }
   .detail .kicker { font-family: var(--head); text-transform: uppercase; letter-spacing: .1em; font-size: 8pt; color: var(--grey); margin-bottom: 1mm; }
   .detail h2 { margin-top: 0; font-size: 17pt; }
   .detail h2.sub { margin-top: 9mm; font-size: 13pt; }

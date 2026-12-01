@@ -247,6 +247,11 @@ to `.announcements/{period}-{window_end}.html`, fill it with the same content
 (headline, at-a-glance tiles, Done, In progress, Needs a decision, Milestones,
 Next, Sources on its own page), then
 `powershell -File scripts/render-pdf.ps1 .announcements/{period}-{window_end}.html`.
+Then check the pages (Sean, 1 Dec: no page with a few lines and the rest blank):
+`python -c "import pypdf,sys;[print(i+1,len(p.extract_text())) for i,p in enumerate(pypdf.PdfReader(sys.argv[1]).pages)]" <pdf>`.
+Any page other than the last with under ~800 characters means a section spilled
+over: tighten or trim that section and render again. The template lets sections
+flow on (no forced page breaks), so don't add `break-before: page` back.
 It follows the Curaprox Apps design system (`DESIGN.md` in the Marketing project):
 Corporate Blue, uppercase Futura headings, Info Display Pro copy, one accent
 family (BOB-led = Chartreuse, Curaprox app-led = Cerise, Curaden app-led =
