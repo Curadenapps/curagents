@@ -316,6 +316,9 @@ between sessions and accounts, so more than one copy can fire for the same slot
    `view://4157e8aa-bbb4-813c-a25e-000c3f1f159d` ("Reading Notion"). For every row with
    Status `Queued`, or `Held` with **Approved** ticked, whose **Post after** has passed:
    - **Expires** passed → Status `Dropped`, Courier note "expired".
+   - A `Held` row that was never Approved and whose **Expires** has passed → Status
+     `Dropped`, Courier note "expired, never approved" (W48 roadmap pack sat Held
+     past its expiry, 30 Nov).
    - Otherwise post it with `scripts/webex-post.js` exactly as the skill's Recipe 1
      says: the row's **Space** (IDs in the skill), **Mentions**, **Marker**, the message
      from the row's page body (the **Message** property is only a preview). With an
