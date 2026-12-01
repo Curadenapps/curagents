@@ -104,7 +104,7 @@ personal projects stay on Personal; curagents and its automations move.
 
 | Agent | Where | Started by | Notes |
 |-------|-------|------------|-------|
-| `boom-boom-derek` | Cloud + courier | Claude Routine "Boom Boom Derek (Curaden)" (weekdays 08:20 Zurich); "boom boom" any time | Refreshes Derek's page from Notion, Asana, Jira, Confluence, the WBS and the Webex messages Webex Sweep captured; writes the ping to the Webex outbox (common chat by default). The courier posts it at 09:02 |
+| `boom-boom-derek` | Cloud + courier | Claude Routine "Boom Boom Derek (Curaden)" (weekdays 08:20 Zurich); "boom boom" any time | Refreshes Derek's page from Notion, Asana, Jira, Confluence, the WBS and the Webex messages Webex Sweep captured; writes the ping to the Webex outbox (common chat by default). The courier posts it at 09:02. Backup: the Personal PC task "Boom Boom Derek" (weekdays 08:45) posts today's Queued row at once (built-in browser, Claude in Chrome when signed out) and runs the full agent only if the Routine left no run-log row that day |
 | `announcements` (post) | Courier | Sean ticks **Approved** on the Held outbox row (or says "post it") | The courier posts it on its next run |
 | `announcements` (draft) | Cloud | Claude Routine "Team update draft" (Thu 14:00 Zurich) | Writes the Notion draft and a Held outbox row |
 | `feedback-qa` (report) | Cloud + courier | Claude Routine "Feedback QA report (Curaden)" (Fri 10:10 Zurich); "send QA report" any time | Builds the PDF in the cloud and puts the post with the PDF attached in the outbox; the courier posts it to the QA space |
