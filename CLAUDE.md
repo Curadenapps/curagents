@@ -19,7 +19,10 @@ full system architecture.
 
 ## Skills
 
-The following skills are available and will auto-load based on trigger phrases:
+The following skills are available and will auto-load based on trigger phrases. Each
+`skills/<name>/SKILL.md` is the single source; `.claude/skills/<name>/SKILL.md` is a
+generated wrapper that registers it natively (Skill tool, `/name`, `skills:` in subagents).
+After adding or renaming a skill run `bash scripts/sync-skill-wrappers.sh` (`--check` to verify).
 
 - **`skills/feedback-qa/SKILL.md`** — Feedback QA: Notion inbox → checks → PDF report to the Webex QA space (+ Confluence for full UATs)
 - **`skills/curaden-communications/SKILL.md`** — RevolveNote sync, Jira-Notion BOB sync, Meeting Notes (Webex → Notion). The BOB weekly broadcast moved to `agents/announcements.md`
@@ -30,6 +33,7 @@ The following skills are available and will auto-load based on trigger phrases:
 - **`skills/bob-admin/SKILL.md`** — BOB Admin through the `bob-admin` CLI (`tools/bob-admin/`, CLI-Anything format, built from the platform's OpenAPI spec): reports and exports, users and Super Users, roles, practice approvals and staff, products, news, subsidiaries, partner API tokens, and every API endpoint via `call` (chainable: `--all`, `--fields`, `--ids`, `-`). Test or prod; PC only, on the person's own sign-in; writes need a yes, prod writes locked
 - **`skills/bob-support/SKILL.md`** — App Support requests (Asana board App Tasks, Requests & Feedback) against the Admin Console through the `bob-support` CLI (ships with bob-admin): `inbox`, `check <task>` (read-only facts and plan), `do <task>` (practice rename, address, delete, new temporary password, account email, on the owner's yes, then ticks the change subtask); an hourly read-only sweep on Fabian's PC leaves the facts in Asana. PC only
 - **`skills/bob-qa/SKILL.md`** — QA of the BOB web app (test.bobscore.app) through the `bob-qa` CLI (ships with bob-admin in `tools/bob-admin/`): `qa run smoke` (read-only) and `qa run coach-loop` (QA-TEST patient, temporary-patient score, assign session, score email to the QA inbox, cleanup) with a pass / fail report, plus the calls the coach app makes. Writes on test only, after a yes; Sean's own coach sign-in; PC only
+- **`.claude/skills/unslop/`**: unslop by Damir Sokolovsky (CC BY 4.0, vendored from github.com/heydamir/unslop, `UPSTREAM.md`): audit and fix AI-looking UI (spacing, colour, icons, copy, type, layout, details, visuals, motion). On Curaden screens the Curaprox brand is the direction and unslop the craft; story videos and paid image generation only on Sean's yes. Update with `bash scripts/update-unslop.sh`
 
 Trigger phrases are defined in each SKILL.md frontmatter. Skills load their own reference files as needed.
 
@@ -39,10 +43,12 @@ All agents share a common YAML frontmatter schema (trigger, memory,
 idempotency_key, dry_run, output schema). Each spec's `model:` field sets its tier
 (Haiku 4.5 / Sonnet 5.5 / Opus 5.5). The same agents are registered as Claude Code
 subagents in `.claude/agents/`. Use those to fan out in parallel, following the swarm
-rules in `agents/orchestrator.md` §3a. Load the relevant file for context:
+rules in `agents/orchestrator.md` §3 (swarm system: skills first, the Brief, swarm shapes, saved workflows). Load the relevant file for context:
 
 **Orchestration**
-- [`agents/orchestrator.md`](agents/orchestrator.md) — Master router; entry point for all activity
+- [`agents/orchestrator.md`](agents/orchestrator.md) — Master router and swarm lead; entry point for all activity. §3 is the swarm system: skills first, the Brief every subagent gets, swarm shapes (Scout, Pipeline, Build swarm, Judge panel, Capability loop), verify before done, integrate only on Sean's yes
+- Swarm roles (wrappers only, contracts in orchestrator §3): [`builder`](.claude/agents/builder.md) builds one package in its own worktree, [`verifier`](.claude/agents/verifier.md) checks it read-only, [`skill-smith`](.claude/agents/skill-smith.md) turns procedures, lessons and outside skills into repo skills
+- Saved workflows in `.claude/workflows/` (interactive, on request): `attention-swarm` ("what needs attention"), `build-swarm` ("build swarm: X", "make a skill for X")
 
 **Core governance**
 - [`agents/truth-catcher.md`](agents/truth-catcher.md) — Notion vs Asana alignment on BOB App, plus the App Tasks, Requests & Feedback intake board; comments in Sean's voice, signed Truth Catcher

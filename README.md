@@ -19,7 +19,11 @@ RUNTIME.md         ← Where each agent runs (PC vs cloud), schedules, run log, 
 │       └── references/         ← Procedure-level config (JQL, templates, repo details)
 │
 ├── agents/        ← Agent specs (single source of truth, incl. model tier)
-├── .claude/agents/← Thin Claude Code subagent wrappers → agents/*.md (for parallel swarming)
+├── .claude/agents/← Thin Claude Code subagent wrappers → agents/*.md, with the skills each preloads;
+│                    plus the swarm roles builder, verifier, skill-smith
+├── .claude/skills/← Native skill registration: generated wrappers → skills/*/SKILL.md
+│                    (scripts/sync-skill-wrappers.sh) and vendored skills (unslop)
+├── .claude/workflows/ ← Saved multi-agent workflows: attention-swarm, build-swarm
 │
 ├── src/           ← API integrations (Notion sync, Asana read/write, Figma poll)
 ├── scripts/       ← gate.ts (cheap pre-run change checks), run-agent.sh (headless CI runner),
@@ -128,10 +132,16 @@ scripts and `.claude/agents/` wrappers all use the same tier.
 | Tier | Agents | Why |
 |------|--------|-----|
 | Haiku 4.5 | notion-sync, figma, github, asana-maintenance | Mechanical work: poll, diff, link, route |
-| Sonnet 5.5 | orchestrator, truth-catcher, boom-boom-derek, webex-sweep, roadmap-watch, webflow, meeting-notes, feedback-qa, announcements, market-rollout, app-support, growth | Judgement on structured data |
-| Opus 5.5 | brand-asset, release | Approval gates, clinical claims, releases |
+| Sonnet 5.5 | orchestrator, truth-catcher, boom-boom-derek, webex-sweep, roadmap-watch, webflow, meeting-notes, feedback-qa, announcements, market-rollout, app-support, growth, builder, verifier | Judgement on structured data, building to a Brief |
+| Opus 5.5 | brand-asset, release, skill-smith | Approval gates, clinical claims, releases, skills other agents depend on |
 
-Parallel fan-out rules are in [`agents/orchestrator.md`](agents/orchestrator.md) §3a.
+Swarms follow [`agents/orchestrator.md`](agents/orchestrator.md) §3: **skills** say how
+(single source in `skills/`, registered natively in `.claude/skills/`), **agents** say who
+(role, tier, tools, preloaded `skills:`), **workflows** say in what order
+(`.claude/workflows/`). Every swarm runs Frame → Scout → Plan → Brief → Dispatch →
+Verify → Integrate and learn: builders work in their own worktrees, a verifier checks
+each package against its Brief, nothing is pushed, merged or posted without Sean's yes,
+and lessons become skill updates so the next run starts smarter.
 
 ### Scheduled runs and token budget
 

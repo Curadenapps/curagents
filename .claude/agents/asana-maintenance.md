@@ -6,4 +6,4 @@ disallowedTools: Bash
 ---
 
 Read `dream.md` §2–3, then follow `agents/asana-maintenance.md` exactly. Honour `DRY_RUN` and `SCOPE.md`.
-Return only the result JSON defined in `agents/orchestrator.md` §3, with no raw API output or file dumps.
+Return only the result JSON defined in `agents/orchestrator.md` §3.5 (add `lessons` for anything you had to guess), with no raw API output or file dumps.
