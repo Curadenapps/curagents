@@ -67,15 +67,21 @@ returns exactly that text (its "Source element" says `<article>`).
    across every session (scheduled ones included) and works with the pane hidden,
    so it doesn't depend on the Chrome extension pairing with each session. Open the
    space with `preview_start` and the space URL; `navigate` that tab to reload.
-   **Fallback: Claude in Chrome** (`mcp__claude-in-chrome__*`) only when the
-   built-in browser tools are missing or fail: `tabs_context_mcp`
-   (`createIfEmpty: true`), your own tab, closed when done, never a tab outside your
-   group. Neither reachable → stop and follow the agent's "can't post" rule. The
-   scripts are the same in both.
-2. **Sign-in prompts: stop.** If Webex, `curaden.webex.com` or a recording asks for
-   a sign-in or a password, stop and tell Sean. Never type credentials. In the
-   built-in browser, Sean signs in himself once (Ctrl+Shift+B shows the pane) and it
-   persists; decline optional cookies on the way.
+   **Fallback: Claude in Chrome** (`mcp__claude-in-chrome__*`) when the built-in
+   browser tools are missing or fail, **or when the built-in browser shows the Webex
+   sign-in page** (its Webex session expires every day or two; Sean's Chrome usually
+   stays signed in, and the courier has posted through Chrome on 29 Nov–1 Dec):
+   `tabs_context_mcp` (`createIfEmpty: true`), your own tab, closed when done, never a
+   tab outside your group. In Chrome, Webex can sit on "Welcome to Webex" or
+   "Catching up" for 20–30 s after a navigate: wait (poll in one call, up to about
+   40 s) before reading or posting. Neither browser signed in or reachable → stop and
+   follow the agent's "can't post" rule. The scripts are the same in both.
+2. **Sign-in prompts: never sign in.** Never type credentials or click sign-in,
+   cookie or consent buttons. A Webex sign-in page in the built-in browser means
+   "try Claude in Chrome" (rule 1), not "stop". Stop and tell Sean only when Chrome
+   is signed out too, or when `curaden.webex.com` or a recording asks for a sign-in
+   or password. Sean signs in himself in the built-in browser (Ctrl+Shift+B shows the
+   pane) and it persists for a day or two; decline optional cookies on the way.
 3. **Exact space only.** Open spaces by ID (table below) or by exact name; two
    spaces start with "Curaden / Phinamic". `webex-post.js` refuses any other space.
 4. **Posting follows the agent's own rules** (approval, one message a day, partner
@@ -102,6 +108,8 @@ Curaden / Phinamic segment:
 Common chat segment (Sean's own link, `conv-r` host; opened and posted to on 23 Oct):
 `aHR0cHM6Ly9jb252LXIud2J4Mi5jb20vY29udmVyc2F0aW9uL2FwaS92MS9jb252ZXJzYXRpb25zLzY0NGZkMTUwLWYxZTYtMTFmMC04ODZlLTg3NGE5YWQ2OWUzMg==`.
 Two spaces start with "Curaden / Phinamic", so check the ID, not the name.
+Use these exact segments: the common chat lives on the `conv-r` host, and its
+`conv-a` link lands on `/spaces/navigation-error` (Chrome, 30 Nov).
 If a direct link doesn't open the space, search by exact name in the Messaging
 list (`find` the treeitem), then add the ID's name to this table.
 
@@ -233,9 +241,10 @@ the agent's spec says what may leave Notion.
 | `step: "history"` / "no messages loaded" | The space was still catching up (10–20 s in a background tab) | Reload and repeat |
 | `step: "mention"` | Person not in the space's list | Post without the mention, first name instead |
 | `Quill instance not found` / `transcript data not found` | Webex changed its page | Stop; fix the script, update this skill |
-| Sign-in page or recording password | Session expired or protected recording | Stop and tell Sean |
+| Recording password, or `curaden.webex.com` sign-in | Protected recording or expired site session | Stop and tell Sean |
 | "Claude in Chrome is not connected" / no connected browsers | The extension isn't paired with this session (13 Oct, scheduled run) | Use the built-in browser; it's the default anyway |
-| Built-in browser shows the Webex sign-in page | Its Webex session expired | Stop; Sean signs in once in the pane (Ctrl+Shift+B) |
+| Built-in browser shows the Webex sign-in page | Its Webex session expired | Switch to Claude in Chrome (rule 1) and carry on. Only if Chrome is signed out too: stop, the agent's "can't post" rule, and Sean signs in once in the pane (Ctrl+Shift+B) |
+| `/spaces/navigation-error` | Wrong host in the space link (`conv-a` for a `conv-r` space) | Use the segment from the Spaces table, or open the space by exact name |
 
 ## Agents that use this
 
