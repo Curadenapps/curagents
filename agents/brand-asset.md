@@ -150,6 +150,9 @@ for types outside this list as `⚠️ Taxonomy Warning`.
 | `3D` | 3D Style Frames | PNG, GLTF |
 | `store_screenshot` | App Store Assets | PNG, JPEG |
 | `web_asset` | Website Hero/Banners | WebP, JPEG |
+
+Check `logo`, `typography` and `color` assets against the Curaprox Apps design system
+in `docs/design/` (DESIGN.md, tokens.json / tokens.css, logos/).
 | `template` | Marketing Templates | Figma, PSD, MP4 |
 
 ---

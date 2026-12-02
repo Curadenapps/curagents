@@ -121,6 +121,9 @@ Everything follows `skills/growth/SKILL.md`. Read it before any workflow.
 - **Sean or the partner publishes, sends and spends.** The agent never posts, emails,
   messages a clinic, buys ads, books an event or signs up for a tool. It drafts and
   says who should act.
+- **On brand.** Flyers, partner kits, event packs, post visuals and slides follow the
+  Curaprox Apps design system in `docs/design/` (DESIGN.md, tokens.css, logos): BOB
+  material is Corporate Blue + Chartreuse.
 - **No clinical or efficacy claims** (`dream.md` §2). No diagnosis, treatment,
   "prevents", "reduces bleeding", "better than floss", no score bands as health
   statements. Anything with clinical wording gets **Clinical wording** ticked, Status

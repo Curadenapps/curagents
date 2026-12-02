@@ -24,6 +24,8 @@ memory:
     - dream.md
     - .truth-cache/approvals.json
     - .truth-cache/brand-guidelines.json
+    - docs/design/DESIGN.md
+    - docs/design/tokens.json
     - .truth-cache/webflow-publish-log.json
   write:
     - .truth-cache/webflow-publish-log.json
@@ -94,7 +96,8 @@ On invocation, classify the request:
    - If no legal approval → **post Gate Blocked comment and halt**.
 4. **No claims detected:**
    - Check that the content references only approved brand assets (colors,
-     fonts, logos from `brand-guidelines.json`).
+     fonts, logos from the design system in `docs/design/`: DESIGN.md, tokens.json,
+     logos/; plus `brand-guidelines.json`).
    - If brand compliant → publish.
    - If non-compliant assets found → post Brand Warning and halt.
 

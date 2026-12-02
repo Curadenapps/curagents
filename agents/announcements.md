@@ -252,7 +252,7 @@ Then check the pages (Sean, 1 Dec: no page with a few lines and the rest blank):
 Any page other than the last with under ~800 characters means a section spilled
 over: tighten or trim that section and render again. The template lets sections
 flow on (no forced page breaks), so don't add `break-before: page` back.
-It follows the Curaprox Apps design system (`DESIGN.md` in the Marketing project):
+It follows the Curaprox Apps design system (`docs/design/`: DESIGN.md, tokens.css, logos):
 Corporate Blue, uppercase Futura headings, Info Display Pro copy, one accent
 family (BOB-led = Chartreuse, Curaprox app-led = Cerise, Curaden app-led =
 Cornflower). A Routine can't render the PDF; the local "post it" session does.
