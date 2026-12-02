@@ -42,9 +42,11 @@ and of the specs. What changed, in one PR:
   optional sources are skipped with a line, `partial` only when roadmap or Jira fail.
 - **Run-log check** moved into `agents/orchestrator.md` §6a and now writes its own row
   (before, nothing showed it ran).
-- **Boom Boom leaves Webex** (Sean, 2 Dec): it delivers in Jira, one digest comment a
-  day on a standing BA issue (label `boom-boom`, created by its first run) and short
-  nudges on the team's own tickets; detail stays on the Notion page. The Personal PC
+- **Boom Boom leaves Webex** (Sean, 2 Dec): one digest comment a day on the Boom Boom
+  page in Confluence (Phinamic space, page `237568001`) and short nudges on the team's
+  own Jira tickets; detail stays on the Notion page. The first digest went on Jira
+  BA-350; Sean moved it to Confluence the same day (a digest isn't development work)
+  and BA-350 is closed with a pointer. The Personal PC
   backup task is retired: its prompt only logs `no-op`, and Sean keeps it on (no need to
   switch it off). Khanh's Jira account (`khanh.nq`) confirmed by Sean. Jira access from the Curaden cloud works again (2 Dec: 20 open BA tickets
   read), so item 1 below may be stale.
@@ -138,7 +140,7 @@ Decisions (Sean, 25 Nov):
   doesn't re-escalate it.
 - **Shopify recommendation** (Asana 1219269079724491, Sony Nguyen, due 17 Nov):
   Phinamic should answer. Boom Boom chases it from Thu 26 Nov (noted on its Notion page;
-  in its Jira digest since 2 Dec).
+  in its Confluence digest since 2 Dec).
 - **Fabian** runs the form requests with his own App Support agent (#101: his runs reach
   Notion through the API, once his key is set up). Sean's App Support covers him only
   while his registry row has no runs, and stops by itself after his first run. He also

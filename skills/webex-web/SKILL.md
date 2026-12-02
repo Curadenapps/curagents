@@ -250,7 +250,7 @@ the agent's spec says what may leave Notion.
 
 | Agent | Webex use |
 |-------|-----------|
-| [boom-boom-derek](../../agents/boom-boom-derek.md) | None since 2 Dec 2026: it delivers in Jira and reads only what Webex Sweep captured |
+| [boom-boom-derek](../../agents/boom-boom-derek.md) | None since 2 Dec 2026: it delivers in Confluence and Jira and reads only what Webex Sweep captured |
 | [announcements](../../agents/announcements.md) | Reads meeting summaries; posts the approved update (+ PDF) to App Team |
 | [meeting-notes](../../agents/meeting-notes.md) | Meeting summary, action items and transcript → Notion recap page |
 | [feedback-qa](../../agents/feedback-qa.md) | Queues the QA report (+ PDF) for the QA space in the outbox every Friday 10:10 when the threshold is met |

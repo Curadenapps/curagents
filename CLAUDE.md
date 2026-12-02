@@ -39,7 +39,7 @@ subagents in `.claude/agents/`. Archived specs: `docs/archive/agents/`.
 
 - [`orchestrator`](agents/orchestrator.md): router; agent status and Inbox check-up; daily board moves (§8); the weekday run-log check (§6a)
 - [`truth-catcher`](agents/truth-catcher.md): Notion roadmap vs Asana (BOB App) and the App Tasks intake board; comments signed Truth Catcher
-- [`boom-boom-derek`](agents/boom-boom-derek.md): what the Phinamic team owes; daily Jira digest comment and ticket nudges (no Webex since 2 Dec)
+- [`boom-boom-derek`](agents/boom-boom-derek.md): what the Phinamic team owes; daily digest comment on its Confluence page and Jira ticket nudges (no Webex since 2 Dec)
 - [`app-support`](agents/app-support.md): answers every "App Requests & Feedback" submission (Fabian owns, Sean covers Fridays); setup [`docs/app-support-quickstart.md`](docs/app-support-quickstart.md)
 - [`webex-sweep`](agents/webex-sweep.md): watched Webex spaces and meetings → Inbox log + Asana triage (inside the PC courier)
 - [`meeting-notes`](agents/meeting-notes.md): Webex recap or Yogurt recording ([`docs/yogurt.md`](docs/yogurt.md)) → Notion recap page
