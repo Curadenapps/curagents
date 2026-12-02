@@ -18,8 +18,8 @@ desktop app's **built-in browser** (Claude in Chrome only as a fallback), with t
 scripts below. Posts come from Sean's account with real
 @mentions, every space and meeting he can see is readable, and nothing expires.
 **Bot tokens are not used.** They get culled after a few days, and a bot can't
-read the spaces or meetings. `WEBEX_BOT_TOKEN`, `scripts/send-webex-update.ps1`
-and `scripts/qa-report.mjs webex` are legacy and not part of any routine.
+read the spaces or meetings. `WEBEX_BOT_TOKEN` and `scripts/qa-report.mjs webex`
+are legacy (the old bot poster `send-webex-update.ps1` was deleted 2 Dec) and not part of any routine.
 
 Proven live on 12 Oct 2026: the Boom Boom Derek ping went out with Derek La
 @mentioned while Sean's own Webex tab kept taking the connection back, and the
