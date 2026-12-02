@@ -33,6 +33,8 @@ The following skills are available and will auto-load based on trigger phrases:
 - **`skills/bob-support/SKILL.md`** — App Support requests (Asana board App Tasks, Requests & Feedback) against the Admin Console through the `bob-support` CLI (ships with bob-admin): `inbox`, `check <task>` (read-only facts and plan), `do <task>` (practice rename, address, delete, new temporary password, account email, on the owner's yes, then ticks the change subtask); an hourly read-only sweep on Fabian's PC leaves the facts in Asana. PC only
 - **`skills/bob-qa/SKILL.md`** — QA of the BOB web app (test.bobscore.app) through the `bob-qa` CLI (ships with bob-admin in `tools/bob-admin/`): `qa run smoke` (read-only) and `qa run coach-loop` (QA-TEST patient, temporary-patient score, assign session, score email to the QA inbox, cleanup) with a pass / fail report, plus the calls the coach app makes. Writes on test only, after a yes; Sean's own coach sign-in; PC only
 
+- **`skills/dev-triage/SKILL.md`** — Sort an Asana task into development work for Phinamic (BOB App "In Development", which creates a Jira issue) or internal work; splits mixed tasks into one Jira-ready ticket plus one internal task
+
 Trigger phrases are defined in each SKILL.md frontmatter. Skills load their own reference files as needed.
 
 ## Agents
