@@ -28,7 +28,7 @@ trigger:
     label: Claude Routine "App Support (Fabian)" on Fabian's account, hourly Mon-Thu; every request (BOB included since 18 Nov 2026)
   - type: schedule
     cron: "CRON_TZ=Europe/Zurich 10 9,13,16 * * 1-4"
-    label: Desktop-app scheduled task "App Support invites (Fabian)" on Fabian's PC; adds approved submitters to their task in the Asana web app ("Invite run")
+    label: Desktop-app scheduled task "App Support invites (Fabian)" on Fabian's PC; adds approved submitters to their task through the Asana REST API with ASANA_TOKEN ("Invite run")
   - type: manual
     phrases:
       - "support faq {question}"     # answer a question from the FAQs, for Sean, Fabian or a market
@@ -40,7 +40,7 @@ trigger:
       - "check support requests"
       - "support triage"
       - "reply to {asana task link}"
-      - "invite {asana task link}"   # PC with a browser signed in to Asana: the invite run for one task
+      - "invite {asana task link}"   # PC with ASANA_TOKEN: the invite run for one task
       - "draft a support reply"
       - "post the support replies"   # the owner posts the held replies they've ticked
       - "done on {asana task link}"  # the owner confirms the change is made; closes the loop
@@ -73,7 +73,7 @@ memory:
   write:
     - "asana (through asana-maintenance): reply comments on form submissions the submitter doesn't follow yet; once the owner has added them, one @mention line pointing to it (step 1)"
     - "asana (through asana-maintenance): one 'Review: {title}' subtask per reply for the owner; ticking it is the OK to send"
-    - "asana web app (invite run on Fabian's PC only): invites the submitter of a ticked Review subtask to that one form task, never the project"
+    - "asana REST API with ASANA_TOKEN (invite run on Fabian's PC only): invites the submitter of a ticked Review subtask to that one form task, never the project"
     - "asana (through asana-maintenance): one '{Owner}: change in {system}' subtask per resolved request, assigned to the owner"
     - "asana (through asana-maintenance): section move Backlog/Refinement → Awaiting Feedback after a question; mark complete after the owner confirms"
     - "asana (through asana-maintenance): one dev ticket in BOB App 1204489225205419 per bug or product gap, moved to In Development 1213787653843309 so the Asana-to-Jira sync creates the Jira issue; linked both ways"
@@ -359,7 +359,8 @@ owner can switch it.
 
 The cloud runs never add or invite anyone: no `add_followers`. (The Asana connector
 can't invite someone new anyway: `add_followers` with an email returns "Not a valid
-actor ID", tested 12 and 13 Nov 2026.) Only the invite run on Fabian's PC does: for a
+actor ID", tested 12 and 13 Nov 2026; the invite run uses the REST API with Fabian's
+token instead.) Only the invite run on Fabian's PC does: for a
 Review subtask the owner ticked, and for a form task where a person from the team
 (Fabian, Sean or a colleague) wrote a comment by hand ("Invite run").
 
@@ -820,19 +821,22 @@ on Friday without an assignee and assigned to him on Monday's first run.
 
 ## Invite run (Fabian's PC)
 
-The one part that needs a browser: adding a submitter to their form task, because only
-the Asana web app can invite someone new. It runs as a desktop-app scheduled task on
+Adds a submitter to their form task. Since 2 Dec 2026 it uses the Asana REST API with
+Fabian's personal token (`ASANA_TOKEN`, Windows user variable, the one `bob-support`
+uses), **no browser**: the browser version stopped whenever Asana got signed out
+(app restart, expired session), which happened most weeks. The connector can't do it
+(`add_followers` with an email → "Not a valid actor ID"), but the REST API can in two
+calls (tested 2 Dec 2026 on six tasks). It runs as a desktop-app scheduled task on
 Fabian's PC, "App Support invites (Fabian)", at 09:10, 13:10 and 16:10 Monday to
-Thursday, and on "invite {task link}" in any session on a PC whose browser is signed
-in to Asana. Each run:
+Thursday, and on "invite {task link}" in any session on a PC with `ASANA_TOKEN`. Each run:
 
 1. **Switch.** Read the Agent registry row "App Support (Fabian)" (`RUNTIME.md`, "The
    switch"). If its Account isn't `Fabian`, log `no-op` and stop.
-2. **Browser.** Use Claude in Chrome (Fabian's Chrome, signed in to Asana), or the
-   desktop app's built-in browser if Asana is signed in there. Open
-   `https://app.asana.com`. On a sign-in page: never type credentials. Tell Fabian
-   once (`PushNotification`: "Asana is signed out in Chrome. Sign in, and the next
-   invite run catches up."), log `partial` ("Asana signed out") and stop.
+2. **Token.** Read `ASANA_TOKEN` from the process environment, else from the Windows
+   user scope (`[Environment]::GetEnvironmentVariable("ASANA_TOKEN","User")`). Never
+   print it. Missing, or `GET /users/me` fails: `PushNotification` once ("ASANA_TOKEN
+   missing or expired: run `bob-support setup`, and the next invite run catches up."),
+   log `failed` ("Asana token") and stop.
 3. **Find the approved ones** with the connector: the subtasks of each "App Support:
    needs you" task (search it as in "Scheduled run" step 5), completed in the last 14
    days. An `Invite:` subtask is a standard reply the hourly run already posted and
@@ -850,37 +854,48 @@ in to Asana. Each run:
    ("Duplicate sign-ups" above, notes ending "created by the practice approval run
    (bob-admin)") are invited like any form task, both on a ticked Review and on a
    hand-written team comment. Their `Email address` line is the form email.
-4. **Invite**, one task at a time, in the browser:
-   1. Open the form task. If Asana bounces to "Opening link in Asana…", click "open
-      this link in your browser".
-   2. In the comment box, type the greeting in the request's language ("Hi ",
-      "Hola ", "Hallo "), then `@` and the email exactly as in the form. Wait for
-      "Invite '{email}' via email" and pick it.
-   3. In the Invite box, **untick "Also invite to App Tasks, Requests & Feedback
-      project"** (Asana ticks it by default) and check it reads unchecked before going
-      on. Then Send invitation.
-   4. Finish the line: ", I've answered your request just above. Reply here and I'll
-      see it." in the same language, plus the voice file's sign-off, and post it.
-   5. Check with `get_task` that a follower now matches the email. Comment "Done:
-      sent (invited {date})" on the Review subtask (when there is one).
-   6. **Assign the form task to them**: `update_tasks` with `assignee` set to that
-      follower's gid. If Asana won't assign it, leave the assignee as it is and say so
-      in the run log summary; the invite still counts.
-   For a hand-written team comment there's nothing to type in step 4.2–4.4 beyond the
-   short pointer line: the team member's comment is the answer.
-5. **Anything unexpected** (the invite option doesn't appear, the box looks different,
-   the checkbox won't untick, Asana rejects the address): don't send. Comment "Invite
-   failed: {reason}. Please add them by hand (+ next to the avatars, untick 'Also
-   invite to project')." on the Review subtask, reopen it, and go on with the next.
+4. **Invite**, one task at a time, through `https://app.asana.com/api/1.0` with the
+   header `Authorization: Bearer {token}` (PowerShell `Invoke-RestMethod`; send JSON as
+   UTF-8 bytes so accents survive):
+   1. `POST /workspaces/1171371475355741/addUser` with `{"data":{"user":"{email}"}}`
+      (the email exactly as in the form). It returns the person's user gid; an outside
+      address becomes a workspace guest, and someone already in Asana just comes back.
+      It never adds them to a project.
+   2. `POST /tasks/{form task}/addFollowers` with `{"data":{"followers":["{gid}"]}}`.
+   3. **Assign the form task to them**: `PUT /tasks/{form task}` with
+      `{"data":{"assignee":"{gid}"}}`. If Asana won't assign it, leave the assignee and
+      say so in the run log summary; the invite still counts.
+   4. Post the pointer comment: `POST /tasks/{form task}/stories` with `html_text`
+      `<body>Hi <a data-asana-gid="{gid}"/>, I've answered your request just above.
+      Reply here and I'll see it.\n\n{the same line in the request's language, with the
+      first name from the Name field, when it isn't English}\n\nFabian</body>` (escape
+      `&` as `&amp;`). For a hand-written team comment the same line points to it.
+   5. **Move it to Awaiting Feedback** (Fabian, 2 Dec 2026): `POST
+      /sections/1209694559164450/addTask` with `{"data":{"task":"{form task}"}}`,
+      when the task is in Inbox or Refinement (WIP); any other column stays.
+   6. Check: `GET /tasks/{form task}?opt_fields=followers.email,assignee.gid,memberships.section.name`
+      shows the follower, the assignee and Awaiting Feedback, and the App Tasks board
+      (`1200298616652229`) `project_memberships` don't include their gid. Comment
+      "Done: sent (invited {date})" on the Review subtask (when there is one).
+4b. **Hand back** (Fabian, 2 Dec 2026, a safety net for section 4 "When the submitter
+   answers", which the hourly Routine does): every open form task on the board that is
+   assigned to its requester and whose newest comment is from that requester goes back
+   to Fabian (`PUT /tasks/{gid}` with `assignee` `1196321462158324`), with no comment.
+   The hourly Routine then reads the answer as usual.
+5. **Anything unexpected** (an API error, the address rejected, they turn up as a
+   board member): don't go on with that task. Comment "Invite failed: {reason}. Please
+   add them by hand (+ next to the avatars, untick 'Also invite to project')." on the
+   Review subtask (or tell Fabian in the run summary when there's none), reopen it,
+   and go on with the next.
 6. **Run log.** One row as `RUNTIME.md` describes: Agent `app-support`, Where `PC`,
    Account `Fabian`, Outcome `ok` / `partial` / `failed` / `no-op`, Summary "{n}
-   invited, {m} failed". No names or emails.
+   invited, {k} handed back, {m} failed". No names or emails.
 
 Hard limits: only addresses from the form's `Email address` field, only for a Review
 subtask the owner ticked or a comment a team member wrote by hand, only that one task
 (never the project), never a password or
-sign-in, never more than 10 a run. The browser steps are the ones tested by hand on
-13 Nov 2026.
+sign-in, never more than 10 a run, never print the token. The API steps are the ones
+tested by hand on 2 Dec 2026.
 
 ## Stuck first logins: a new temporary password after 6 days
 

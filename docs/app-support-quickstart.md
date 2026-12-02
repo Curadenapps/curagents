@@ -32,8 +32,9 @@ paste it into the chat; step 5 opens a secure form for it.
    (signed in as you). Notion doesn't go through the connector for you: your Notion
    login is a guest in Sean's workspace, so the connector can't reach it. Your runs
    use a Notion key Sean sends you privately instead ("Notion through the API" below).
-3. **Chrome.** Install the **Claude in Chrome** extension, and in Chrome sign in to
-   Asana (app.asana.com). Leave Chrome open during work hours: the invite run uses it.
+3. **Asana token.** The invite run adds people through the Asana API with your
+   personal token, the Windows variable `ASANA_TOKEN` that `bob-support setup` saves.
+   No browser sign-in needed (since 2 Dec 2026).
 4. **The repo.** In the Code tab, open a new session in any folder and paste:
 
    > Clone https://github.com/Curadenapps/curagents.git into my home folder and
@@ -48,7 +49,7 @@ paste it into the chat; step 5 opens a secure form for it.
    > and prompts given there. Set up Notion as "Notion through the API" says: open
    > the secure credential form so I can paste the Notion key myself, and never show,
    > echo or save it anywhere. Then check that Asana is connected, that the Notion
-   > key can read the Agent registry, and that Chrome is signed in to Asana, and run
+   > key can read the Agent registry, and that `ASANA_TOKEN` works, and run
    > the invite task once as a test. Ask me
    > before you invite anyone in that test. Finish with a short list of what's set up
    > and anything I still need to do.
@@ -180,16 +181,15 @@ to do any of it by hand.
 > Account: Fabian. In my curagents folder run `git fetch origin main`. If the
 > checkout is on `main` and clean, `git pull --ff-only`; otherwise don't merge
 > anything and read every file from `origin/main`. Do the "Invite run" exactly as
-> `agents/app-support.md` describes, using Claude in Chrome (Chrome is signed in to
-> Asana). Live: don't ask me first. Only invite people from a Review subtask I
-> ticked, always untick "Also invite to App Tasks, Requests & Feedback project", and
-> never type a password. For Notion use the REST API with `NOTION_API_KEY` as
+> `agents/app-support.md` describes, through the Asana REST API with my `ASANA_TOKEN`
+> (no browser). Live: don't ask me first. Only invite people from a Review subtask I
+> ticked or a task a team member answered by hand, only to that one task (never the
+> project), and never print the token or type a password. For Notion use the REST API with `NOTION_API_KEY` as
 > `docs/app-support-quickstart.md` "Notion through the API" says, and never print the
 > key. End with one row in the Agent run log (Agent `app-support`, Where PC, Account
 > Fabian).
 
-The PC has to be on, with the Claude desktop app and Chrome open, for the invite run
-to work. If it misses a run, the next one catches up.
+The PC has to be on, with the Claude desktop app open, for the invite run to work. If it misses a run, the next one catches up.
 
 ### 3. Notion through the API
 
