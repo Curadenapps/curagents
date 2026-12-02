@@ -162,6 +162,22 @@ ready; until then "growth pulse" works by hand.
 > Last step, always, also on failure: one row in the Agent run log as `RUNTIME.md`
 > describes (Agent `growth` or `other`, Where Cloud, Account Curaden).
 
+### Rollout watch (Curaden)
+
+Schedule: Mondays 09:40. New 2 Dec (Sean: "get everything to run scheduled"); until it
+exists, "rollout watch" works by hand.
+
+> Account: Curaden. Fetch `Curadenapps/curagents` and read every file from
+> `origin/main` (never merge or push). Check the switch as `RUNTIME.md` describes:
+> find the Agent registry row whose Started by names "Rollout watch (Curaden)"; if its
+> Account isn't Curaden, log `no-op` and stop.
+> Then run "rollout watch" as `agents/market-rollout.md` and
+> `skills/market-rollout/SKILL.md` describe: the "Rollout watch — YYYY-Www" report page
+> under the Market rollout system. Read-only on Asana (no card comments, no board
+> edits). Never send, post, email or grant access.
+> Last step, always, also on failure: one row in the Agent run log as `RUNTIME.md`
+> describes (Agent `other`, Run `rollout-watch …`, Where Cloud, Account Curaden).
+
 ### Orchestrator daily (optional Curaden copy)
 
 The daily orchestrator runs on Fabian's account while Sean is away ("Orchestrator
