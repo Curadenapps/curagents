@@ -32,7 +32,7 @@ change.
 No clinical or efficacy claims without Legal's OK (`dream.md` §2): describe what the
 clinician does and sees, not what happens to the patient's health. Anything that
 crosses the line is ticked **Clinical wording**, goes to `Legal check` and through
-`brand-asset`. When unsure, it crosses the line.
+`skills/brand-check`. When unsure, it crosses the line.
 
 ## CTAs and links
 

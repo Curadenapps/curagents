@@ -5,7 +5,7 @@ description: >
   meetings (AI summary, action items, full transcript, recordings). Load it before
   any Webex step, for "post to Webex", "ping in Webex", "read the space", "what did
   he reply", "meeting summary", "meeting transcript", "Webex recording", "post the
-  update", "send QA report", "boom boom", or whenever an agent spec says Webex.
+  update", "send QA report", or whenever an agent spec says Webex.
   Runs in Webex web on Sean's own sign-in, in the Claude desktop app's built-in
   browser (Claude in Chrome as fallback), with three scripts: webex-post.js,
   webex-read.js, webex-meetings.js. No bot tokens.
@@ -44,7 +44,7 @@ Space, Mentions, Marker, the message in the row's page body (the Message propert
 a preview), Agent, Status `Queued` (or `Held` until Sean ticks **Approved**), optional
 Post after / Expires / Attachment. The **Webex courier** on Sean's PC (Personal
 desktop app, `RUNTIME.md` "Webex courier") posts them with the recipes below and sets
-Posted. Manual runs on the PC ("post it", "boom boom") may post at once the same way.
+Posted. Manual runs on the PC ("post it", "send QA report") may post at once the same way.
 
 ## How to run a script
 
@@ -98,8 +98,8 @@ the base64 of `https://conv-a.wbx2.com/conversation/api/v1/conversations/{id}`.
 
 | Space | ID | Used by |
 |-------|----|---------|
-| Curaden / Phinamic | `136d9ce0-ab41-11f0-85e5-53eb7188e8c6` | boom-boom-derek (Derek-only pings), announcements (tests) |
-| The common chat: "Curaden / Phinamic — BOB App & Admin" (Webex's name; older specs call it the QA space) | `644fd150-f1e6-11f0-886e-874a9ad69e32` | boom-boom-derek (team pings, from 23 Oct), feedback-qa reports |
+| Curaden / Phinamic | `136d9ce0-ab41-11f0-85e5-53eb7188e8c6` | announcements (tests); webex-sweep reads it (Boom Boom left Webex on 2 Dec 2026) |
+| The common chat: "Curaden / Phinamic — BOB App & Admin" (Webex's name; older specs call it the QA space) | `644fd150-f1e6-11f0-886e-874a9ad69e32` | feedback-qa reports, roadmap-watch summary and pack, webex-sweep (reads, "New in Jira" notes). Boom Boom posted here 23 Oct – 2 Dec 2026, now Jira |
 | App Team | `67b0cb50-ee87-11ef-9c93-5b02170b5869` (or by exact name) | announcements only (the team update: weekly, monthly), webex-sweep (reads). Nothing else posts here: no roadmap watch, roadmap pack or reports (Sean, 30 Nov) |
 | App Team - Markets | look up by exact name | announcements (Markets edition, from Dec 2026) |
 
@@ -250,7 +250,7 @@ the agent's spec says what may leave Notion.
 
 | Agent | Webex use |
 |-------|-----------|
-| [boom-boom-derek](../../agents/boom-boom-derek.md) | Cloud run: queues one ping a day in the outbox (common chat by default). A manual "boom boom" on the PC reads the spaces and meetings directly and posts at once |
+| [boom-boom-derek](../../agents/boom-boom-derek.md) | None since 2 Dec 2026: it delivers in Jira and reads only what Webex Sweep captured |
 | [announcements](../../agents/announcements.md) | Reads meeting summaries; posts the approved update (+ PDF) to App Team |
 | [meeting-notes](../../agents/meeting-notes.md) | Meeting summary, action items and transcript → Notion recap page |
 | [feedback-qa](../../agents/feedback-qa.md) | Queues the QA report (+ PDF) for the QA space in the outbox every Friday 10:10 when the threshold is met |

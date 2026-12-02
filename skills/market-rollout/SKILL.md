@@ -37,11 +37,11 @@ The page is the source of truth for that market; the references only hold IDs an
    or in chat. Sean sends them. No Webex posts, no emails, no store or website changes.
 2. **Never touch access.** Don't create accounts, invite users or enter credentials in
    any Admin Console. Write the request for Phinamic (Derek La) and track it.
-3. **Asana through asana-maintenance, after "go".** List proposed tasks first, with the
+3. **Asana after "go", following `skills/asana-writes`.** List proposed tasks first, with the
    parent rollout task and assignee. Default assignee is Sean; Blanca only when Sean
    names her for that task.
 4. **Modules stop at `HQ check`.** Clinical or efficacy wording → tick **Clinical
-   wording**, Status `Legal check`, hand to brand-asset. Never `Ready` without Legal.
+   wording**, Status `Legal check`, hand to `skills/brand-check`. Never `Ready` without Legal.
 5. **Wording.** BOB records and recommends home-care products; it doesn't diagnose or
    propose treatment. Say "home-care plan", not "prescription" (US FDA check).
 6. **Partner-safe.** Market-facing drafts leave out internal commercial detail,
@@ -166,7 +166,7 @@ The page is the source of truth for that market; the references only hold IDs an
    targets.
 3. Draft the follow-up message to the partner in Sean's voice, partner-safe.
 4. List proposed Asana tasks (title, parent rollout task, assignee, due date). Create
-   them through asana-maintenance only after Sean says "go".
+   them (`skills/asana-writes`) only after Sean says "go".
 5. Propose updates to the market page (targets, audiences, requests table) and the
    tracker. Apply tracker updates directly; page text after "update it".
 6. Draft page under the Academy: "{Market} partner session {date}: follow-up".

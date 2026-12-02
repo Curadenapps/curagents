@@ -71,13 +71,13 @@ memory:
     - "notion: Product Roadmap 751b6071283e43e8b1a91054319e0db6, read-only (to answer 'is it planned' without promising dates)"
     - "notion: Curaden Education Hub Markets (collection://ede9f856-c953-4f1b-9eea-caaaa3aee9ce, view mode on view://4157e8aa-bbb4-81a8-ac7d-000ccdcaaf8a) and the Commercial Manager and Local Partners pages it links, read-only, to find the local contact for a requester's country"
   write:
-    - "asana (through asana-maintenance): reply comments on form submissions the submitter doesn't follow yet; once the owner has added them, one @mention line pointing to it (step 1)"
-    - "asana (through asana-maintenance): one 'Review: {title}' subtask per reply for the owner; ticking it is the OK to send"
+    - "asana (following skills/asana-writes): reply comments on form submissions the submitter doesn't follow yet; once the owner has added them, one @mention line pointing to it (step 1)"
+    - "asana (following skills/asana-writes): one 'Review: {title}' subtask per reply for the owner; ticking it is the OK to send"
     - "asana REST API with ASANA_TOKEN (invite run on Fabian's PC only): invites the submitter of a ticked Review subtask to that one form task, never the project"
-    - "asana (through asana-maintenance): one '{Owner}: change in {system}' subtask per resolved request, assigned to the owner"
-    - "asana (through asana-maintenance): section move Backlog/Refinement → Awaiting Feedback after a question; mark complete after the owner confirms"
-    - "asana (through asana-maintenance): one dev ticket in BOB App 1204489225205419 per bug or product gap, moved to In Development 1213787653843309 so the Asana-to-Jira sync creates the Jira issue; linked both ways"
-    - "asana (through asana-maintenance): one standing 'App Support: needs you ({Owner})' task per owner, outside any project, with one subtask per held request (see 'Scheduled run')"
+    - "asana (following skills/asana-writes): one '{Owner}: change in {system}' subtask per resolved request, assigned to the owner"
+    - "asana (following skills/asana-writes): section move Backlog/Refinement → Awaiting Feedback after a question; mark complete after the owner confirms"
+    - "asana (following skills/asana-writes): one dev ticket in BOB App 1204489225205419 per bug or product gap, moved to In Development 1213787653843309 so the Asana-to-Jira sync creates the Jira issue; linked both ways"
+    - "asana (following skills/asana-writes): one standing 'App Support: needs you ({Owner})' task per owner, outside any project, with one subtask per held request (see 'Scheduled run')"
     - "notion: FAQ candidates and voice notes in the body of its own Agent run log row (anonymised); the maintenance session folds them into docs/app-support-faq.md and the owner's voice file by PR"
     - "mail (planned, disabled until IT approves a connector): reply drafts in support@bobscore.com and info@bobscore.com; sent only on the owner's 'send'"
 idempotency_key: "app-support:{task_gid}:{latest_story_gid}"
@@ -111,6 +111,27 @@ output:
 ---
 
 # App Support: answering the people who use the apps
+
+## Scheduled runs: gate first (before reading anything else)
+
+Added 2 Dec 2026 (`RUNTIME.md` rule 6). From 18 Nov to 2 Dec, 117 of 135 runs of
+"App Support (Curaden)" and 54 of 66 of "App Support (Fabian)" found nothing to do,
+and each read this whole spec, `dream.md` and the playbook first. A scheduled run now
+does only these checks, and reads on (the "Scheduled run" section below) only if one
+of them finds work:
+
+1. **The switch** (`RUNTIME.md` "The switch").
+2. **Whose day.** "App Support (Curaden)" on Monday to Thursday, while Fabian's row
+   "App Support (Fabian)" is there and not `Paused`: `no-op` "Fabian's day", stop.
+   (That Routine should fire on Fridays only; this guards the days it still fires.)
+3. **Anything new since this Routine's last run-log row** (one view-mode read of the
+   run log, newest first; Fabian's runs use the API): tasks on App Tasks, Requests &
+   Feedback `1200298616652229` modified since then, or the owner's "App Support: needs
+   you" task and its subtasks modified since then. Neither: one `no-op` row ("gate:
+   nothing new"), stop.
+
+The first run of each day skips check 3 and does the full pass, so a submission an
+earlier run held without replying is still picked up once a day.
 
 ## Purpose
 
@@ -199,36 +220,7 @@ came in.
 
 ## Worked example (10 Nov 2026)
 
-(From when BOB requests were Sean's; since 18 Nov the same steps run in Fabian's name.)
-
-Task `1220394967220814` "Business Address": a dentist in Italy, BOB on iOS, asked "How
-can I change address of my practice?". He's a legacy Coach, so he can't edit practice
-details himself.
-
-- **Class**: support, type `practice-details`, plus a product gap (legacy Coaches can't
-  become Practice Admin or edit practice info).
-- **Reply** (written on the task by Sean's Routine in Sean's voice; Sean checks it on
-  the "Review" subtask, adds the submitter, and the next run @mentions them):
-  > Hi Name, thanks for getting in touch!
-  >
-  > At the moment your account can't edit the practice details, so I'll update the address for you. Could you reply here with the new practice address (street and number, postcode, city and country)?
-  >
-  > Let me know and I'll change it in BOB for you.
-  >
-  > — Sent by Sean's support assistant (automated). Reply here and I'll see it.
-- **When he replies**: a subtask for Sean, "Sean: change in BOB Admin": *BOB Admin →
-  Practices → {practice} → Address: replace with {street and number}, {postcode},
-  {city}, {country}.* Plus the same change as one `bob-admin` line the owner
-  (today Fabian, or Sean when covering) can run on their own PC and sign-in
-  instead (`skills/bob-admin`): `bob-admin --env prod --dry-run practices update
-  {practice id} --street "…" --zip "…" --city "…"` (prod writes need their own
-  unlock; they drop `--dry-run` once it looks right). Every change task gets this
-  line when the change is something `bob-admin` can do.
-- **When Sean marks the subtask done**: a short "All done" reply to the submitter,
-  then the task is marked complete.
-- **The gap**: one dev ticket ("Let legacy Coaches become Practice Admin and edit
-  practice details"), moved to In Development so it reaches Jira, unless an open
-  ticket already covers it.
+In `docs/app-support-reference.md`; read it when a request doesn't fit the steps below.
 
 ## 1. Pick up new submissions
 
@@ -579,7 +571,7 @@ for Sean.
   team", never a date or a yes;
 - make clinical, efficacy or medical claims (`dream.md` §2).
 
-**Posting.** In rich text (`html_text`), through asana-maintenance, from the run's
+**Posting.** In rich text (`html_text`), following `skills/asana-writes`, from the run's
 Asana account: `<body>Hi {first name}, {rest of the voice file's greeting}…</body>`,
 with the sign-off above. A held draft the owner approved for someone already following
 (step 1.2), and the pointer line after the owner adds them (step 1.1), use
@@ -664,7 +656,7 @@ then:
    the expected result, and the form task link. No requester name or email, no patient
    data.
 5. **Create it in BOB App To-Do, attach the screenshots, then move it to In
-   Development** (`1213787653843309`) through asana-maintenance. The Asana rule copies
+   Development** (`1213787653843309`) (`skills/asana-writes` rule 5). The Asana rule copies
    the task's files to Jira ("Attach files from the Asana task", Sean, 18 Nov 2026), but
    only the ones already on the task at the moment of the move; it runs once, and moving
    a task out and back in makes a duplicate Jira issue. The Asana connector can't upload
@@ -732,7 +724,7 @@ A candidate is written **anonymised**: the question in generic words, the answer
 `{first name}` in place of the name, no email, practice, address, phone or patient
 detail, and the task link as the source. The run writes its candidates into the body
 of its own Agent run log row (runs never edit the repo, `RUNTIME.md` rule 2). The
-weekday maintenance session ("Monitoring" in `RUNTIME.md`) folds them into
+weekday run-log check (`agents/orchestrator.md` §6a) folds them into
 `docs/app-support-faq.md` by PR, merging candidates that say the same thing.
 
 **Voice notes.** The same owner replies and corrections also teach the voice. When an
@@ -821,81 +813,8 @@ on Friday without an assignee and assigned to him on Monday's first run.
 
 ## Invite run (Fabian's PC)
 
-Adds a submitter to their form task. Since 2 Dec 2026 it uses the Asana REST API with
-Fabian's personal token (`ASANA_TOKEN`, Windows user variable, the one `bob-support`
-uses), **no browser**: the browser version stopped whenever Asana got signed out
-(app restart, expired session), which happened most weeks. The connector can't do it
-(`add_followers` with an email → "Not a valid actor ID"), but the REST API can in two
-calls (tested 2 Dec 2026 on six tasks). It runs as a desktop-app scheduled task on
-Fabian's PC, "App Support invites (Fabian)", at 09:10, 13:10 and 16:10 Monday to
-Thursday, and on "invite {task link}" in any session on a PC with `ASANA_TOKEN`. Each run:
-
-1. **Switch.** Read the Agent registry row "App Support (Fabian)" (`RUNTIME.md`, "The
-   switch"). If its Account isn't `Fabian`, log `no-op` and stop.
-2. **Token.** Read `ASANA_TOKEN` from the process environment, else from the Windows
-   user scope (`[Environment]::GetEnvironmentVariable("ASANA_TOKEN","User")`). Never
-   print it. Missing, or `GET /users/me` fails: `PushNotification` once ("ASANA_TOKEN
-   missing or expired: run `bob-support setup`, and the next invite run catches up."),
-   log `failed` ("Asana token") and stop.
-3. **Find the approved ones** with the connector: the subtasks of each "App Support:
-   needs you" task (search it as in "Scheduled run" step 5), completed in the last 14
-   days. An `Invite:` subtask is a standard reply the hourly run already posted and
-   completed itself; any other ticked subtask is one the owner approved. Keep those
-   whose notes say `Route: Asana` and that have no comment starting "Done". For each, read the form
-   task link and the email from the subtask notes, and check the form task's
-   `followers.email`: already a follower → skip (the hourly run finishes it).
-   **Also** (Fabian, 26 Nov 2026): open form tasks on the board (not in Done) with a
-   comment written by hand by a team member (any author in the workspace who isn't the
-   submitter, and the text doesn't end with the automated sign-off "(automated)") and
-   no follower matching the form email. Comments from App Support itself still wait
-   for the ticked Review subtask. At most 10 per run in all.
-   **Duplicate sign-up tasks count as form tasks here** (Fabian, 1 Dec 2026, after the
-   1 Dec run skipped four of them): the tasks the practice approval run creates
-   ("Duplicate sign-ups" above, notes ending "created by the practice approval run
-   (bob-admin)") are invited like any form task, both on a ticked Review and on a
-   hand-written team comment. Their `Email address` line is the form email.
-4. **Invite**, one task at a time, through `https://app.asana.com/api/1.0` with the
-   header `Authorization: Bearer {token}` (PowerShell `Invoke-RestMethod`; send JSON as
-   UTF-8 bytes so accents survive):
-   1. `POST /workspaces/1171371475355741/addUser` with `{"data":{"user":"{email}"}}`
-      (the email exactly as in the form). It returns the person's user gid; an outside
-      address becomes a workspace guest, and someone already in Asana just comes back.
-      It never adds them to a project.
-   2. `POST /tasks/{form task}/addFollowers` with `{"data":{"followers":["{gid}"]}}`.
-   3. **Assign the form task to them**: `PUT /tasks/{form task}` with
-      `{"data":{"assignee":"{gid}"}}`. If Asana won't assign it, leave the assignee and
-      say so in the run log summary; the invite still counts.
-   4. Post the pointer comment: `POST /tasks/{form task}/stories` with `html_text`
-      `<body>Hi <a data-asana-gid="{gid}"/>, I've answered your request just above.
-      Reply here and I'll see it.\n\n{the same line in the request's language, with the
-      first name from the Name field, when it isn't English}\n\nFabian</body>` (escape
-      `&` as `&amp;`). For a hand-written team comment the same line points to it.
-   5. **Move it to Awaiting Feedback** (Fabian, 2 Dec 2026): `POST
-      /sections/1209694559164450/addTask` with `{"data":{"task":"{form task}"}}`,
-      when the task is in Inbox or Refinement (WIP); any other column stays.
-   6. Check: `GET /tasks/{form task}?opt_fields=followers.email,assignee.gid,memberships.section.name`
-      shows the follower, the assignee and Awaiting Feedback, and the App Tasks board
-      (`1200298616652229`) `project_memberships` don't include their gid. Comment
-      "Done: sent (invited {date})" on the Review subtask (when there is one).
-4b. **Hand back** (Fabian, 2 Dec 2026, a safety net for section 4 "When the submitter
-   answers", which the hourly Routine does): every open form task on the board that is
-   assigned to its requester and whose newest comment is from that requester goes back
-   to Fabian (`PUT /tasks/{gid}` with `assignee` `1196321462158324`), with no comment.
-   The hourly Routine then reads the answer as usual.
-5. **Anything unexpected** (an API error, the address rejected, they turn up as a
-   board member): don't go on with that task. Comment "Invite failed: {reason}. Please
-   add them by hand (+ next to the avatars, untick 'Also invite to project')." on the
-   Review subtask (or tell Fabian in the run summary when there's none), reopen it,
-   and go on with the next.
-6. **Run log.** One row as `RUNTIME.md` describes: Agent `app-support`, Where `PC`,
-   Account `Fabian`, Outcome `ok` / `partial` / `failed` / `no-op`, Summary "{n}
-   invited, {k} handed back, {m} failed". No names or emails.
-
-Hard limits: only addresses from the form's `Email address` field, only for a Review
-subtask the owner ticked or a comment a team member wrote by hand, only that one task
-(never the project), never a password or
-sign-in, never more than 10 a run, never print the token. The API steps are the ones
-tested by hand on 2 Dec 2026.
+The desktop task "App Support invites (Fabian)" follows `docs/app-support-reference.md`
+"Invite run (Fabian's PC)" exactly. Hourly Routines skip it.
 
 ## Stuck first logins: a new temporary password after 6 days
 
@@ -925,11 +844,7 @@ person's name or email.
 ## One-off corrections for Fabian's next run
 
 Each item is done once by Fabian's Routine (or by Fabian), then removed from this list
-by PR. Task gids only, no names.
-
-None open. (The 26 Nov item for form task `1220684969810477` was dropped on 27 Nov:
-BOB Admin prod does have an active account for that submitter and a temporary
-password went out on 25 Nov, so the 26 Nov reply was right and needs no correction.)
+by PR. Task gids only, no names. None open.
 
 ## What it posts on its own
 
@@ -960,65 +875,15 @@ voice file's "(automated)" sign-off.
 |--------------------------------|-------|
 | The standard replies in step 1 (the Notion Support replies page, nothing about the person's account) | 26 Nov 2026 |
 
-## Mailboxes: info@ / support@bobscore.com and curaden.apps@curaden.ch (planned, not active)
+## Mailboxes (planned, not active)
 
-**Status: disabled.** This needs a mail connector (MCP) for the bobscore.com mailboxes
-that Curaden IT has approved. Until then App Support doesn't read or write email, and a
-mailbox phrase gets the answer "the mail connector isn't approved yet". When IT
-approves one, Sean changes this status line by PR and names the connector here.
-
-What it will do then, with the same rules as the Asana replies:
-
-1. **Read** new threads in **info@bobscore.com** and **support@bobscore.com** (BOB) and
-   **curaden.apps@curaden.ch** (Curaprox app) since the last run. Leave newsletters, auto-replies and delivery notices alone.
-2. **Classify** each one the same way (support, dev, feedback, spam) and pick the owner
-   (Fabian, Sean covering). info@ also gets sales, partnership and press
-   mail: those go to Sean in the summary (leads to market-rollout), with no draft unless
-   he asks.
-3. **Draft** the reply in the same mailbox's Drafts, from the playbook
-   (`docs/app-support-playbook.md`): its facts (section 1), the request type and
-   Sean's call for it (section 2), the matching template (section 3, adapted, never
-   pasted as it is), Notion links one by one and never the internal pages (section 4),
-   and the email voice (section 5). Start "Hey there!" with no sign-off (the Outlook
-   signature adds it). A request no playbook, FAQ or Support reply covers gets no
-   draft: the summary says "no source". It never asks for passwords and never writes
-   patient data; if a sender includes patient data, the summary tells the owner.
-4. **Send** only on the owner's explicit "send" for that draft. Email has no
-   auto-send: "What it posts on its own" covers Asana replies only, until Sean
-   adds an email column by PR.
-5. **Track** anything that needs a change or a dev ticket: propose a task on the App
-   Tasks board with the same fields as the form (owner approves), so one board holds
-   every open request. The subtask, closing and dev hand-off rules above then apply.
-
-Mail stays in the mailbox. Names, addresses and message text never go into Notion,
-Webex, GitHub, run logs or the result JSON; those use thread links only.
-
-### Learning from sent mail
-
-Every email draft teaches the next one, the way owner edits teach the Asana replies.
-This covers the email route's drafts in Review subtasks today and the mailbox drafts
-once mail is connected.
-
-1. **Compare.** For each draft App Support wrote that the owner has since sent
-   (email route: the Review subtask is ticked and the owner pasted what they sent, or
-   the mailbox's Sent folder once connected), compare the sent text with the draft.
-   No change: nothing to learn.
-2. **Record.** For each real change (a fact corrected, a section cut, another template,
-   a shorter line, a link added), write one anonymised `mail_learning` candidate into
-   the run's Agent run log row: request type, what the draft did, what was sent, and
-   the rule in one sentence. A new fact is also an FAQ candidate; a voice habit is a
-   voice note.
-3. **Fold in.** The weekday maintenance session adds candidates to section 8 of
-   `docs/app-support-playbook.md` by PR. The same correction twice rewrites the rule
-   in sections 1–5 instead; a request type that comes in three times and isn't in
-   section 2 gets its own entry. A change to a reply the team copies by hand also goes
-   to the Notion Support replies page, so both stay word for word the same.
-4. **Wins.** Sean's direct edits to the playbook, or "support playbook: …" in a
-   session, beat learned entries. A clash with a product FAQ goes to Sean.
+Not active until IT approves a mail connector. The plan, and learning from sent mail,
+are in `docs/app-support-reference.md` "Mailboxes"; read it only once the mailboxes
+are live.
 
 ## Rules
 
-- **Asana writes only through asana-maintenance**, from the run's account. One reply per
+- **Asana writes follow `skills/asana-writes`**, from the run's account. One reply per
   new event (`idempotency_key`); never two replies to the same story.
 - **Personal data stays in Asana.** The submitter's name and email are read to reply and
   to find their follower. They never go into Notion, Webex, GitHub, run logs, the

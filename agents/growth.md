@@ -58,7 +58,7 @@ output:
     summary: string
     for_sean: "array of next actions only Sean can take (publish, send, approve, spend)"
     for_partner: "array of actions for a market partner, with the market"
-    handoffs: "array of {agent, what} for market-rollout, webflow, brand-asset"
+    handoffs: "array of {agent, what} for market-rollout, brand-check"
 ---
 
 # Growth: getting clinics on BOB
@@ -106,7 +106,7 @@ Everything follows `skills/growth/SKILL.md`. Read it before any workflow.
 | "draft post {topic}" | One post in Sean's voice (`my-writing-style`), plus a short partner version | One Content calendar row (Draft) |
 | "partner kit {market}" | Clinic invite email, short message (WhatsApp/LinkedIn), flyer and QR copy pointing at the registration form, a 2-minute pitch script, the 48-hour call script | Draft page under BOB Growth; calendar rows per item |
 | "event prep {event}" | Goal and target sign-ups, booth or talk plan, demo script (anonymous session), QR to register, lead sheet columns, follow-up sequence (day 1, 3, 7) | Draft page; experiment row |
-| "website check" | Reads the BOB pages in EN/DE/IT and Webflow analytics/AEO: can a clinic understand BOB and register in two clicks, in its language? Lists fixes | Draft page; fixes go to the `webflow` agent only after Sean says go |
+| "website check" | Reads the BOB pages in EN/DE/IT and Webflow analytics/AEO: can a clinic understand BOB and register in two clicks, in its language? Lists fixes | Draft page; fixes go through `skills/brand-check` (Webflow gate) only after Sean says go |
 | "store listing check" | App Store and Google Play: name, subtitle, keywords, screenshots, description per language | Draft page with the proposed text |
 | "follow up sign-ups {market}" | On the PC: registered or approved clinics with no first BOB yet (`bob-admin`, read-only), as a call list for the partner (48-hour rule in Launch KPIs) | Chat only; the list goes to `market-rollout` for the partner, never into Notion with personal data |
 | "new experiment {idea}" | Turns an idea into a row: hypothesis, channel, funnel step, metric and target, owner, cost, dates | Experiment row (Idea) |
@@ -127,14 +127,14 @@ Everything follows `skills/growth/SKILL.md`. Read it before any workflow.
 - **No clinical or efficacy claims** (`dream.md` §2). No diagnosis, treatment,
   "prevents", "reduces bleeding", "better than floss", no score bands as health
   statements. Anything with clinical wording gets **Clinical wording** ticked, Status
-  `Legal check`, and goes through `brand-asset`; it is never `Ready` without
+  `Legal check`, and goes through `skills/brand-check`; it is never `Ready` without
   `legal_approved: true`. Say "home-care plan", not "prescription".
 - **B2B only, and only consented contacts.** We reach dental professionals through
   channels that already have consent: the partner's own customer lists, iTOP
   alumni, event sign-ups, people who contacted us, Sean's network. No bought lists,
   no scraping, no cold email to people we have no relationship with, no patient data.
-- **Website changes go through `webflow`**, after Sean says go, with its claims gate.
-- **Asana only through `asana-maintenance`**, and only after Sean says go. Experiments
+- **Website changes go through `skills/brand-check`** (Webflow gate), after Sean says go.
+- **Asana only after Sean says go**, following `skills/asana-writes`. Experiments
   live in Notion, not Asana.
 - **Language.** Drafts in English; the row lists the languages a market needs and who
   translates (partner or Sean). No machine translation is marked `Ready`.

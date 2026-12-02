@@ -1,6 +1,6 @@
 # tools/roadmap-pack
 
-The build behind `agents/roadmap-pack.md`: the weekly BOB roadmap picture and PDF.
+The build behind `skills/roadmap-pack/SKILL.md`: the weekly BOB roadmap picture and PDF.
 
 - `roadmap_pack.py`: the whole build, Python 3 standard library only. `all` = `data` →
   `build` → `render`. Usage at the top of the file.
