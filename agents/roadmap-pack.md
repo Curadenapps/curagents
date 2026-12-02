@@ -68,7 +68,8 @@ doesn't repeat its work. Notion is the roadmap of record: the pack never edits a
 | Build tool | `tools/roadmap-pack/roadmap_pack.py` (Python 3 standard library + headless Chromium) |
 
 The brand fonts are licensed, so they live in the build-files page in Notion and never
-in Git. Don't rename, move or delete that page or its file.
+in Git. Don't rename, move or delete that page or its file. Colours, type sizes and
+logos follow the Curaprox Apps design system in `docs/design/` (DESIGN.md, tokens.css).
 
 ## Steps
 

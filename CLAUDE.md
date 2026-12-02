@@ -17,6 +17,8 @@ Read [`dream.md`](dream.md) FIRST — it is the shared ambient context for all a
 replaces the need to load sibling agent specs. Then read [`README.md`](README.md) for the
 full system architecture.
 
+The Curaprox Apps design system (DESIGN.md, tokens.json / tokens.css, site logos) is in [`docs/design/`](docs/design/): use it for anything visual.
+
 ## Skills
 
 The following skills are available and will auto-load based on trigger phrases:

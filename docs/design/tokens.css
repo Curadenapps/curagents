@@ -1,0 +1,85 @@
+/* Curaprox Apps design tokens. Same values as tokens.json, taken from DESIGN.md.
+   Futura LT Pro and Info Display Pro are licensed and not in this repo: the
+   fallbacks in each stack apply unless a page loads the real fonts itself. */
+:root {
+  /* Primary */
+  --cp-corporate-blue: #003DA5;
+  --cp-white: #FFFFFF;
+  --cp-light-grey: #EDEDED;
+  --cp-grey: #706F6F;
+  --cp-ink: #04090B;
+
+  /* Accents: one family per composition. Turbo and Chartreuse never as text. */
+  --cp-flush-orange: #FF8200;
+  --cp-turbo: #FCE300;
+  --cp-chartreuse: #C4D600;
+  --cp-chartreuse-light: #EFF3CF;
+  --cp-cornflower: #8BB8E8;
+  --cp-cornflower-medium: #87A5CF;
+  --cp-cornflower-bold: #5B96CF;
+  --cp-persian-pink: #F277C6;
+  --cp-persian-pink-light: #F7DFE7;
+  --cp-cerise: #E31C79;
+
+  /* iTOP sub-brand (accent family = Cerise) */
+  --cp-itop-light-grey: #F4F6FC;
+  --cp-itop-cerise-tint: #F7DFE7;
+  --cp-blue-80: #3364B7;
+  --cp-blue-60: #668BC9;
+  --cp-blue-40: #99B1DB;
+  --cp-blue-20: #CCD8ED;
+
+  /* Themes */
+  --cp-bg-light: #FFFFFF;
+  --cp-bg-dark: #04090B;
+
+  /* Font families */
+  --cp-font-heading: "Futura LT Pro", Futura, "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+  --cp-font-body: "Info Display Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cp-font-tagline: Mulish, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Font weights */
+  --cp-weight-book-futura: 400;
+  --cp-weight-book-info-display: 450;
+  --cp-weight-semibold: 600;
+  --cp-weight-bold: 700;
+
+  /* Font sizes: desktop / mobile */
+  --cp-h1: 56px;  --cp-h1-mobile: 40px;
+  --cp-h2: 48px;  --cp-h2-mobile: 36px;
+  --cp-h3: 40px;  --cp-h3-mobile: 32px;
+  --cp-h4: 32px;  --cp-h4-mobile: 24px;
+  --cp-h5: 24px;  --cp-h5-mobile: 20px;
+  --cp-h6: 20px;  --cp-h6-mobile: 18px;
+  --cp-tagline: 16px;
+  --cp-text-large: 20px;
+  --cp-text-medium: 18px;
+  --cp-text-regular: 16px;
+  --cp-text-small: 14px;
+  --cp-text-tiny: 12px;
+
+  /* Line heights */
+  --cp-lh-h1-h3: 1.2;
+  --cp-lh-h4: 1.3;
+  --cp-lh-h5-h6: 1.4;
+  --cp-lh-text: 1.5;
+
+  /* Letter spacing */
+  --cp-ls-h1-h3: 1px;
+  --cp-ls-h6: -1px;
+  --cp-ls-text: 1.1px; /* Text Large, Regular, Small */
+
+  /* Spacing and layout */
+  --cp-artboard-desktop: 1440px;
+  --cp-container: 1312px;
+  --cp-page-margin-desktop: 64px;
+  --cp-email-max-width: 600px;
+  --cp-tap-target-min: 44px;
+
+  /* Radius and borders */
+  --cp-radius-pill: 999px;
+  --cp-radius-textarea: 12px;
+  --cp-border-width: 1px;
+  --cp-border-light: #04090B;
+  --cp-border-dark: #FFFFFF;
+}
