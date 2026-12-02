@@ -18,7 +18,7 @@ The brand fonts are licensed, so no font files live in this repo.
 - **Info Display Pro** (Book 450, Bold 700): body, UI and H6. Fallbacks: Helvetica Neue, Helvetica, Arial, sans-serif.
 - **Mulish** SemiBold 600: taglines (Google Fonts, free).
 
-The roadmap pack keeps its own font copies on its Notion build-files page (see `agents/roadmap-pack.md`).
+The roadmap pack keeps its own font copies on its Notion build-files page (see `skills/roadmap-pack/SKILL.md`).
 
 ## Logos
 

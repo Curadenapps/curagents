@@ -1,4 +1,4 @@
-# Handoff: state of curagents (5 Nov 2026, latest section 25 Nov)
+# Handoff: state of curagents (latest section 2 Dec 2026)
 
 Read this after `CLAUDE.md`, `RUNTIME.md` and `dream.md` when you pick up maintenance
 in a new session. Update it (or delete the lines that are done) by PR whenever you
@@ -6,6 +6,36 @@ finish one of the items, so the next session starts from the truth.
 
 
 Older sections (6–23 Nov and the 5 Nov "Where things stand") are in `docs/archive/handoff-history.md`.
+
+## 2 Dec: audit, 19 agents → 11, cheaper scheduled runs
+
+An audit of the run log (18 Nov – 2 Dec, 301 runs: 0 failed, 15 partial, 66% `no-op`)
+and of the specs. What changed, in one PR:
+
+- **Agents 19 → 11.** asana-maintenance → `skills/asana-writes` (it sat in dry run and
+  cloud Routines couldn't call it; every writer now follows the skill). brand-asset +
+  webflow → `skills/brand-check`; release → `skills/release`. notion-sync, figma and
+  github retired with `.truth-cache/` syncing, the GitHub Actions workflows (last ran
+  Oct / Apr, failing), `scripts/gate.ts`, `scripts/run-agent.sh` and unused `src/`
+  clients. Old specs in `docs/archive/agents/`.
+- **One Monday roadmap run.** `agents/roadmap-watch.md` now does the Jira → roadmap
+  sync (was Thu), the drift report and the pack (`skills/roadmap-pack`). Two outbox rows
+  as before (summary Queued, pack Held). The cause of the two partial Mondays (GitHub
+  escalations and the Launch KPIs page had no source a cloud run could read) is fixed:
+  optional sources are skipped with a line, `partial` only when roadmap or Jira fail.
+- **Run-log check** moved into `agents/orchestrator.md` §6a and now writes its own row
+  (before, nothing showed it ran).
+- **Switch:** a scheduled prompt that names no account now stops instead of running
+  (the Personal "Boom Boom Derek" PC task double-posted on 27 Nov this way).
+- **Fewer tokens per run:** App Support gate first (only that section is read on a
+  quiet hour; `RUNTIME.md` rule 6), rarely used App Support sections moved to
+  `docs/app-support-reference.md`, the courier steps to `docs/webex-courier.md`,
+  `CLAUDE.md` 9.7 → 4.2 KB, `RUNTIME.md` 315 → ~200 lines, orchestrator §3 swarm detail
+  to `skills/swarm`.
+- **Swarm system (PR #134), slimmed:** kept the loop, the Brief, the shapes, native
+  skill wrappers and the two saved workflows; builder, verifier and skill-smith are
+  roles in `skills/swarm` run as general-purpose subagents, not agent files. unslop
+  went to its own PR. To do: first live `build-swarm` run on a small package.
 
 ## 26 Nov: orchestrator runs daily, automatic practice approval, duplicate sign-ups
 
@@ -117,6 +147,19 @@ Courier and Boom Boom should run on their own. Open on the Personal PC:
 
 ## Needs Sean (he can't be done by an agent)
 
+0. **From the 2 Dec audit** (each a minute in the app):
+   - "App Support (Curaden)" Routine: schedule to Fridays only, cron `50 6-18 * * 5`
+     (UTC), and paste the new prompt from `docs/curaden-routines.md`. It still fires
+     every weekday: 117 of its 135 runs were `no-op`.
+   - Personal desktop app: delete the scheduled task "Boom Boom Derek" (double post on
+     27 Nov; it now stops on its own, but it still fires).
+   - Curaden Routines: delete "Roadmap pack (Curaden)" and "Roadmap ← Jira sync
+     (Curaden)", set their registry rows to `Paused`, and paste the new "Roadmap watch
+     (Curaden)" prompt. Paste the updated "Agent run log check (Curaden)" prompt.
+   - Fabian: sign in to Asana (or connect Claude in Chrome) on his PC (the invite run
+     was signed out 4 times, 30 Nov – 2 Dec), and set `BOB_ADMIN_AUTO_APPROVE=1` as a
+     Windows user variable (2 Dec practice approvals ran as a dry run).
+
 1. **Reconnect Atlassian** with the curaden-apps account that can see Jira project
    BA. The current login sees no projects: the 5 Nov Jira sync failed ("project = BA
    returned 0 issues") and BA-12 / BA-263 couldn't be closed.
@@ -145,16 +188,16 @@ Courier and Boom Boom should run on their own. Open on the Personal PC:
 
 ## Agent refinements to do (maintenance session)
 
+Reset 2 Dec 2026 (the mid-November table is in git history; its items were done or
+overtaken by the migration).
+
 | # | What | Why | Where |
 |---|------|-----|-------|
-| 1 | **App Support** is replaced by the 10 Nov spec (#58) and made autonomous by #59: answers on its own hourly 07:20–19:20 weekdays (Routine `trig_01NzNgUy17FxJiHFc8otT4oS`, Curaden), learns into `docs/app-support-faq.md`, sends bugs and gaps to Jira via In Development. Close PR #53 once #58 merges. Then: check the first live runs in the run log, write `skills/dev-triage/SKILL.md` (the spec inlines its rules until then), and walk Fabian through `docs/app-support-quickstart.md`. **13 Nov:** Sean put a check back in ("we need to validate"): App Support writes every reply on the task, where only the team sees it, and holds a `Review` subtask; the owner edits it if needed and adds the submitter (untick "Also invite to project") to send it, and the next run @mentions them. It never invites or adds followers itself (the connector can't invite new guests anyway). **18 Nov:** each reply now picks a route: one-off answers go by email (the owner sends the ready email from Outlook), anything that needs an answer back stays on the Asana route; runs log whether submitters reply by email or in Asana (`replies_in`) to see if the Asana route works for people who don't log in. **18 Nov:** Fabian owns every request, BOB included, and deploys it on his side (Sean: "I cannot handle this many agents"): his Routine plus a PC task "App Support invites (Fabian)" that adds requesters once he ticks their Review subtask (Claude in Chrome). Sean's Routine only covers Fridays and outages. Setup is one prompt in `docs/app-support-quickstart.md`. Open: does Fabian have BOB Admin access (else BOB Admin change subtasks go back to Sean)? It also researches the board history, Jira BA and Notion before replying, and learns from owner replies. Mail (support@ / info@bobscore.com) waits for IT to approve a mail connector: then fill in the spec's "Mailboxes" status line | #53's email-draft model was superseded by Sean's 10 Nov brief | `agents/app-support.md`, `skills/dev-triage/` |
-| 3 | Webex sign-out keeps happening even with a keep-alive. After the PC task is updated, check a week of `webex-keepalive` rows: if it still drops daily, make Claude in Chrome an accepted fallback for scheduled runs (not an error) and say so in the skill | Built-in browser signed out most days; Chrome fallback did the work | `skills/webex-web/SKILL.md`, `RUNTIME.md` |
-| 4 | Webex Sweep triage moved to Asana (12 Nov): Sean adds the section **Webex inbox** on the BOB App board once (no API tool creates sections). Until then the sweep files triage tasks in Backlog with a `[Webex] ` prefix and says so in its run-log row. After the first run, check that the open WX rows became a few merged tasks, not twenty | Sean: review in Asana, fewer items, Webex only for Jira tickets | `agents/webex-sweep.md` |
-| 5 | Run-log rows from Truth Catcher say Account `unknown`: the Personal routine prompt names no account. Fixed by the Curaden prompt; no action on Personal (its prompt can only be edited from its own session) | Monitoring | `docs/curaden-routines.md` |
-| 6 | The Personal "Agent run log check" prompt only expects Truth Catcher and Boom Boom, so it won't flag missed Webex Sweep / team update / Jira sync runs. Fixed by the Curaden version (reads the registry) | Monitoring gap until migration | `docs/curaden-routines.md` |
-| 7 | Sean's PC checkout of curagents isn't on `main` (Boom Boom logs it daily). Runs read `origin/main` so it's safe; tidy it when on the PC | Noise in run logs | PC |
-| 8 | market-rollout's 30 Oct run edited `skills/market-rollout/references/markets.md` in a local worktree, not committed. Check it's in #51 or redo it | Possible lost Italy edits | `skills/market-rollout/references/markets.md` |
-| 9 | Team update draft hasn't run since the Routine went missing; the Markets edition now also needs the launch KPIs from market-rollout. First Curaden run: check the draft picks them up | New dependency (#54) | `agents/announcements.md` |
+| 1 | After Sean deletes the retired Routines (Roadmap pack, Roadmap ← Jira sync), delete the stub `agents/roadmap-pack.md` and the "Jira sync steps" pointer | They exist only so old Routines log `no-op` | `agents/roadmap-pack.md`, `docs/curaden-routines.md` |
+| 2 | Check a week of App Support rows: the gate should end most quiet hours with "gate: nothing new" after reading one section, and nothing should be missed (the first run of the day does a full pass) | New gate, 2 Dec | `agents/app-support.md` |
+| 3 | First Monday roadmap run (7 Dec): sync counts, report and pack all in one row; no `partial` from GitHub or KPIs | Merged run, 2 Dec | `agents/roadmap-watch.md` |
+| 4 | Courier: only about 17 of 44 slots logged 18 Nov – 2 Dec, the 17:02 slot mostly missing (PC off or app closed). If that holds, drop the 17:02 slot | Missed runs | `docs/webex-courier.md`, PC task |
+| 5 | Truth Catcher and the courier could use the same gate as App Support (8 of 20 Truth Catcher runs were `no-op`) | Tokens | `agents/truth-catcher.md`, `docs/webex-courier.md` |
 
 ## Useful IDs
 

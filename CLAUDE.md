@@ -21,70 +21,46 @@ The Curaprox Apps design system (DESIGN.md, tokens.json / tokens.css, site logos
 
 ## Skills
 
-The following skills are available and will auto-load based on trigger phrases:
+Each `skills/<name>/SKILL.md` is the single source; `.claude/skills/<name>/SKILL.md` is a
+generated wrapper that registers it natively (Skill tool, `/name`, `skills:` in
+subagents), so its description and trigger phrases are already listed in every
+session. After adding or renaming a skill run `bash scripts/sync-skill-wrappers.sh`
+(`--check` to verify).
 
-- **`skills/feedback-qa/SKILL.md`** — Feedback QA: Notion inbox → checks → PDF report to the Webex QA space (+ Confluence for full UATs)
-- **`skills/curaden-communications/SKILL.md`** — RevolveNote sync, Jira-Notion BOB sync, Meeting Notes (Webex → Notion). The BOB weekly broadcast moved to `agents/announcements.md`
-- **`skills/market-rollout/SKILL.md`** — Market rollout (UAE Apr 2027 and Switzerland, the main market, May 2027; then Slovenia, South Africa, USA, Japan; Italy parked; board BOB Market Rollouts): audiences, onboarding plans, Admin Console super users, training modules, partner prep and follow-ups. Drafts and tracks in Notion; Sean sends, approves and grants
-- **`skills/growth/SKILL.md`**: User acquisition for BOB since marketing stopped supporting it (25 Nov 2026). Plans per market, content calendar and posts in Sean's voice, partner kits, event packs, website and store checks, experiments, weekly pulse and monthly funnel review. Drafts in Notion (BOB Growth); Sean or the partner publishes
-- **`skills/webex-web/SKILL.md`** — The only way to work in Webex: post (with @mentions, files), read spaces, read meetings (AI summary, action items, transcript, recording). Webex web on Sean's sign-in in the Claude desktop app's built-in browser (Claude in Chrome as fallback); no bot tokens. Load it before any Webex step
-
-- **`skills/bob-admin/SKILL.md`** — BOB Admin through the `bob-admin` CLI (`tools/bob-admin/`, CLI-Anything format, built from the platform's OpenAPI spec): reports and exports, users and Super Users, roles, practice approvals and staff, products, news, subsidiaries, partner API tokens, and every API endpoint via `call` (chainable: `--all`, `--fields`, `--ids`, `-`). Test or prod; PC only, on the person's own sign-in; writes need a yes, prod writes locked
-- **`skills/bob-support/SKILL.md`** — App Support requests (Asana board App Tasks, Requests & Feedback) against the Admin Console through the `bob-support` CLI (ships with bob-admin): `inbox`, `check <task>` (read-only facts and plan), `do <task>` (practice rename, address, delete, new temporary password, account email, on the owner's yes, then ticks the change subtask); an hourly read-only sweep on Fabian's PC leaves the facts in Asana. PC only
-- **`skills/bob-qa/SKILL.md`** — QA of the BOB web app (test.bobscore.app) through the `bob-qa` CLI (ships with bob-admin in `tools/bob-admin/`): `qa run smoke` (read-only) and `qa run coach-loop` (QA-TEST patient, temporary-patient score, assign session, score email to the QA inbox, cleanup) with a pass / fail report, plus the calls the coach app makes. Writes on test only, after a yes; Sean's own coach sign-in; PC only
-
-- **`skills/dev-triage/SKILL.md`** — Sort an Asana task into development work for Phinamic (BOB App "In Development", which creates a Jira issue) or internal work; splits mixed tasks into one Jira-ready ticket plus one internal task
-
-Trigger phrases are defined in each SKILL.md frontmatter. Skills load their own reference files as needed.
+- Work: `feedback-qa`, `curaden-communications`, `market-rollout`, `growth`, `dev-triage`, `uat`
+- Tools and systems: `webex-web` (the only way to work in Webex; load it before any Webex step), `bob-admin`, `bob-support`, `bob-qa` (PC only, the person's own sign-in)
+- Shared rules: `asana-writes` (every Asana write), `brand-check` (approval gates, clinical claims, Webflow gate), `release` (manual only), `roadmap-pack`, `swarm` (building with subagents)
 
 ## Agents
 
-All agents share a common YAML frontmatter schema (trigger, memory,
-idempotency_key, dry_run, output schema). Each spec's `model:` field sets its tier
-(Haiku 4.5 / Sonnet 5.5 / Opus 5.5). The same agents are registered as Claude Code
-subagents in `.claude/agents/`. Use those to fan out in parallel, following the swarm
-rules in `agents/orchestrator.md` §3a. Load the relevant file for context:
+Eleven since 2 Dec 2026, each with its own schedule, voice or permissions; everything
+else is a skill (`agents/orchestrator.md` §3). Specs in `agents/`, registered as
+subagents in `.claude/agents/`. Archived specs: `docs/archive/agents/`.
 
-**Orchestration**
-- [`agents/orchestrator.md`](agents/orchestrator.md) — Master router; entry point for all activity
-
-**Core governance**
-- [`agents/truth-catcher.md`](agents/truth-catcher.md) — Notion vs Asana alignment on BOB App, plus the App Tasks, Requests & Feedback intake board; comments in Sean's voice, signed Truth Catcher
-- [`agents/brand-asset.md`](agents/brand-asset.md) — Brand asset governance and RACI approval gates
-- [`agents/asana-maintenance.md`](agents/asana-maintenance.md) — Kanban routing, update snippets, audit trail writes
-
-**Data & integrations**
-- [`agents/notion-sync.md`](agents/notion-sync.md) — Owns .truth-cache/; fetches Notion on schedule
-- [`agents/figma.md`](agents/figma.md) — Figma library monitor, export validator, design diff detection
-- [`agents/webflow.md`](agents/webflow.md) — Webflow publishing gate and asset sync
-- [`agents/github.md`](agents/github.md) — PR/commit linkage to Jira and Asana (Curadenapps org)
-- [`agents/release.md`](agents/release.md) — Release coordinator (BOB + RevolveNote); manual trigger only
-- [`agents/meeting-notes.md`](agents/meeting-notes.md) — Webex meeting (AI summary, action items, transcript, recording frames) → Notion recap page; any Webex call, video chat or recording without a Webex recap comes from Yogurt, the local recorder on the PC ([`docs/yogurt.md`](docs/yogurt.md))
-- [`agents/roadmap-watch.md`](agents/roadmap-watch.md) — Weekly roadmap drift report (Notion roadmaps vs Asana/Jira); read-only, plus a Monday summary to the Webex common chat
-- [`agents/roadmap-pack.md`](agents/roadmap-pack.md) — Weekly roadmap pack: after Roadmap Watch on Monday, one picture and a PDF of the BOB roadmap (scope since 3 Nov 2026) on a Notion pack page and Goals & Objectives, plus a common-chat post held in the outbox for Sean
-- [`agents/feedback-qa.md`](agents/feedback-qa.md) — Feedback QA: reads the Notion inbox, posts the PDF report to the Webex QA space on its own every Friday when there's enough; Confluence for full UATs
-- [`agents/announcements.md`](agents/announcements.md) — Team update: week / two weeks / month across every tool → Notion draft → Webex after approval
-- [`agents/boom-boom-derek.md`](agents/boom-boom-derek.md) — Boom Boom Derek: Truth Catcher for the Phinamic team (Derek La and Khanh); autonomous, funny-but-clear pings in the Webex common chat (QA space) or "Curaden / Phinamic", details on its Notion page
-- [`agents/market-rollout.md`](agents/market-rollout.md) — Market Rollout: Sean's rollout partner for BOB (then the Curaprox app) in the rollout markets; owns the BOB Market Rollouts board's structure (asana-maintenance does routine moves); onboarding tracker, super users, training modules, HQ ↔ partner rhythm. Manual only
-- [`agents/app-support.md`](agents/app-support.md) — App Support: writes the answer to every "App Requests & Feedback" form submission on the App Tasks board, hourly in work hours, from the product FAQs, `docs/app-support-faq.md`, the board's history, Jira and Notion (signed as automated); the owner checks each reply (since 13 Nov) and a PC task on Fabian's side adds the approved submitters; Fabian owns every request since 18 Nov (Sean covers Fridays) and gets the changes and anything it can't answer; bugs and product gaps go to Jira via In Development. Fabian's setup: [`docs/app-support-quickstart.md`](docs/app-support-quickstart.md). Mailboxes support@ / info@bobscore.com planned, pending an IT-approved mail connector
-- [`agents/growth.md`](agents/growth.md): Growth. BOB user acquisition since marketing stopped supporting it: 90-day plans per market, content calendar, partner kits, event packs, website and store checks, experiments and a funnel (G1 reached → G2 registered → G3 approved = K1 → G4 first BOB). Hands approved clinics to market-rollout. Drafts only
-- [`agents/webex-sweep.md`](agents/webex-sweep.md) — Webex Sweep: reads the watched Webex spaces and new meetings (summary, action items, full transcript); logs every item in the Notion Inbox (the check-up log), makes one triage task per item in BOB App › Webex inbox for Sean (chases go on one "Pings to send" reminder instead), comments updates onto Asana tasks; in Webex only a "New in Jira" note in the common chat
+- [`orchestrator`](agents/orchestrator.md): router; agent status and Inbox check-up; daily board moves (§8); the weekday run-log check (§6a)
+- [`truth-catcher`](agents/truth-catcher.md): Notion roadmap vs Asana (BOB App) and the App Tasks intake board; comments signed Truth Catcher
+- [`boom-boom-derek`](agents/boom-boom-derek.md): what the Phinamic team owes; daily ping in the common chat via the outbox
+- [`app-support`](agents/app-support.md): answers every "App Requests & Feedback" submission (Fabian owns, Sean covers Fridays); setup [`docs/app-support-quickstart.md`](docs/app-support-quickstart.md)
+- [`webex-sweep`](agents/webex-sweep.md): watched Webex spaces and meetings → Inbox log + Asana triage (inside the PC courier)
+- [`meeting-notes`](agents/meeting-notes.md): Webex recap or Yogurt recording ([`docs/yogurt.md`](docs/yogurt.md)) → Notion recap page
+- [`announcements`](agents/announcements.md): team update draft in Notion → Webex after Sean's Approved
+- [`roadmap-watch`](agents/roadmap-watch.md): the Monday roadmap run: Jira → roadmap sync, drift report, pack, common-chat posts
+- [`feedback-qa`](agents/feedback-qa.md): Friday QA report from the Notion inbox
+- [`market-rollout`](agents/market-rollout.md): rollout markets, onboarding, super users, training; owns the BOB Market Rollouts board's structure
+- [`growth`](agents/growth.md): BOB user acquisition drafts in BOB Growth
 
 ## Scope
 
 Before taking any action, check [`SCOPE.md`](SCOPE.md) for hard boundaries.
-Never modify `.truth-cache/` directly — it is written only by `notion-sync`.
+`.truth-cache/` is gitignored scratch space (manual Truth Catcher script, PC roadmap
+runs); agents read Notion live.
 
-## MCP Tools Available
+## Connectors
 
-| Tool prefix | Service |
-|-------------|---------|
-| `mcp__cba144a5-138f-455b-8987-f84b72c3c4e9__` | Jira / Atlassian |
-| `mcp__58bd2daa-0ddc-4a1b-943b-fea8681cc8c6__` | Notion |
-| `mcp__607b64a3-ac1e-4636-a7dd-98ed14f34e34__` | Asana |
-| `mcp__github__*` | GitHub (Curadenapps org) |
+Use the session's Notion, Asana, Atlassian (Jira / Confluence) and GitHub connectors.
+Their tool prefixes differ per Claude account, so don't hard-code them.
 
 ## Notion Workspace
 
-Root database ID: `86b68fc172dd43ff8ee3219a3a5435f6` (workspace: seandunne)
-notion-sync discovers all child page IDs on first run and caches them.
+Root database ID: `86b68fc172dd43ff8ee3219a3a5435f6` (workspace: seandunne). The
+agent tables (registry, run log, outbox, Inbox) are found by ID: `RUNTIME.md`.

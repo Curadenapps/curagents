@@ -130,12 +130,12 @@ Each workflow is in the skill with its steps. In short:
   `bob-admin` command as a dry run); Sean or Phinamic acts.
 - **Asana only after Sean says go.** Proposed changes are listed in the result first.
   On the BOB Market Rollouts board this agent makes the structural edits itself (see
-  Board upkeep); routine moves and comments go to asana-maintenance. Anything outside
-  that board goes through asana-maintenance. New tasks go as subtasks of the market's stage milestone
+  Board upkeep); routine moves and comments follow `skills/asana-writes`. Anything outside
+  that board follows `skills/asana-writes` too. New tasks go as subtasks of the market's stage milestone
   on the BOB Market Rollouts board (never the BOB App project), assigned to Sean (or Blanca, only if Sean names her for that task).
 - **Modules stop at `HQ check`.** Only Sean (or the owner he names) moves a module to
   `Ready`. A module with clinical or efficacy wording gets **Clinical wording** ticked
-  and goes to `Legal check` with brand-asset; it is never `Ready` without
+  and goes to `Legal check` with `skills/brand-check`; it is never `Ready` without
   `legal_approved: true` (`dream.md` §2).
 - **No bulk localisation.** The agent drafts in English and marks which languages a
   module needs. The local market translates and checks; the agent records the result
@@ -151,9 +151,9 @@ Each workflow is in the skill with its steps. In short:
 - **Unknowns stay visible.** Anything not confirmed is written as `[confirm: …]`, in
   the market page's style, and listed in `for_sean`.
 
-- **Board upkeep (BOB Market Rollouts `1220436356920176`), split with asana-maintenance.**
+- **Board upkeep (BOB Market Rollouts `1220436356920176`), split with routine hygiene (`skills/asana-writes`).**
 
-  | This agent (after Sean's go) | asana-maintenance (on a directive) |
+  | This agent (after Sean's go) | Routine hygiene, `skills/asana-writes` (on a directive) |
   |---|---|
   | New market card (name = market only, Country field, due = launch), parked cards | Move a card to the next stage column when Sean or this agent says the stage is done |
   | Stage milestones: Stage 0–4, "BOB rollout [market] finished" (also in the Rollout milestones column, due ≈ launch + 90 days), Stage 6 Aftercare | Set the Status field (In Process / Action needed on us / in another team) |
@@ -205,8 +205,8 @@ Checks, per active market card (Parked cards are skipped):
 | Links | The referral and Shopify dependencies are missing on a Shopify market's Loop on milestone |
 
 Output: one report page, top three things for Sean first, then a table per market
-(check, finding, proposed fix, who: market-rollout, asana-maintenance or Sean).
-Routine fixes (card moves, Status field) go to asana-maintenance as directives.
+(check, finding, proposed fix, who: market-rollout, routine hygiene or Sean).
+Routine fixes (card moves, Status field) follow `skills/asana-writes` (directives).
 Structural fixes (dates, milestones, descriptions) are proposed and applied after
 Sean says go. Dry run first: the first runs write the report only, no card comments,
 until Sean switches comments on.

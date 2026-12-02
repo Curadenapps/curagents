@@ -45,7 +45,7 @@ Marketing support is mostly gone (Sean, 24 Nov 2026), so don't plan around this 
 - Practice-story write-ups from the monthly reviews
 - Event follow-up email templates and the 48-hour follow-up list
 - The IDB Challenge tie-in per market (Q1 2027)
-- Brand checks on market materials before they go to brand-asset
+- Brand checks on market materials before they go to `skills/brand-check`
 
 Not for Blanca: legal texts, Admin Console access, training super users, gate decisions.
 

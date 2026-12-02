@@ -12,7 +12,7 @@ cost is money. Anything with a cost needs Sean's yes before it's planned.
 | **Events and congresses** | Partner booth, Sean when there | 1–3 days | booth is the partner's | Lead sheet count → G2 within 14 days | `event prep`: demo script on an anonymous session, QR to register, follow-up day 1/3/7 |
 | **Sean's LinkedIn** | Sean | 1 h/week | none | Impressions (G1), profile/website clicks, DMs | 2 posts a week (`content calendar`) |
 | **Curaden / Curaprox company pages** | Whoever runs them [confirm owner now marketing is out] | — | none | Impressions | Partner-style post Sean can forward |
-| **Website** (curaprox-apps.com BOB pages EN/DE/IT) | `webflow` agent after Sean's go | 1–2 h | none | Visits (G1), form submissions (G2) | `website check`: clear CTA, register in two clicks, FAQ schema, DE/IT parity, AEO answers |
+| **Website** (curaprox-apps.com BOB pages EN/DE/IT) | `skills/brand-check` (Webflow gate) after Sean's go | 1–2 h | none | Visits (G1), form submissions (G2) | `website check`: clear CTA, register in two clicks, FAQ schema, DE/IT parity, AEO answers |
 | **App stores** (listed as "Curaprox - BOB") | Phinamic or Sean updates the listing | 1 h | none | Store page views, installs | `store listing check`: subtitle, keywords, screenshots, description per language |
 | **Referral by coaches** (a clinic invites a clinic) | Clinics, partner | low | none until a reward exists | Registrations naming a referrer | A "send this to a colleague" message for active clinics; the referral program task in Asana (`1218693312643070`) is the product side |
 | **Webinars** (30 min: what BOB is, live demo, Q&A) | Sean or a partner's educator | 3 h incl. prep | none | Sign-ups → G2 within 14 days | Invite, run sheet, follow-up email |

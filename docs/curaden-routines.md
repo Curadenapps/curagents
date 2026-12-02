@@ -43,17 +43,11 @@ Schedule: weekdays 07:58 and 13:58.
 > failure: one row in the Agent run log as `RUNTIME.md` "Agent run log" describes
 > (Agent `truth-catcher`, Where Cloud).
 
-### Roadmap ← Jira sync (Curaden)
+### Roadmap ← Jira sync (Curaden): retired 2 Dec 2026
 
-Schedule: Thursdays 07:30.
-
-> Account: Curaden. Fetch `Curadenapps/curagents` and read every file from
-> `origin/main` (never merge or push). Check the switch as `RUNTIME.md` describes:
-> find the Agent registry row whose Started by names "Roadmap ← Jira sync (Curaden)";
-> if its Account isn't Curaden, log `no-op` and stop.
-> Then do the sync exactly as `docs/curaden-routines.md` "Jira sync steps"
-> describes. Last step, always, also on failure: one row in the Agent run log as
-> `RUNTIME.md` describes (Agent `roadmap-jira-sync`, Where Cloud).
+The sync is step 0 of the Monday roadmap run (`agents/roadmap-watch.md`). Delete this
+Routine (`trig_01EREg8Ra4divTV2Jomidy9g`) and set its registry row to `Paused`. Until
+then its runs land on "Jira sync steps" below, log `no-op` and stop.
 
 ### Agent run log check (Curaden)
 
@@ -63,13 +57,15 @@ Schedule: weekdays 10:15.
 > `origin/main`. Check the switch as `RUNTIME.md` describes: find the Agent
 > registry row whose Started by names "Agent run log check (Curaden)"; if its
 > Account isn't Curaden, log `no-op` and stop.
-> Then do the weekday check exactly as `RUNTIME.md` "Monitoring" describes, using
+> Then do the weekday check exactly as `agents/orchestrator.md` §6a describes, using
 > the Agent registry for what was due. If a spec, skill or script is wrong, fix it
 > in a PR on `Curadenapps/curagents` and merge it once it's clean. If it's the PC
 > (asleep, desktop app closed, Webex signed out), tell Sean exactly what to fix.
 > "Tell Sean" means one row in the Notion 🚩 Inbox with Source `agent`, as
-> `RUNTIME.md` "Monitoring" describes (one open row per issue); do the Inbox check
+> `agents/orchestrator.md` §6a describes (one open row per issue); do the Inbox check
 > there too. Tick Reviewed on every row you looked at. Nothing wrong: no message.
+> Last step, always, also on failure: one run-log row (Run `run-log-check …`, Agent
+> `orchestrator` or `other`, Where Cloud, Account Curaden).
 
 ### Team update draft (Curaden)
 
@@ -101,35 +97,30 @@ Schedule: weekdays 08:20 (the Webex courier posts at 09:02). Connectors: Notion,
 > Last step, always, also on failure: one row in the Agent run log as `RUNTIME.md`
 > describes (Agent `boom-boom-derek`, Where Cloud, Account Curaden).
 
-### Roadmap watch (Curaden)
+### Roadmap watch (Curaden): the Monday roadmap run
 
-Schedule: Mondays 07:40.
+Schedule: Mondays 07:40. Since 2 Dec 2026 one run does the Jira sync, the drift report
+and the pack (the Routines "Roadmap ← Jira sync" and "Roadmap pack" are retired). New
+prompt (replace the old one; the old one still works because the spec says to do all
+steps, but it says "nothing else"):
 
 > Account: Curaden. Fetch `Curadenapps/curagents` and read every file from
 > `origin/main` (never merge or push). Check the switch as `RUNTIME.md` describes:
-> find the Agent registry row whose Started by names "Roadmap watch (Curaden)"; if its Account
-> isn't Curaden, log `no-op` and stop.
-> Then run the weekly report exactly as `agents/roadmap-watch.md` describes. A cloud
-> run has no local snapshot from last week: use last Monday's report page under
-> Roadmap Reports as the baseline for "Changed" and "Drift". Write the report page and
-> its one Webex outbox row (Step 5); nothing else.
+> find the Agent registry row whose Started by names "Roadmap watch (Curaden)"; if its
+> Account isn't Curaden, log `no-op` and stop.
+> Then run the whole Monday roadmap run exactly as `agents/roadmap-watch.md`
+> describes, steps 0–4: Jira → roadmap sync, drift report (last Monday's report page
+> under Roadmap Reports is the baseline), the pack via `skills/roadmap-pack/SKILL.md`
+> (`python3 tools/roadmap-pack/roadmap_pack.py`), and two Webex outbox rows (summary
+> Queued, pack Held; never post to Webex yourself). Read the roadmap and Jira once.
+> Live: don't ask first.
 > Last step, always, also on failure: one row in the Agent run log as `RUNTIME.md`
 > describes (Agent `roadmap-watch`, Where Cloud, Account Curaden).
 
-### Roadmap pack (Curaden)
+### Roadmap pack (Curaden): retired 2 Dec 2026
 
-Schedule: Mondays 08:40 (an hour after Roadmap watch).
-
-> Account: Curaden. Fetch `Curadenapps/curagents` and read every file from
-> `origin/main` (never merge or push). Check the switch as `RUNTIME.md` describes:
-> find the Agent registry row whose Started by names "Roadmap pack (Curaden)"; if its Account
-> isn't Curaden, log `no-op` and stop.
-> Then build and publish this week's pack exactly as `agents/roadmap-pack.md` describes
-> (`python3 tools/roadmap-pack/roadmap_pack.py`): the pack page under Roadmap Reports,
-> the picture and PDF on Goals & Objectives, and one Webex outbox row as **Held**.
-> Never Queued, never post to Webex yourself. Live: don't ask first.
-> Last step, always, also on failure: one row in the Agent run log as `RUNTIME.md`
-> describes (Agent `other`, Run `roadmap-pack …`, Where Cloud, Account Curaden).
+Built inside the Monday roadmap run now. Delete this Routine and set its registry row to
+`Paused`; until then its runs read the stub `agents/roadmap-pack.md`, log `no-op` and stop.
 
 ### Feedback QA report (Curaden)
 
@@ -196,31 +187,26 @@ weekdays 08:15 (after Fabian's 07:45). Connectors: Notion, Asana.
 
 ### App Support (Curaden)
 
-Schedule: hourly 07:20–19:20 on weekdays (cron `20 6-18 * * 1-5` UTC). Connectors: Asana, Notion
-only. Created 10 Nov 2026 as `trig_01NzNgUy17FxJiHFc8otT4oS`.
+Schedule: **Fridays only**, hourly 07:50–19:50 (cron `50 6-18 * * 5` UTC; an hour later
+in summer time). Sean's cover day since 26 Nov 2026; Fabian's Routine runs Mon–Thu. Until
+2 Dec the Routine still fired every weekday and logged "Fabian's day" 13 times a day:
+change its schedule to the cron above. Connectors: Asana, Notion only. Created 10 Nov
+2026 as `trig_01NzNgUy17FxJiHFc8otT4oS`.
 
 > Account: Curaden. Fetch `Curadenapps/curagents` and read every file from
 > `origin/main` (never merge or push). Check the switch as `RUNTIME.md` describes:
 > find the Agent registry row whose Started by names "App Support (Curaden)"; if its
-> Account isn't Curaden, log `no-op` and stop. If `agents/app-support.md` isn't on
-> `origin/main`, log `no-op` ("spec not merged") and stop.
-> This Routine handles Sean's requests (BOB). It also handles Fabian's when
-> `agents/app-support.md` "Two Routines, split by owner" says to cover him (Friday,
-> his "App Support (Fabian)" registry row paused or missing, or its Last run empty or
-> more than 2 hours old); say so in the run log.
-> Write every reply in Sean's voice exactly as `docs/app-support-voice-sean.md` says,
-> with its sign-off, also when covering Fabian.
-> Then do the run exactly as `agents/app-support.md` "Scheduled run" describes:
-> answer every request on its own from the FAQs; send bugs and
-> product gaps to Jira by moving one ticket into In Development on BOB App; hold only
-> what the spec says for the owner's "App Support: needs you" task; post the held
-> replies the owner ticked; record anonymised FAQ candidates and voice notes. Nothing new since the
-> last run: log `no-op` and stop. Never edit BOB Admin, handle passwords or write
-> personal data outside Asana. Don't commit or push.
+> Account isn't Curaden, log `no-op` and stop.
+> Then do only the gate in `agents/app-support.md` "Scheduled runs: gate first" (read
+> just that section, as `RUNTIME.md` rule 6 says). If it finds no work, log `no-op`
+> and stop. Otherwise do the run exactly as `agents/app-support.md` "Scheduled run"
+> describes, writing every reply in Sean's voice (`docs/app-support-voice-sean.md`),
+> also when covering Fabian. Never edit BOB Admin, handle passwords or write personal
+> data outside Asana. Don't commit or push.
 > Last step, always, also on failure: one row in the Agent run log as `RUNTIME.md`
 > describes (Agent `app-support`, Where Cloud, Account Curaden), with the FAQ
-> candidates, voice notes and dev tickets in its body. Use the Asana and Notion
-> connectors; if either is missing, log `failed` with which one.
+> candidates, voice notes and dev tickets in its body. If the Asana or Notion
+> connector is missing, log `failed` with which one.
 
 ## PC scheduled task (Personal desktop app): the Webex courier
 
@@ -237,48 +223,16 @@ pane; the sign-in persists).
 > checkout is on `main` and clean, `git pull --ff-only`; otherwise don't merge
 > anything and read every file from `origin/main` (`git show origin/main:<path>`).
 > Check the switch as `RUNTIME.md` describes, then do the "Webex courier" run exactly
-> as `RUNTIME.md` describes under "PC runs". Live: don't ask me first.
+> as `docs/webex-courier.md` describes. Live: don't ask me first.
 
 Switch off on the Personal desktop app once the cloud copies run: Boom Boom Derek
-(PC), Roadmap watch (PC), Webex keep-alive (retired), Roadmap dashboard refresh (on
+(PC) (still firing on 2 Dec and double-posted on 27 Nov: delete it), Roadmap watch (PC), Webex keep-alive (retired), Roadmap dashboard refresh (on
 click). Not moved: Boom Boom queued and the Asana ↔ Notion sync (retired), the old App
 team digest (delete).
 
 ## Jira sync steps
 
-Moved here from the Personal Routine's prompt so the steps live in the repo.
-
-1. **Pull Jira:** Atlassian connector, cloudId
-   `17835775-46a2-4e51-989d-809d887c4db5`, project "BOB App" (key BA). JQL
-   `project = BA ORDER BY updated DESC`, fields summary, description, status,
-   issuetype, priority, updated, created. Page through all results. Ignore Xray
-   types (Xray Test, Test Set, Test Plan, Test Execution, Precondition, Sub Test
-   Execution).
-2. **Pull the roadmap:** Notion data source
-   `collection://2ce24f93-f696-4d3b-98be-462df08c2c29` ("Product Roadmap": BOB and
-   the Curaprox app, split by `Product` — "BOB" / "Curaprox App" / "Shared"; empty
-   means BOB), including rows with Status Cut. Read it in view mode on
-   `view://3f47e8aa-bbb4-818c-a54e-000c04b1a71b` ("Agents: all rows (don't filter)")
-   plus page fetches, never SQL (`RUNTIME.md` "Reading Notion"). Key
-   properties: "Jira Key" for exact-match sync; Status Not Started / In Progress /
-   In Review / Done / Needs refinement / Cut; Module and Product (use only existing
-   options, spelled exactly).
-3. **Sync** by exact Jira Key:
-   - **Protected rows:** never change a row whose Status is Done, Cut or Needs
-     refinement (Sean sets those; cut rows carry a "merged into" callout). Done is
-     never downgraded.
-   - **Other rows:** mirror Jira status (To Do/Backlog/Open → Not Started; In
-     Progress/In Development → In Progress; In Review/QA/Testing → In Review;
-     Done/Closed/Resolved → Done). Update Name/Description only if clearly stale.
-     Never change an existing row's Product.
-   - **Jira issues with no row:** skip if the key is on a Cut row or named in any
-     row's "merged into" callout or Notes. Otherwise create a row: Name = summary,
-     Jira Key, Status as above, Level Task (Feature for Epics), Product "BOB" (or
-     "Curaprox App" when clearly about that app), best-fit Module, Description = one
-     line. Skip sub-tasks.
-   - **Row keys missing from Jira:** don't delete; add "Jira ticket not found as of
-     {date}" to Notes.
-   - Rows without a Jira Key are manual: leave them.
-4. **Verify and report:** re-fetch and confirm. Summary: rows updated, created,
-   flagged, errors, and "Cut in roadmap, still open in Jira" (key, Jira status, row
-   title) for Sean to close in Jira.
+Moved into `agents/roadmap-watch.md` step 0 on 2 Dec 2026 (the Monday roadmap run). A run
+of the old Thursday Routine "Roadmap ← Jira sync (Curaden)" that lands here writes one
+run-log row (Agent `roadmap-jira-sync` or `other`, Outcome `no-op`, Summary "merged into
+the Monday roadmap run") and stops. Change nothing in Notion.

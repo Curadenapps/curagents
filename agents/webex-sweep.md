@@ -36,7 +36,7 @@ memory:
     - "jira: project BA, issues created since the last 'New in Jira' note (to find the keys of triage tasks Sean sent to In Development)"
   write:
     - "notion: 🚩 Inbox (the check-up log: one row per item, Asana link and Status kept in step with the triage task)"
-    - "asana: one triage task per item in BOB App › Webex inbox, update comments on existing tasks, all through asana-maintenance"
+    - "asana: one triage task per item in BOB App › Webex inbox, update comments on existing tasks, following skills/asana-writes"
     - "webex: one \"New in Jira\" note in the common chat (644fd150) per run, only when Webex items became Jira tickets since the last note (skills/webex-web, scripts/webex-post.js)"
     - "notion: one Agent run log row per run"
 idempotency_key: "webex-sweep:{space}:{message fingerprint}"   # one log row, triage task or comment per item, ever
@@ -216,7 +216,7 @@ Fingerprint: `webex:{space id or meeting id}:{author}:{YYYY-MM-DD HH:mm}:{first 
 
 ### Triage task (Asana, BOB App › Webex inbox)
 
-Through `asana-maintenance`, one task per item that needs doing:
+Following `skills/asana-writes`, one task per item that needs doing:
 
 - **Where:** BOB App board `1204489225205419`, section **Webex Inbox**
   (`1220482901563173`, added by Sean 12 Nov). If that gid is gone, look the section up
@@ -304,7 +304,7 @@ Ask instead.
 | Anyone else | A ready-to-send line for Sean (Webex or an @mention on their Asana task) | Sean sends it |
 
 **The reminder:** one Asana task, **"Pings to send (Webex Sweep)"**, in BOB App ›
-Webex inbox, assigned to Sean, no due date, through `asana-maintenance`. Each run
+Webex inbox, assigned to Sean, no due date (`skills/asana-writes`). Each run
 rewrites its description to list every open ping, oldest first:
 
 ```html
@@ -333,7 +333,7 @@ Webex inbox; then open task names on the BOB App board (`1204489225205419`) and 
 App Tasks board (`1200298616652229`), by clear wording overlap. Not sure it's the same
 task: treat it as a new Ask instead.
 
-The comment, through `asana-maintenance`, in Sean's plain voice:
+The comment (`skills/asana-writes`), in Sean's plain voice:
 
 > {Author} in Webex ({space}, {D Mon}): "{the update, word for word, short}".
 > — Webex Sweep (automated, copied from Webex)

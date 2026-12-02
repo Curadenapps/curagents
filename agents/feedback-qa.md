@@ -26,7 +26,7 @@ memory:
   read:
     - dream.md
     - SCOPE.md
-    - .truth-cache/requirements.json
+    - "notion: Product Roadmap, view mode on view://3f47e8aa-bbb4-818c-a54e-000c04b1a71b (live; the requirements cache was retired 2 Dec 2026)"
     - skills/uat/references/apps.md
     - skills/uat/references/uat-log.md
     - "notion: Tasks & Notes (collection://35a7e8aa-bbb4-8126-9b9b-000b4b0a44db), view mode on view://4157e8aa-bbb4-815b-b0a6-000cb183ca38, never SQL (RUNTIME.md 'Reading Notion')"

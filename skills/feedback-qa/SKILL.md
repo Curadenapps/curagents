@@ -23,7 +23,7 @@ You drop notes in Notion ──► agent picks up what's new and is feedback
                               └─ worth reporting ─► PDF report ──► Webex QA channel
                                                      │
                                                      ├─ full UAT ──► same content published to Confluence
-                                                     └─ "promote" ─► Asana (rare, through asana-maintenance)
+                                                     └─ "promote" ─► Asana (rare, skills/asana-writes)
 ```
 
 Read before every run:
@@ -117,7 +117,7 @@ Run Procedure 1 but skip the threshold in step 5.
 Trigger: "promote {item}"
 
 Normally not needed for QA. When asked, hand an `agent_call` to
-`asana-maintenance` to create a task in the BOB project Backlog section (IDs in
+`skills/asana-writes` to create a task in the BOB project Backlog section (IDs in
 `skills/uat/references/apps.md`) with the item, who raised it, the proposed
 acceptance criteria, and a link to the report. Respect `DRY_RUN`.
 

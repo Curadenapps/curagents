@@ -21,14 +21,10 @@ The Truth Catcher agent uses this document to evaluate and flag Asana requests a
 ## In Scope — v1 (Extended — Active)
 
 Additional capabilities active with the extended agent roster:
-
-- **Figma Library Monitoring** — `figma` agent polls BOB design system for component/token changes once per weekday (gated on file version change)
-- **Design Diff Detection** — Automated alerts when Figma library tokens or components change (previously v2-deferred; now active via `figma` agent)
-- **Webflow Publishing Gate** — `webflow` agent validates brand compliance and clinical claims before any asset or content goes live on the website
-- **GitHub Code Alignment** — `github` agent links PRs and commits to Jira issues and Asana tasks across the Curadenapps org
-- **Release Coordination** — `release` agent compiles release notes, creates Notion changelog, tags GitHub releases (manual trigger only)
-- **Notion Cache Sync** — `notion-sync` agent owns `.truth-cache/`, running before every truth-catcher scan
-- **Roadmap Watch** — `roadmap-watch` agent compares the Notion BOB and Curated Treatment Plan roadmaps with Asana and Jira every Monday and writes a drift report to Notion, then posts a short summary with the link to the Webex App Team space (read-only on all systems otherwise)
+- **Webflow Publishing Gate** — `skills/brand-check` validates brand compliance and clinical claims before any asset or content goes live on the website (on request)
+- **Release Coordination** — `skills/release` compiles release notes, creates the Notion changelog, tags GitHub releases (manual only)
+- **Roadmap Watch** — `roadmap-watch`, every Monday: syncs Jira into the Notion Product Roadmap, writes the drift report and the roadmap pack to Notion, and puts a summary (Queued) and the pack (Held for Sean) in the outbox for the common chat (Curaden / Phinamic), never App Team
+- *Retired 2 Dec 2026:* Figma library monitoring and design diffs, GitHub PR linkage and the Notion cache sync (their triggers were dead; no runs)
 - **Meeting Notes** — `meeting-notes` agent reads a Webex meeting (AI summary, action items, transcript, recording frames when needed) in Webex web via `skills/webex-web`, or pasted text, into a structured Notion recap page
 - **Team Update** — `announcements` agent consolidates Webex meeting recaps, Asana, Notion (App Hub), Jira, GitHub and agent reports into a weekly (Thursday) or monthly update; drafted in Notion, posted to the Webex App Team spaces only after Sean approves each draft
 - **Boom Boom Derek** — `boom-boom-derek` agent keeps a ledger of what the Phinamic team (Derek La and Khanh by name) owes across Webex, Jira, Confluence, meeting recaps and Sean's "Waiting on Phinamic" tasks, checks it against the Product Roadmap, and updates the Boom Boom Derek Notion page and pings the team in the Webex common chat (QA space) or "Curaden / Phinamic" when something is due or forgotten, autonomously (read-only elsewhere)

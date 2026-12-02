@@ -132,7 +132,7 @@ asks for that exact change. Never copy audio paths from `get_audio` anywhere.
 - Otherwise → a child page of **Decision Log & Meeting Recaps**
   `3f27e8aabbb481baa16ce7cb9e7514dd` titled `{D Mon YYYY} — {meeting}: {main topics}`,
   plus a row in that page's Date / Meeting / Key decision table. Actions that
-  need tracking go to Asana only when Sean asks (through `asana-maintenance`).
+  need tracking go to Asana only when Sean asks (`skills/asana-writes`).
 
 ## Share with the team (one-tap send)
 

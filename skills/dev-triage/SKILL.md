@@ -50,10 +50,10 @@ A task is **internal** when the Curaden team does it without a code change:
 
 - Decisions, alignment and meetings (Blanca, Commercial, country boards, Derek scheduling)
 - Legal, regulatory and compliance questions (Tino, Seline, external counsel)
-- Copy, images, translations and campaign assets (brand-asset agent)
+- Copy, images, translations and campaign assets (`skills/brand-check`)
 - Notion docs, the BOB Kit, how-tos, training and onboarding
 - HubSpot setup by the HubSpot team (forms, workflows, properties, journeys)
-- Webflow site content (webflow agent / website designer)
+- Webflow site content (`skills/brand-check` Webflow gate / website designer)
 - Store listings, partner and market communication, reports
 
 When unsure, ask: "would Derek put this in a sprint?" If not, it's internal.

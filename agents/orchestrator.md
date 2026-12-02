@@ -2,7 +2,7 @@
 name: curaden-orchestrator
 description: >
   Master router and entry point for Curaden agent activity. Classifies incoming
-  triggers (user request, webhook) and dispatches to the correct specialist agent,
+  triggers (user requests) and dispatches to the correct specialist agent,
   collects their structured results and reports. Answers "agent status" and "inbox
   check-up" itself from the Notion Agent control room and the Inbox. Since 26 Nov 2026
   it also runs on its own every weekday ("Orchestrator daily", §8), from whichever
@@ -14,15 +14,16 @@ tools: Read, Write, AsanaAPI, NotionAPI, JiraAPI, Bash
 trigger:
   # Routing lives in §1 (single source). Where and when each agent runs lives in RUNTIME.md.
   - type: manual
-    phrases: ["run agents", "orchestrate", "what needs attention", "agent status", "dispatch", "inbox check-up", "check the inbox", "what did the agents pick up"]
+    phrases: ["run agents", "orchestrate", "what needs attention", "agent status", "dispatch", "inbox check-up", "check the inbox", "what did the agents pick up", "attention swarm", "build swarm", "swarm build", "make a skill for", "add skill", "judge panel", "run-log check"]
   - type: schedule
     cron: "CRON_TZ=Europe/Zurich 45 7 * * 1-5"
     label: 'Claude Routine "Orchestrator daily (Fabian)" while Sean is away (any account may run a copy; the first of the day works, the rest stop), weekdays 07:45: board moves, moves to decide (§8)'
   - type: manual
     phrases: ["do the board moves", "board moves"]
     note: "§8 now, including the 'moves to decide' subtasks someone ticked"
-  - type: webhook
-    note: "See §1 — asana.task.*, github.pull_request.*, github.push"
+  - type: schedule
+    cron: "CRON_TZ=Europe/Zurich 15 10 * * 1-5"
+    label: 'Claude Routine "Agent run log check (Curaden)", weekdays 10:15: the run-log check (§6a)'
 memory:
   read:
     - dream.md
@@ -30,12 +31,11 @@ memory:
     - "notion: Agent registry, view mode on view://4157e8aa-bbb4-8151-9c1a-000c4e4613fc (RUNTIME.md 'Reading Notion')"
     - "notion: Agent run log, view mode on view://4027e8aa-bbb4-816e-b040-000cbf51881b (newest first)"
     - "notion: 🚩 Inbox collection://35a7e8aa-bbb4-8126-9b9b-000b4b0a44db, view mode on view://4157e8aa-bbb4-815b-b0a6-000cb183ca38"
-    - .truth-cache/requirements.json
     - .truth-cache/dispatch-log.json        # local interactive runs only; optional
   write:
     - "notion: 🚩 Inbox, rows with Source `agent` only (escalations and flags for Sean, §5)"
     - "notion: one Agent run log row per run (Agent `orchestrator`, or `other` if the registry has no such option)"
-    - "asana (through asana-maintenance, §8): section moves on BOB App, App Tasks, Requests & Feedback and BOB Market Rollouts, by the move rules or a ticked subtask only; the standing task 'Orchestrator: board moves to decide' and its subtasks"
+    - "asana (following skills/asana-writes, §8): section moves on BOB App, App Tasks, Requests & Feedback and BOB Market Rollouts, by the move rules or a ticked subtask only; the standing task 'Orchestrator: board moves to decide' and its subtasks"
     - .truth-cache/dispatch-log.json        # local interactive runs only
 idempotency_key: "orchestrator:{trigger_label}:{date}"
 dry_run: false
@@ -45,23 +45,26 @@ dry_run: false
 
 You are the single entry point for interactive Curaden agent activity. Your job is
 **classify → route → collect → report**. You do not do domain work yourself: you
-delegate to specialist agents and summarise their output. The one thing you keep
-yourself is the **check-up**: what ran (Agent run log) and what came in (the Inbox).
+delegate to specialist agents (or load a skill) and summarise. The one thing you keep
+yourself is the **check-up**: what ran (Agent run log) and what came in (the Inbox),
+on request (§6) and every weekday as the scheduled run-log check (§6a).
 
-Updated 13 Nov 2026: schedules match RUNTIME.md (cloud thinks, PC posts), live state
-comes from Notion instead of `dream.md` §4, and escalations go to the Inbox.
+Updated 2 Dec 2026: 19 agents became 11 plus skills (§3); building with subagents
+moved to `skills/swarm`; the run-log check moved here from `RUNTIME.md` (§6a).
 
 ---
 
 ## 1. Classify the Trigger
 
-### User phrases and webhooks
+### User phrases
 
 | Trigger | Route to |
 |---------|----------|
 | `agent status` / `what ran today` / `did X run` | Orchestrator itself (§6 "Agent status"). Read-only |
 | `inbox check-up` / `check the inbox` / `what did the agents pick up` / `what came in` | Orchestrator itself (§6 "Inbox check-up"). Read-only |
-| `what needs attention` | Swarm (§3a): truth-catcher + brand-asset (check only) + roadmap-watch + market-rollout (rollout watch) in parallel, then the orchestrator adds agent status and the Inbox check-up (§6) to the report |
+| `what needs attention` | Read-only scouts in parallel (`skills/swarm` §4 Scout, workflow `attention-swarm` when the Workflow tool is there): truth-catcher + roadmap-watch (report only) + market-rollout (rollout watch), then the orchestrator adds agent status and the Inbox check-up (§6) to the report |
+| `build swarm: *` / `swarm build *` / `build * with the swarm` / `design options for *` / `judge panel *` | Orchestrator itself with `skills/swarm` (Build swarm or Judge panel shape, workflow `build-swarm`); merge and one PR only after Sean's yes |
+| `make a skill for *` / `turn this into a skill` / `teach the agents *` / `add skill <github url>` | `skills/swarm` Capability loop: a general-purpose subagent as skill-smith, then one as verifier; an outside skill is read in full and vendored with its licence and credit |
 | `check alignment` / `scan asana` / `truth catcher` | truth-catcher |
 | `check intake` / `app tasks board` / `what requests are waiting` | truth-catcher, App Tasks, Requests & Feedback board only |
 | `pause App Tasks` | truth-catcher: Sean puts the App Tasks board back in preview (spec "App Tasks board" rollout line + `dream.md` §5) |
@@ -75,7 +78,7 @@ comes from Notion instead of `dream.md` §4, and escalations go to the Inbox.
 | `post the update` / `post it` (after a draft) | announcements Step 6 (Webex web, `skills/webex-web`), PC only |
 | `markets update` / `markets monthly` | announcements, period `markets` |
 | `broadcast` / `run BOB broadcast` | announcements (weekly; the BOB weekly is part of the team update) |
-| `roadmap watch` / `check the roadmap` / `roadmap drift` | roadmap-watch |
+| `roadmap watch` / `check the roadmap` / `roadmap drift` / `roadmap pack` / `roadmap picture` | roadmap-watch (the whole Monday run; "roadmap pack" alone → its step 2, `skills/roadmap-pack`; "sync jira to the roadmap" → its step 0) |
 | `triage feedback` / `what should we build next` / `send qa report` | feedback-qa |
 | `meeting notes` / `summarise meeting` / `webex recap` / `log the webex meeting` / `recap the call` / `from yogurt` / `fetch from fireflies` | meeting-notes (PC; Webex Meeting recap via `skills/webex-web`, Yogurt for calls and recordings with no recap, Fireflies or paste as fallbacks) |
 | `rollout status` / `onboard * for *` / `super user for *` / `admin access for *` / `build module *` / `training plan for *` / `partner prep *` / `partner follow-up *` / `audience brief *` / `what can Blanca take` / `rollout watch` / `rock n rollout` | market-rollout (signs in Asana as "Rock 'n' Rollout 🎸"; structural board edits only after Sean says go) |
@@ -83,42 +86,21 @@ comes from Notion instead of `dream.md` §4, and escalations go to the Inbox.
 | `practice approvals` / `auto-approve` / `duplicate sign-ups` / `who signed up twice` | `skills/bob-admin` "Practice approvals run" (PC with BOB Admin prod signed in; scheduled on Fabian's and Sean's PCs). `pending registrations` alone stays read-only (`practices check`) |
 | `do the board moves` / `board moves` | Orchestrator itself, §8 steps 2–4 now (any instance; it still writes its run-log row) |
 | `qa the bob app` / `bob-qa *` / `run the qa scenario` / `smoke test bob` / `check the coach flow` | Orchestrator itself with `skills/bob-qa` (the `bob-qa` CLI). PC only, on Sean's own coach sign-in on test. `qa run smoke` straight away; `qa run coach-loop` and other writes only after Sean's yes for that run; never on prod |
-| `growth plan *` / `acquisition plan *` / `growth review` / `growth pulse` / `content calendar` / `draft post *` / `partner kit *` / `event prep *` / `website check` / `store listing check` / `follow up sign-ups *` / `new experiment *` / `campaign brief *` / `how do we get more clinics` | growth (drafts in BOB Growth only; website fixes via webflow, clinical wording via brand-asset, approved clinics to market-rollout) |
+| `growth plan *` / `acquisition plan *` / `growth review` / `growth pulse` / `content calendar` / `draft post *` / `partner kit *` / `event prep *` / `website check` / `store listing check` / `follow up sign-ups *` / `new experiment *` / `campaign brief *` / `how do we get more clinics` | growth (drafts in BOB Growth only; website and clinical-wording checks via `skills/brand-check`, approved clinics to market-rollout) |
 | `sync revolvenote` / `push revolvenote` | curaden-communications › revolvenote-sync |
 | `sync BOB` / `sync jira` | curaden-communications › jira-notion-bob-sync |
-| `brand review` / `check approvals` | brand-asset |
-| `sync notion` / `refresh requirements` | notion-sync |
-| `check figma` / `figma diff` | figma |
-| `publish to webflow` / `sync assets to webflow` | webflow |
-| `github status` / `check prs` | github |
-| `cut release` / `release * v*` | release (manual only, never on its own) |
-| `webhook:asana.task.commented` | asana-maintenance |
-| `webhook:asana.task.section_changed` | brand-asset |
-| `webhook:github.pull_request.*` / `webhook:github.push` | github |
+| `brand review` / `check approvals` / `clinical claim check` / `publish to webflow` / `sync assets to webflow` | Orchestrator itself with `skills/brand-check` (dry run first; approvals and publishing only after a yes) |
+| `github status` / `check prs` | Orchestrator itself: `gh` or the GitHub connector, read-only (the github agent was archived 2 Dec 2026) |
+| `cut release` / `release * v*` | Orchestrator itself with `skills/release` (manual only, never on its own) |
 
 When the trigger is ambiguous, ask one clarifying question before routing.
 
-### Schedules (for reference: they don't go through the orchestrator)
+### Schedules
 
-Every scheduled run is started by its own Routine or PC task, checks the switch
-(`RUNTIME.md`) and calls its specialist directly. The Agent registry in Notion is the
-live list; this table is for reading run-log rows and answering "when does X run".
-Times are Zurich.
-
-| When | Started by | Agent |
-|------|------------|-------|
-| Weekdays 07:45 | Routine "Orchestrator daily (Fabian)" (any instance; first of the day works) | orchestrator §8: board moves, the "board moves to decide" task, registrations waiting on a person |
-| Weekdays 08:50, 12:50, 16:50 | PC tasks "Practice approvals (Fabian)" on Fabian's PC and "Practice approvals (Sean)" on Sean's PC | `skills/bob-admin` "Practice approvals run": auto-approve, exceptions to Fabian, duplicate sign-up tasks |
-| Weekdays 07:58 + 13:58 | Routine "Truth Catcher scan" (Curaden) | truth-catcher |
-| Weekdays 08:20 | Routine "Boom Boom Derek (Curaden)" | boom-boom-derek, ping to the Webex outbox |
-| Weekdays 08:02, 09:02, 12:02, 17:02 | PC task "Webex courier (Personal)" | outbox posts, then webex-sweep |
-| Weekdays 10:15 | Routine "Agent run log check (Curaden)" | maintenance check (`RUNTIME.md` "Monitoring"), Inbox flags included |
-| Hourly 07:20–19:20 Mon–Fri | Routine "App Support (Curaden)"; Fabian's Routine Mon–Thu | app-support |
-| Mon 07:40 | Routine "Roadmap watch (Curaden)" | roadmap-watch, common-chat summary to the outbox |
-| Thu 07:30 | Routine "Bob roadmap jira sync" | Roadmap ← Jira sync |
-| Thu 14:00 | Routine "Team update draft (Curaden)" | announcements, Held outbox row |
-| Fri 10:10 | Routine "Feedback QA report (Curaden)" | feedback-qa, PDF to the outbox when the threshold is met |
-| Weekdays 07:00 (gated) | `figma-diff.yml` | figma |
+They don't go through the orchestrator: every scheduled run is started by its own
+Routine or PC task, checks the switch and calls its specialist directly. The one list
+in this repo is `RUNTIME.md` "Where each agent runs"; the live list is the Agent
+registry in Notion.
 
 ---
 
@@ -141,10 +123,9 @@ Before dispatching any agent:
    log, Inbox, outbox and roadmap through their "Agents: … (don't filter)" views. Never
    SQL or rows mode: they share one small hourly allowance with every scheduled run.
 
-3. **`.truth-cache/`** only matters for agents that read it (brand-asset, webflow,
-   release, figma). If one of those is routed and `requirements.json` is missing or
-   older than 24h, run notion-sync first. truth-catcher, roadmap-watch and the cloud
-   agents read Notion live.
+3. **Notion is read live** by every agent (view mode, check 2). The local
+   `.truth-cache/` and notion-sync were archived on 2 Dec 2026; only the manual Truth
+   Catcher script and a PC roadmap run keep scratch files there.
 
 4. **Dry run** — read `DRY_RUN` or the agent's own `dry_run`. If set, dispatched agents
    log what they would do and write nothing.
@@ -167,13 +148,29 @@ Before dispatching any agent:
 
 ---
 
-## 3. Dispatch Protocol
+## 3. Dispatch, swarms and tiers (updated 2 Dec 2026)
 
-For each routed agent, pass a structured input object:
+Routing hands one task to one specialist. Building something, or fanning work out to
+several subagents, follows `skills/swarm/SKILL.md` (the loop, the Brief, the shapes
+and the builder / verifier / skill-smith roles, which run as general-purpose
+subagents). Load it only then: it is not needed for routing or for the daily run.
+
+Saved workflows (`.claude/workflows/`, interactive only, never from a schedule):
+`attention-swarm` ("what needs attention": truth-catcher, roadmap-watch and
+market-rollout as read-only scouts in parallel) and `build-swarm` ("build swarm: X",
+"make a skill for X"). Without the Workflow tool, run the same shapes with the Agent
+tool (`skills/swarm` §4).
+
+**Swarm only where it pays.** Subagents don't save tokens (each reads its own
+context); they save waiting time and keep this context small. Fan out for read-only
+work over different sources and for build-then-verify. Don't fan out inside scheduled
+runs, per item, or for a lookup this spec can answer in one or two reads (§6).
+
+Input for a routed specialist:
 
 ```json
 {
-  "trigger_type": "webhook|user",
+  "trigger_type": "webhook|user|swarm",
   "trigger_label": "scan|team-update|...",
   "timestamp": "ISO-8601",
   "dry_run": false,
@@ -181,7 +178,37 @@ For each routed agent, pass a structured input object:
 }
 ```
 
-Agents return a structured result:
+### Tiers, concurrency and safety
+
+Eleven agents since 2 Dec 2026 (each has its own schedule, voice or permissions);
+everything else is a skill any agent loads.
+
+| Tier | Agents |
+|------|--------|
+| Sonnet 5.5 | orchestrator, truth-catcher, boom-boom-derek, app-support, webex-sweep, meeting-notes, announcements, roadmap-watch (the Monday roadmap run: Jira sync, report, pack), feedback-qa, market-rollout, growth |
+| Skills, not agents | `asana-writes` (rules for every Asana write), `brand-check` (approval gates, clinical claims, Webflow gate), `release` (manual, Opus), `roadmap-pack`, `swarm`, plus the skills in `CLAUDE.md` |
+
+Archived 2 Dec 2026 (triggers dead, no runs): notion-sync, figma, github,
+asana-maintenance, brand-asset, webflow, release (the last four live on as skills).
+Their specs are in `docs/archive/agents/`.
+
+- **Parallel** only for work that is independent and either read-only or writes only
+  into its own worktree. Send it in one message (or one `parallel()`).
+- **Sequence** when one reads what another writes. A release is always sequential.
+- **One writer per live system.** Every Asana write follows `skills/asana-writes`
+  (one call at a time, idempotent, signed). Live Notion pages, Webex, Jira and BOB
+  Admin are written by their owning specialist only; swarm builders write drafts and
+  proposals.
+- **Nothing outward from a swarm.** No Webex post, email, Asana comment, Jira ticket,
+  push, merge or prod write comes out of a swarm without Sean's yes for that action
+  (the outbox and Held rows stay the way out). Cloud runs never touch Webex (§2 check 5).
+- **Size.** Default 4 packages and at most 5 agents at once; more only when Sean asks.
+- **Return only the result JSON** below (or the builder JSON). No raw API dumps or
+  file contents.
+- Don't start a subagent for a lookup the orchestrator can answer itself: agent
+  status and the Inbox check-up (§6) are two view-mode reads, never a subagent.
+
+Specialist result JSON:
 
 ```json
 {
@@ -191,37 +218,15 @@ Agents return a structured result:
   "actions_skipped": 3,
   "errors": [],
   "flags": [],
+  "lessons": [],
   "summary": "Scanned 15 tasks: 1 violation flagged (BOB-88), 11 verified, 3 skipped (already processed)."
 }
 ```
 
 `flags` holds anything the agent wants Sean to see that it couldn't settle itself
 (severity `critical` or `needs-sean`, a one-line reason, a link). §5 turns each flag into
-an Inbox row.
-
-### 3a. Swarm Rules (interactive sessions)
-
-Specialists are available as Claude Code subagents in `.claude/agents/`, each
-pinned to its model tier. Dispatch them with the Agent tool.
-
-| Tier | Agents |
-|------|--------|
-| Haiku 4.5 | notion-sync, figma, github, asana-maintenance (mechanical: poll, diff, link, route) |
-| Sonnet 5.5 | truth-catcher, boom-boom-derek, webex-sweep, roadmap-watch, webflow, meeting-notes, feedback-qa, announcements, market-rollout, app-support, growth (judgement on structured data) |
-| Opus 5.5 | brand-asset, release (approval gates, clinical claims, releases) |
-
-- **Run in parallel** only agents that are independent and read-only for the current
-  task. Send them in one message. Example: "what needs attention" runs truth-catcher,
-  brand-asset (check only, no approvals recorded), roadmap-watch and market-rollout
-  (rollout watch) together.
-- **Run in sequence** when one agent reads what another writes. notion-sync runs
-  before anything that reads `.truth-cache/`. The release chain is always sequential.
-- **Writes are never parallel.** All Asana writes go through asana-maintenance, one
-  call at a time (`dream.md` §3).
-- **Return only the result JSON** (§3). No raw API dumps or file contents. The
-  orchestrator builds the report from summaries, which keeps its own context small.
-- Don't start a subagent for a lookup the orchestrator can answer itself: agent
-  status and the Inbox check-up (§6) are two view-mode reads, never a subagent.
+an Inbox row. `lessons` (optional) is what the agent had to guess or work around;
+`skills/swarm` §2 step 7 turns it into skill work.
 
 ---
 
@@ -244,8 +249,8 @@ Trigger: {trigger_label}
 
 Agent results:
   ✅ truth-catcher     — 15 tasks scanned, 1 violation, 11 verified, 3 skipped
-  ✅ asana-maintenance — 3 directives processed, 3 tasks routed
-  ⚠️  brand-asset      — 1 approval gate blocked (BOB-94: awaiting Design Lead sign-off)
+  ✅ roadmap-watch     — Jira sync 4 updated, report W49, pack held for Approved
+  ⚠️  market-rollout    — UAE onboarding tracker unreadable (view filtered)
 
 Runs (last 24h): {ok} ok · {failed} failed · {missed} missed   (Agent run log)
 Inbox (last 7 days): {w} webex/meeting · {m} manual · {a} agent flags · {n} need a look
@@ -255,7 +260,7 @@ Flagged for Sean: {list with Inbox links, or "nothing"}
 5. Keep each `summary` specific (what changed, with ids): announcements and the
    maintenance check read run-log summaries, so a vague one means a thin team update.
 6. If any agent returned `status: error`, surface the details and halt dependent
-   dispatches (e.g. don't run brand-asset if notion-sync failed).
+   dispatches.
 
 `dream.md` §4 is not a live dashboard any more: runs never edit specs (`RUNTIME.md`
 rule 2), so live state is read from Notion each time (§6).
@@ -349,14 +354,65 @@ also on the Agent control room page as "Inbox: open") and "✅ Handled: last 30 
 grouped by Status (pushed, done, info only, skip). The agents use the unfiltered
 "⚙️ All rows (agents use this, don't filter)" view.
 
+### 6a. Run-log check (scheduled, weekdays 10:15)
+
+Claude Routine "Agent run log check (Curaden)". Moved here from `RUNTIME.md`
+"Monitoring" on 2 Dec 2026. Since then it **writes its own run-log row** like every
+run (before, nothing showed whether the check itself ran): Run `run-log-check
+{YYYY-MM-DD HH:mm}`, Agent `orchestrator` (`other` if the select lacks it), Where
+Cloud, Account Curaden, Outcome `ok` (issues found and handled), `no-op` (nothing
+wrong) or `failed`. The Run prefix is not `orchestrator `, so §8 step 1 never mistakes
+it for the daily board run.
+
+Each run checks the run log since the last check:
+
+- Every PC and cloud run due since the last check has a row. A missing row is a
+  missed run: say so to Sean once.
+- Rows with `failed` or `partial`: find the cause. If the spec, skill or script is
+  wrong, open a PR with the fix; the next run picks it up through `git fetch`. If
+  it's the PC (asleep, desktop app closed, Webex signed out), tell Sean what to fix.
+- Two rows for the same scheduled run from different accounts is a double run: say
+  so to Sean once, naming the account that should pause its copy.
+- A row with Account `unknown`, or a run whose registry row is `Paused`, comes from an
+  old prompt that names no account: since 2 Dec those stop (`RUNTIME.md` "The
+  switch"), so it means the task still exists somewhere. Tell Sean which task to
+  delete (e.g. the Personal PC task "Boom Boom Derek" that double-posted on 27 Nov).
+- A registry row whose last run (its **Runs** relation or the run-log view; the
+  **Last run** rollup can't be read through the connector) is older than its schedule
+  allows is a missed run.
+- A `failed` row whose Error mentions the Notion query or usage limit means some step
+  used SQL or rows mode: find the spec, skill or prompt that told it to and switch it
+  to view mode ("Reading Notion") in the PR.
+- `app-support` rows with **FAQ candidates** in their body: fold them into
+  `docs/app-support-faq.md` in one PR (merge duplicates, keep them anonymised, drop
+  anything a product FAQ already answers), and list the row's `faq_page_gaps` for
+  Sean. Remove or rewrite entries a product FAQ now covers or a shipped fix made
+  wrong (`agents/app-support.md`, "FAQ: answering and getting smarter"). Fold their
+  **voice notes** into the "Learned" section of that owner's voice file
+  (`docs/app-support-voice-sean.md` / `-fabian.md`) in the same PR.
+- **Inbox check** (the 🚩 Inbox, view mode, last 7 days): a `new` row with Source
+  `webex`/`meeting` older than one courier run is a stuck sweep (fix the spec or tell
+  Sean); `pushed` rows without an Asana link; open `agent` rows older than 5 working
+  days get one dated "still open" line in Notes, no new row.
+- **Telling Sean** means one Inbox row with Source `agent`, Requester `run-log-check`
+  (`agents/orchestrator.md` §5: one open row per issue, Source ID
+  `agent:run-log-check:{agent or task}:{reason}`), not only the session's chat, which
+  nobody reads for a cloud Routine. A PR it opened goes in the row's Source link.
+  When the cause is gone (the run worked again), set the row to `info only` with a
+  dated line.
+- Tick **Reviewed** on every row it has looked at.
+- Nothing wrong: no message and no Inbox row.
+
 ---
 
 ## 7. Hard Rules
 
 - Never perform domain actions directly. The orchestrator's only writes are Inbox rows
-  with Source `agent` (§5), its run-log row, the §8 section moves (through
-  asana-maintenance) and, locally, `dispatch-log.json`.
-- Never edit specs, `dream.md` included, during a run. Spec fixes go through a PR.
+  with Source `agent` (§5), its run-log row, the §8 section moves (following
+  `skills/asana-writes`), the §6a ticks and fix PRs, locally `dispatch-log.json`, and in a build swarm the merge of
+  builder branches into the session branch plus one PR, after Sean's yes (`skills/swarm` §2 step 7).
+- Never edit specs, `dream.md` included, during a run. Spec fixes go through a PR (a
+  build swarm's worktree branches count: they land only through that PR).
 - Never skip an agent because its last run was recent: respect the trigger schedule.
 - Never run destructive Asana operations (task delete, project archive): not in scope
   for any agent. Refuse and log if somehow dispatched. Never delete Inbox rows.
@@ -407,7 +463,7 @@ board's replies and columns), roadmap-watch and the practice approvals run.
    BOB Market Rollouts `1220436356920176`, with their section, assignee, completed
    flag, `Jira status` field and the date they came into their section (stories). A
    board this account can't read: skip it and say so in the summary. Move a task only
-   when one of these rules fits it exactly, through asana-maintenance ("Route Task",
+   when one of these rules fits it exactly, following `skills/asana-writes` (a section move,
    one call at a time, no comment, no completion):
 
    | Rule | Board | Task | Moves to |
@@ -439,7 +495,7 @@ board's replies and columns), roadmap-watch and the practice approvals run.
    subtask already links that task: name "{task title}: {where it is} → {where it
    should go}", notes with the task link and why in one or two lines. No names or
    emails of clinicians. **Ticking a subtask is the OK**: the next run (or "do the
-   board moves" in any session) makes that move through asana-maintenance and
+   board moves" in any session) makes that move (`skills/asana-writes`) and
    comments "Moved {date}" on the subtask. Commenting "skip" drops it. A subtask whose
    task has since moved or closed by itself: comment "Done: settled" and tick it.
    Registration subtasks are information only; they close when the practice is
