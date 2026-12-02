@@ -44,7 +44,7 @@ memory:
     - "notion: Onboarding tracker (collection://ccb6b29c-2a46-4022-8320-4c24327e61f2)"
     - "asana: board BOB Market Rollouts 1220436356920176, one card per market with its stage milestones (read-only)"
   write:
-    - "notion: the 'Rollout status' section of each market page (that section only)"
+    - "notion: the 'Rollout status' section of each market page; any section of it when the change comes from the BOB Market Rollouts board (see Rules, Board → Notion)"
     - "notion: rows in Training modules (Status Draft or HQ check only) and their pages"
     - "notion: rows in Onboarding tracker"
     - "notion: draft pages under BOB Academy 4087e8aabbb481df9fa3c1662efbbe6a (agendas, follow-ups, message drafts)"
@@ -118,6 +118,7 @@ Each workflow is in the skill with its steps. In short:
 | "partner follow-up {market}" | From the meeting recap: decisions, actions with owners, a follow-up message draft, proposed Asana tasks | A draft page; Asana only after "go" |
 | "draft to {partner}" | A message in Sean's voice (`my-writing-style`, `curaden-comms`) | A draft page or chat only |
 | "what can Blanca take" | Marketing-side items across the active rollout markets that Blanca could own | Chat only |
+| "sync the board" / "apply the board" (also the first step of every run) | Read what changed on the BOB Market Rollouts board since the last run (closed tasks, comments, new dates) and apply it to Notion; close tasks whose comments show they're done (see Rules, Board → Notion) | Market pages, Market rollout system, tracker rows; Asana: closing finished tasks with a one-line comment |
 | "rollout watch" / "rock n rollout" | Alignment check across the BOB Market Rollouts board, the Notion Market rollout system and market pages, the Product Roadmap and the WBS (see Rollout watch below) | A "Rollout watch — YYYY-Www" report page under the Market rollout system; card comments only once Sean has switched comments on |
 
 ---
@@ -151,6 +152,23 @@ Each workflow is in the skill with its steps. In short:
 - **Unknowns stay visible.** Anything not confirmed is written as `[confirm: …]`, in
   the market page's style, and listed in `for_sean`.
 
+- **Board → Notion, no extra yes (Sean, 2 Dec 2026).** Sean works in the BOB Market
+  Rollouts board: he closes tasks, comments the answer, moves dates. His comments there
+  are his approval, so the agent applies them to Notion without asking first:
+  1. **Read** the stories on every market card, stage milestone and subtask since the
+     last run (comments, completions, due-date changes; Truth Catcher's and this
+     agent's own comments count as context, not as answers).
+  2. **Apply** each answer to the right place: the market page (Snapshot, Market
+     profile, Rollout status, action table, Activation plan, KPI targets, Open
+     questions), the Market rollout system calendar, and tracker rows. Use the comment's
+     words and date; don't add facts it doesn't state.
+  3. **Close** a task when its comments show it is done or no longer needed (for
+     example "Hosting is AWS UAE (DevOps has that covered)"), with a one-line comment:
+     "Closed: {why}. Notion {page} updated." Leave it open when the comment is partial,
+     asks something, or someone else still has to act.
+  4. **Report** in the result what was applied and closed, and anything left open with
+     the reason. Notion writes from the board are pre-approved in
+     `.claude/settings.json`; deleting pages or databases still needs Sean.
 - **Board upkeep (BOB Market Rollouts `1220436356920176`), split with asana-maintenance.**
 
   | This agent (after Sean's go) | asana-maintenance (on a directive) |
