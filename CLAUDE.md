@@ -14,6 +14,8 @@ The following skills are available and will auto-load based on trigger phrases:
 - **`skills/curaden-communications/SKILL.md`** — RevolveNote sync, Jira-Notion BOB sync, Meeting Notes (Webex → Notion). The BOB weekly broadcast moved to `agents/announcements.md`
 - **`skills/webex-web/SKILL.md`** — The only way to work in Webex: post (with @mentions, files), read spaces, read meetings (AI summary, action items, transcript, recording). Webex web in Sean's Chrome via Claude in Chrome; no bot tokens. Load it before any Webex step
 
+- **`skills/dev-triage/SKILL.md`** — Sort an Asana task into development work for Phinamic (BOB App "In Development", which creates a Jira issue) or internal work; splits mixed tasks into one Jira-ready ticket plus one internal task
+
 Trigger phrases are defined in each SKILL.md frontmatter. Skills load their own reference files as needed.
 
 ## Agents
