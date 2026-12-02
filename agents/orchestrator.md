@@ -67,6 +67,7 @@ moved to `skills/swarm`; the run-log check moved here from `RUNTIME.md` (§6a).
 | `make a skill for *` / `turn this into a skill` / `teach the agents *` / `add skill <github url>` | `skills/swarm` Capability loop: a general-purpose subagent as skill-smith, then one as verifier; an outside skill is read in full and vendored with its licence and credit |
 | `check alignment` / `scan asana` / `truth catcher` | truth-catcher |
 | `check intake` / `app tasks board` / `what requests are waiting` | truth-catcher, App Tasks, Requests & Feedback board only |
+| `reminder round` / `remind people` / `who forgot` / `what does ✅ mean` | truth-catcher's weekly reminder round, or just the legend: `skills/emoji-signals` |
 | `pause App Tasks` | truth-catcher: Sean puts the App Tasks board back in preview (spec "App Tasks board" rollout line + `dream.md` §5) |
 | `app support` / `support requests` / `reply to *` / `post the support replies` / `done on *` / `my support requests` / `support faq *` / `teach support: *` | app-support |
 | `boom boom` / `boom boom derek` / `boom boom team` / `boom boom phinamic` / `check derek` / `derek rundown` / `ping derek` / `what does derek owe` | boom-boom-derek (run now, any session with Notion + Atlassian: page refresh, Jira digest comment and nudges; no Webex since 2 Dec 2026) |
