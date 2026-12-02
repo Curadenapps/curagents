@@ -239,9 +239,9 @@ pane; the sign-in persists).
 > Check the switch as `RUNTIME.md` describes, then do the "Webex courier" run exactly
 > as `docs/webex-courier.md` describes. Live: don't ask me first.
 
-Keep on the Personal desktop app: the Webex courier. Switch off there: "Boom Boom
-Derek" (08:45; retired 2 Dec 2026 when Boom Boom moved to Jira, its prompt now only logs
-`no-op`), Roadmap watch (PC), Webex keep-alive (retired), Roadmap dashboard refresh (on
+Keep on the Personal desktop app: the Webex courier, and "Boom Boom Derek" (08:45;
+retired 2 Dec 2026 when Boom Boom moved to Jira: its prompt only logs `no-op`, Sean
+keeps it on). Switch off there: Roadmap watch (PC), Webex keep-alive (retired), Roadmap dashboard refresh (on
 click). Not moved: Boom Boom queued and the Asana ↔ Notion sync (retired), the old App
 team digest (delete).
 

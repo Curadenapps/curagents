@@ -28,9 +28,8 @@ and of the specs. What changed, in one PR:
 - **Boom Boom leaves Webex** (Sean, 2 Dec): it delivers in Jira, one digest comment a
   day on a standing BA issue (label `boom-boom`, created by its first run) and short
   nudges on the team's own tickets; detail stays on the Notion page. The Personal PC
-  backup task is retired (its prompt now only logs `no-op`; switch it off when you're
-  at the Personal app). Khanh's Jira account (`khanh.nq`) was found and added: confirm
-  it's him. Jira access from the Curaden cloud works again (2 Dec: 20 open BA tickets
+  backup task is retired: its prompt only logs `no-op`, and Sean keeps it on (no need to
+  switch it off). Khanh's Jira account (`khanh.nq`) confirmed by Sean. Jira access from the Curaden cloud works again (2 Dec: 20 open BA tickets
   read), so item 1 below may be stale.
 - **Fewer tokens per run:** App Support gate first (only that section is read on a
   quiet hour; `RUNTIME.md` rule 6), rarely used App Support sections moved to
@@ -146,7 +145,7 @@ Decisions (Sean, 25 Nov):
 Courier and Boom Boom should run on their own. Open on the Personal PC:
 - Two courier sessions fired for the 25 Nov 09:02 slot. That's fine now: the slot
   claim (RUNTIME step 0) stops the second copy before it opens Webex.
-- The old `boom-boom-derek` PC task: retired 2 Dec (prompt logs `no-op`). Switch it off.
+- The old `boom-boom-derek` PC task: retired 2 Dec (prompt logs `no-op`); Sean keeps it on.
 - The 17:02 and 08:02 slots are often missed (PC asleep or app closed).
 
 ## Needs Sean (he can't be done by an agent)

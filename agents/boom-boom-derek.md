@@ -89,7 +89,7 @@ Channel and the sign-off.
 
 | Rule | Decision |
 |------|----------|
-| People | **The Phinamic team**, two people tracked by name. **Derek La**, technical owner: Jira `712020:078ef74c-95c3-45a8-ad5e-20e816c4b176`; emails `derek.la@phinamic.com` and `derek@phinamic.com`; Notion Team Directory page `2ab7e8aabbb48003a865f7f593144546`; no Asana account; identify him only by these, never by first name. **Khanh Nguyen**, Business Analyst: Jira `712020:437cf62e-a9d7-4cbb-8482-ed70ed7c6c4f` (display name `khanh.nq`, the only Khanh on curaden-apps, found 2 Dec 2026; Sean to confirm); Webex display name `Khanh Nguyen` (how Webex Sweep's captures name him). **Ky** and the rest of the team read the chat but aren't tracked or @mentioned. |
+| People | **The Phinamic team**, two people tracked by name. **Derek La**, technical owner: Jira `712020:078ef74c-95c3-45a8-ad5e-20e816c4b176`; emails `derek.la@phinamic.com` and `derek@phinamic.com`; Notion Team Directory page `2ab7e8aabbb48003a865f7f593144546`; no Asana account; identify him only by these, never by first name. **Khanh Nguyen**, Business Analyst: Jira `712020:437cf62e-a9d7-4cbb-8482-ed70ed7c6c4f` (display name `khanh.nq`, the only Khanh on curaden-apps, confirmed by Sean 2 Dec 2026); Webex display name `Khanh Nguyen` (how Webex Sweep's captures name Khanh). **Ky** and the rest of the team read the chat but aren't tracked or @mentioned. |
 | Owners | Each item belongs to whoever its source names. Flows, rules, requirements and documentation lean to Khanh, the build to Derek, but never guess: an item with no named owner is "Phinamic team" and Derek decides who takes it. |
 | Autonomous | Live. Scheduled runs deliver without asking. Sean can also say "boom boom" any time for a run now. |
 | Delivery (2 Dec 2026) | **Jira and Notion only.** No Webex: no outbox row, no courier, no PC. The Atlassian connector writes as Sean's curaden-apps account; every comment is signed as the agent. If Jira can't be reached, the run still rewrites the page and logs `partial` ("no delivery: Jira unavailable"); the next run delivers. Never falls back to Webex. |
@@ -226,8 +226,8 @@ One source failing never stops the run: mark it `unavailable` and carry on.
    - **Digest comment:** the ping (below) as ONE comment on the digest issue, with
      `contentFormat: "adf"` so the owners are real mention nodes
      (`{"type": "mention", "attrs": {"id": "<accountId>"}}`) with the account IDs in
-     "People": Derek every time; Khanh only on an item she owns that needs her answer,
-     otherwise her name in plain text (Sean, 11 Nov). If the ADF call fails,
+     "People": Derek every time; Khanh only on an item Khanh owns that needs Khanh's
+     answer, otherwise the name in plain text (Sean, 11 Nov). If the ADF call fails,
      retry once as markdown with the names in plain text (Derek, the assignee, is
      still notified). Today's comment already there → edit it (`commentId`), never add
      a second.
@@ -294,7 +294,7 @@ Since 2 Dec 2026 the whole run, delivery included, happens in the cloud.
 | "boom boom" from Sean | Any session with the Notion and Atlassian connectors | Same; edits today's digest comment instead of adding one |
 
 No PC step. The Personal PC task "Boom Boom Derek" (the old Webex backup poster) is
-retired: its prompt logs `no-op` until Sean switches it off. Webex outbox rows with
+retired: its prompt only logs `no-op`, and Sean keeps it on (2 Dec). Webex outbox rows with
 Agent `boom-boom-derek` are old: the courier sets them to `Dropped`.
 
 **Missed runs:** the next morning's run covers everything since the last digest. If
