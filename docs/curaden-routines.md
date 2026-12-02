@@ -85,8 +85,8 @@ Schedule: Thursdays 14:00.
 ### Boom Boom Derek (Curaden)
 
 Schedule: weekdays 08:20. Connectors: Notion, Asana, Atlassian. Since 2 Dec 2026 it
-delivers itself in Jira (digest comment + ticket nudges), no Webex, no PC. The live
-prompt (updated 2 Dec) works before and after that spec change is on `main`:
+delivers itself (digest comment on its Confluence page, Jira ticket nudges), no Webex,
+no PC. The live prompt (updated 2 Dec) names no channel, so the spec decides:
 
 > Account: Curaden. Fetch `Curadenapps/curagents` and read every file from
 > `origin/main` (never merge or push). Check the switch as `RUNTIME.md` describes:
@@ -94,9 +94,8 @@ prompt (updated 2 Dec) works before and after that spec change is on `main`:
 > isn't Curaden, log `no-op` and stop.
 > Then run Boom Boom Derek exactly as `agents/boom-boom-derek.md` describes for a
 > cloud run: refresh the page from Notion, Asana, Jira, Confluence, the WBS and what
-> Webex Sweep captured, and if the rules say ping, deliver it exactly as the spec says
-> (since 2 Dec 2026: the Jira digest comment and ticket nudges; an older spec on
-> `main` that still says Webex outbox: write that row). Never post to Webex yourself.
+> Webex Sweep captured, and if the rules say ping, deliver it exactly as the spec says.
+> Never post to Webex yourself.
 > Live: don't ask first.
 > Last step, always, also on failure: one row in the Agent run log as `RUNTIME.md`
 > describes (Agent `boom-boom-derek`, Where Cloud, Account Curaden).

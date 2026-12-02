@@ -137,7 +137,7 @@ write a roadmap row from it.
      Never change an existing row's Product.
    - **Jira issues with no row:** skip if the key is on a Cut row or named in any
      row's "merged into" callout or Notes, or the issue is labelled `boom-boom` (Boom
-     Boom Derek's digest issue, not product work). Otherwise create a row: Name = summary,
+     Boom Derek's old digest issue BA-350, closed 2 Dec; not product work). Otherwise create a row: Name = summary,
      Jira Key, Status as above, Level Task (Feature for Epics), Product "BOB" (or
      "Curaprox App" when clearly about that app), best-fit Module, Description = one
      line. Skip sub-tasks.

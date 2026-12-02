@@ -39,7 +39,7 @@ everything else is a skill. Where and when each runs: [`RUNTIME.md`](RUNTIME.md)
 |-------|--------------|------|
 | [orchestrator](agents/orchestrator.md) | Router; agent status and Inbox check-up; daily board moves; weekday run-log check | On request; Routines weekdays 07:45 and 10:15 |
 | [truth-catcher](agents/truth-catcher.md) | Notion roadmap vs Asana BOB App, and the App Tasks intake board | Routine weekdays 07:58 + 13:58 |
-| [boom-boom-derek](agents/boom-boom-derek.md) | What the Phinamic team owes; a daily digest comment in Jira and nudges on their tickets | Routine weekdays 08:20, delivers itself (no Webex, no PC) |
+| [boom-boom-derek](agents/boom-boom-derek.md) | What the Phinamic team owes; a daily digest comment on its Confluence page and nudges on their Jira tickets | Routine weekdays 08:20, delivers itself (no Webex, no PC) |
 | [app-support](agents/app-support.md) | Answers every "App Requests & Feedback" submission; bugs to Jira | Routines hourly (Fabian Mon–Thu, Sean Fri) |
 | [webex-sweep](agents/webex-sweep.md) | Watched Webex spaces and meetings → Inbox log and Asana triage | Inside the PC Webex courier |
 | [meeting-notes](agents/meeting-notes.md) | Webex recap or Yogurt recording → Notion recap page | On request (PC) |

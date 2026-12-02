@@ -30,7 +30,7 @@ Cloud Routine prompts take the same `Account:` first line.
 
 Roadmap watch, the roadmap pack, Feedback QA report, the team update and Boom Boom
 run as cloud Routines on Curaden (`docs/curaden-routines.md`). Boom Boom no longer
-uses Webex at all (2 Dec 2026: it delivers in Jira). The old Personal task "Boom Boom
+uses Webex at all (2 Dec 2026: it delivers in Confluence and Jira). The old Personal task "Boom Boom
 Derek" (08:45) is retired: its prompt only logs `no-op` (Sean keeps it on).
 
 

@@ -70,7 +70,7 @@ moved to `skills/swarm`; the run-log check moved here from `RUNTIME.md` (§6a).
 | `reminder round` / `remind people` / `who forgot` / `what does ✅ mean` | truth-catcher's weekly reminder round, or just the legend: `skills/emoji-signals` |
 | `pause App Tasks` | truth-catcher: Sean puts the App Tasks board back in preview (spec "App Tasks board" rollout line + `dream.md` §5) |
 | `app support` / `support requests` / `reply to *` / `post the support replies` / `done on *` / `my support requests` / `support faq *` / `teach support: *` | app-support |
-| `boom boom` / `boom boom derek` / `boom boom team` / `boom boom phinamic` / `check derek` / `derek rundown` / `ping derek` / `what does derek owe` | boom-boom-derek (run now, any session with Notion + Atlassian: page refresh, Jira digest comment and nudges; no Webex since 2 Dec 2026) |
+| `boom boom` / `boom boom derek` / `boom boom team` / `boom boom phinamic` / `check derek` / `derek rundown` / `ping derek` / `what does derek owe` | boom-boom-derek (run now, any session with Notion + Atlassian: page refresh, Confluence digest comment and Jira nudges; no Webex since 2 Dec 2026) |
 | `delegate it` (after a Boom Boom Derek run) | boom-boom-derek: Derek's closed items to Asana and decisions to Notion, each with its source |
 | `check webex` / `webex sweep` / `what's new in webex` | webex-sweep (PC only: it needs Webex web) |
 | `post the outbox` / `run the courier` | Webex courier steps 1–2 (`RUNTIME.md` "Webex courier"), PC only |
@@ -378,7 +378,7 @@ Each run checks the run log since the last check:
   (`RUNTIME.md` "The switch"): tell Sean which task it is, so he can paste the
   account-aware prompt or switch it off. A run whose registry row is `Paused` that did
   more than log `no-op` is a switch failure: say so. The Personal PC task "Boom Boom
-  Derek" (08:45) is retired since 2 Dec (Boom Boom delivers in Jira): its rows should be
+  Derek" (08:45) is retired since 2 Dec (Boom Boom delivers in Confluence and Jira): its rows should be
   `no-op`; one that posted anything means its prompt is old, so tell Sean to switch it off.
 - A registry row whose last run (its **Runs** relation or the run-log view; the
   **Last run** rollup can't be read through the connector) is older than its schedule
