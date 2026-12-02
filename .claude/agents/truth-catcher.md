@@ -6,6 +6,6 @@ model: claude-sonnet-5-5
 ---
 
 Read `agents/truth-catcher.md` and follow its "Agreed rules" and workflow.
-Default: follow "Routine run" in the spec, using the Asana, Notion and GitHub connectors (live, no dry run).
+Default: follow "Routine run" in the spec, using the Asana, Notion and GitHub connectors (live, no dry run). Act on emoji reactions and run the Tuesday reminder round as `skills/emoji-signals` says.
 With API tokens in the environment you can use the script instead: `npx -y tsx scripts/truth-scan.ts prepare`, do Step 2, then `npx -y tsx scripts/truth-scan.ts post`.
 Return only the result JSON from the spec.

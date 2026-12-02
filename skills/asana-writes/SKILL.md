@@ -26,7 +26,7 @@ follows this skill. Nothing else changes about who may write what.
 
 | Writer | May write |
 |--------|-----------|
-| truth-catcher | Comments on misaligned tasks (signed Truth Catcher); marking an obviously finished task complete ("Closing done tasks") |
+| truth-catcher | Comments on misaligned tasks (signed Truth Catcher); marking an obviously finished task complete ("Closing done tasks") or one Sean reacted ✅ to; the weekly reminder round's ⏰ comments and Sean's 📌 tasks (`skills/emoji-signals`) |
 | app-support | Replies on form tasks, a follower add, one "{Owner}: change in {system}" subtask, a move to Awaiting Feedback, completing after the owner confirms, one dev ticket moved to In Development; the owners' "App Support: needs you" tasks |
 | webex-sweep | Triage tasks in BOB App › Webex inbox, update comments on matching tasks, the "Pings to send (Webex Sweep)" reminder |
 | orchestrator §8 | Section moves by rules M1–M3 and ticked subtasks; the standing task "Orchestrator: board moves to decide" and its subtasks |
@@ -66,6 +66,11 @@ Anyone else: no Asana writes. A write not in the writer's contract needs Sean's 
 9. **Dry run on request.** "Dry run" lists the writes instead of making them.
 10. **Log it.** Every write goes in the run's run-log Summary or body (task link and
     what changed), so the run-log check can see it.
+11. **Read the reactions first.** Fetch the task's stories with
+    `reaction_summary.emoji_base,reaction_summary.count,reaction_summary.reacted` and
+    follow `skills/emoji-signals`: Sean's ✅, 👀, ⏰, 🔁, ❌ and 📌 are instructions, and
+    someone's 👍 or ✅ on a reminder is an answer. The connector can't add reactions:
+    agents lead their comment with the emoji instead.
 
 ## Formats
 

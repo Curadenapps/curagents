@@ -29,7 +29,7 @@ session. After adding or renaming a skill run `bash scripts/sync-skill-wrappers.
 
 - Work: `feedback-qa`, `curaden-communications`, `market-rollout`, `growth`, `dev-triage`, `uat`
 - Tools and systems: `webex-web` (the only way to work in Webex; load it before any Webex step), `bob-admin`, `bob-support`, `bob-qa` (PC only, the person's own sign-in)
-- Shared rules: `asana-writes` (every Asana write), `brand-check` (approval gates, clinical claims, Webflow gate), `release` (manual only), `roadmap-pack`, `swarm` (building with subagents)
+- Shared rules: `asana-writes` (every Asana write), `emoji-signals` (what reactions mean, the weekly reminder round), `brand-check` (approval gates, clinical claims, Webflow gate), `release` (manual only), `roadmap-pack`, `swarm` (building with subagents)
 
 ## Agents
 

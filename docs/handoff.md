@@ -7,6 +7,23 @@ finish one of the items, so the next session starts from the truth.
 
 Older sections (6–23 Nov and the 5 Nov "Where things stand") are in `docs/archive/handoff-history.md`.
 
+## 2 Dec (later): emoji signals and the weekly reminder round
+
+Sean: agents may use emojis, reactions can tell them to act, and people forget, so they
+get reminded weekly, in steps. `skills/emoji-signals` holds the legend (✅ done / close,
+👍 seen, 👀 Sean's on it, ⏰ keep reminding, 🔁 check again, ❌ wrong / not mine, 📌 make
+Sean a task) and the round. Truth Catcher acts on reactions in every run and runs the
+round on Tuesday's first run (three ⏰ reminders a week apart, then a 🚩 Inbox row for
+Sean; at most 15 a round; Phinamic left to Boom Boom). Every Asana writer reads
+reactions first (`skills/asana-writes` rule 11).
+
+- The Asana connector reads reactions (`reaction_summary`, checked 2 Dec) but has no
+  tool to add one, so agents lead their comments with the emoji. Notion can add
+  reactions (`notion-set-comment-reaction`).
+- `reacted: true` only says Sean reacted; other people show as a count. On a reminder,
+  someone else's reaction is read as the addressee's.
+- To check: the first round on Tue 8 Dec (refinements row 6).
+
 ## 2 Dec: audit, 19 agents → 11, cheaper scheduled runs
 
 An audit of the run log (18 Nov – 2 Dec, 301 runs: 0 failed, 15 partial, 66% `no-op`)
@@ -210,6 +227,7 @@ overtaken by the migration).
 | 3 | First Monday roadmap run (7 Dec): sync counts, report and pack all in one row; no `partial` from GitHub or KPIs | Merged run, 2 Dec | `agents/roadmap-watch.md` |
 | 4 | Courier: only about 17 of 44 slots logged 18 Nov – 2 Dec, the 17:02 slot mostly missing (PC off or app closed). If that holds, drop the 17:02 slot | Missed runs | `docs/webex-courier.md`, PC task |
 | 5 | Truth Catcher and the courier could use the same gate as App Support (8 of 20 Truth Catcher runs were `no-op`) | Tokens | `agents/truth-catcher.md`, `docs/webex-courier.md` |
+| 6 | First weekly reminder round (Tue 8 Dec, Truth Catcher 07:58): did it stay under 15 comments, skip Phinamic and guest-follower tasks, and read reactions right? Adjust the steps or the cap if people find it noisy | New round, 2 Dec | `skills/emoji-signals`, `agents/truth-catcher.md` |
 
 ## Useful IDs
 
