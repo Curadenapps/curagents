@@ -25,8 +25,9 @@ and of the specs. What changed, in one PR:
   optional sources are skipped with a line, `partial` only when roadmap or Jira fail.
 - **Run-log check** moved into `agents/orchestrator.md` §6a and now writes its own row
   (before, nothing showed it ran).
-- **Switch:** a scheduled prompt that names no account now stops instead of running
-  (the Personal "Boom Boom Derek" PC task double-posted on 27 Nov this way).
+- **Boom Boom PC backup kept:** the Personal task "Boom Boom Derek" (08:45) stays,
+  because only the Personal account can post to Webex (Sean, 2 Dec). It posts only a
+  Queued row and the Marker check stops a second copy.
 - **Fewer tokens per run:** App Support gate first (only that section is read on a
   quiet hour; `RUNTIME.md` rule 6), rarely used App Support sections moved to
   `docs/app-support-reference.md`, the courier steps to `docs/webex-courier.md`,
@@ -148,14 +149,23 @@ Courier and Boom Boom should run on their own. Open on the Personal PC:
 ## Needs Sean (he can't be done by an agent)
 
 0. **From the 2 Dec audit** (each a minute in the app):
-   - "App Support (Curaden)" Routine: schedule to Fridays only, cron `50 6-18 * * 5`
-     (UTC), and paste the new prompt from `docs/curaden-routines.md`. It still fires
-     every weekday: 117 of its 135 runs were `no-op`.
-   - Personal desktop app: delete the scheduled task "Boom Boom Derek" (double post on
-     27 Nov; it now stops on its own, but it still fires).
-   - Curaden Routines: delete "Roadmap pack (Curaden)" and "Roadmap ← Jira sync
-     (Curaden)", set their registry rows to `Paused`, and paste the new "Roadmap watch
-     (Curaden)" prompt. Paste the updated "Agent run log check (Curaden)" prompt.
+   - ~~"App Support (Curaden)" Routine to Fridays only~~: done 2 Dec (cron
+     `50 6-18 * * 5` UTC, new prompt; next run Fri 4 Dec 07:50). Before, 117 of its 135
+     runs were `no-op`.
+   - After this PR merges (a session on the Curaden account can do it with RemoteTrigger):
+     disable "Roadmap pack (Curaden)" and "Roadmap ← Jira sync (Curaden)" and set their
+     registry rows to `Paused` (both log `no-op` on their own until then), and update
+     the "Roadmap watch (Curaden)" and "Agent run log check (Curaden)" prompts from
+     `docs/curaden-routines.md`. The Agent registry was cross-checked on 2 Dec (rows for
+     the Boom Boom PC backup and the Roadmap pack added, archived agents `Paused`).
+   - **Webex from the cloud (the big one):** Cisco's official "Webex for Claude"
+     connector (Claude connector directory; servers at `mcp.webexapis.com`, e.g.
+     `/mcp/webex-messaging`) posts, replies in threads, attaches files and reads spaces
+     and meeting summaries, as Sean through Webex OAuth: no bot, no browser, no DOM. Two
+     approvals: the Webex org admin enables the MCP server in Control Hub, and Curaden IT
+     allows the connector for the Claude org. Then Sean connects it once on the Curaden
+     account, and the courier, Webex Sweep and the Boom Boom post can move into cloud
+     Routines; the two Personal PC tasks retire after a week of clean runs.
    - Fabian: sign in to Asana (or connect Claude in Chrome) on his PC (the invite run
      was signed out 4 times, 30 Nov – 2 Dec), and set `BOB_ADMIN_AUTO_APPROVE=1` as a
      Windows user variable (2 Dec practice approvals ran as a dry run).

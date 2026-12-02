@@ -373,10 +373,11 @@ Each run checks the run log since the last check:
   it's the PC (asleep, desktop app closed, Webex signed out), tell Sean what to fix.
 - Two rows for the same scheduled run from different accounts is a double run: say
   so to Sean once, naming the account that should pause its copy.
-- A row with Account `unknown`, or a run whose registry row is `Paused`, comes from an
-  old prompt that names no account: since 2 Dec those stop (`RUNTIME.md` "The
-  switch"), so it means the task still exists somewhere. Tell Sean which task to
-  delete (e.g. the Personal PC task "Boom Boom Derek" that double-posted on 27 Nov).
+- A row with Account `unknown` comes from an old prompt that names no account
+  (`RUNTIME.md` "The switch"): tell Sean which task it is, so he can paste the
+  account-aware prompt or switch it off. A run whose registry row is `Paused` that did
+  more than log `no-op` is a switch failure: say so. The Personal PC task "Boom Boom
+  Derek" (08:45) is a kept backup, not a stray: flag it only if it posted a second copy.
 - A registry row whose last run (its **Runs** relation or the run-log view; the
   **Last run** rollup can't be read through the connector) is older than its schedule
   allows is a missed run.

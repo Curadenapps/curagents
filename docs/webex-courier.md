@@ -27,9 +27,10 @@ Cloud Routine prompts take the same `Account:` first line.
 | Scheduled task | When (Zurich) | `{name}` |
 |----------------|---------------|----------|
 | Webex courier (Personal) | Weekdays 08:02, 09:02, 12:02, 17:02 (cron `2 8,9,12,17 * * 1-5`) | Webex courier |
+| Boom Boom Derek (Personal) | Weekdays 08:45 | Backup poster: posts today's Queued Boom Boom row (steps 1–2 of the courier run below for that one row), runs the full agent only if the cloud Routine left no run-log row today. Kept on purpose (2 Dec 2026): only this account can post to Webex |
 
-That is the only PC task. Boom Boom Derek, Roadmap watch, the roadmap pack, Feedback QA
-report and the team update run as cloud Routines on Curaden (`docs/curaden-routines.md`).
+Roadmap watch, the roadmap pack, Feedback QA report, the team update and the Boom Boom
+thinking run as cloud Routines on Curaden (`docs/curaden-routines.md`).
 
 
 ## PC runs

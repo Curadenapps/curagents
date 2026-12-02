@@ -188,25 +188,35 @@ weekdays 08:15 (after Fabian's 07:45). Connectors: Notion, Asana.
 ### App Support (Curaden)
 
 Schedule: **Fridays only**, hourly 07:50–19:50 (cron `50 6-18 * * 5` UTC; an hour later
-in summer time). Sean's cover day since 26 Nov 2026; Fabian's Routine runs Mon–Thu. Until
-2 Dec the Routine still fired every weekday and logged "Fabian's day" 13 times a day:
-change its schedule to the cron above. Connectors: Asana, Notion only. Created 10 Nov
-2026 as `trig_01NzNgUy17FxJiHFc8otT4oS`.
+in summer time). Sean's cover day since 26 Nov 2026; Fabian's Routine runs Mon–Thu. Set
+on 2 Dec 2026 (before, it fired every weekday and logged "Fabian's day" 13 times a day).
+Connectors: Asana, Notion only. Created 10 Nov 2026 as `trig_01NzNgUy17FxJiHFc8otT4oS`.
+The live prompt also works before this spec's gate section is on `main`:
 
 > Account: Curaden. Fetch `Curadenapps/curagents` and read every file from
 > `origin/main` (never merge or push). Check the switch as `RUNTIME.md` describes:
 > find the Agent registry row whose Started by names "App Support (Curaden)"; if its
-> Account isn't Curaden, log `no-op` and stop.
-> Then do only the gate in `agents/app-support.md` "Scheduled runs: gate first" (read
-> just that section, as `RUNTIME.md` rule 6 says). If it finds no work, log `no-op`
-> and stop. Otherwise do the run exactly as `agents/app-support.md` "Scheduled run"
-> describes, writing every reply in Sean's voice (`docs/app-support-voice-sean.md`),
-> also when covering Fabian. Never edit BOB Admin, handle passwords or write personal
-> data outside Asana. Don't commit or push.
+> Account isn't Curaden, log `no-op` and stop. If `agents/app-support.md` isn't on
+> `origin/main`, log `no-op` ("spec not merged") and stop.
+> This Routine runs on Fridays only, Sean's cover day (Fabian's Routine runs Mon-Thu).
+> It handles Sean's requests (BOB) and Fabian's as `agents/app-support.md` "Two
+> Routines, split by owner" says; say so in the run log.
+> Gate first: if `agents/app-support.md` has a section "Scheduled runs: gate first",
+> read just that section (`RUNTIME.md` rule 6) and do only its gate; if it finds no
+> work, log `no-op` and stop. If that section isn't there yet, the check is: nothing
+> new since the last run-log row, log `no-op` and stop.
+> Otherwise do the run exactly as `agents/app-support.md` "Scheduled run" describes,
+> writing every reply in Sean's voice exactly as `docs/app-support-voice-sean.md` says,
+> with its sign-off, also when covering Fabian: answer every request on its own from
+> the FAQs; send bugs and product gaps to Jira by moving one ticket into In Development
+> on BOB App; hold only what the spec says for the owner's "App Support: needs you"
+> task; post the held replies the owner ticked; record anonymised FAQ candidates and
+> voice notes. Never edit BOB Admin, handle passwords or write personal data outside
+> Asana. Don't commit or push.
 > Last step, always, also on failure: one row in the Agent run log as `RUNTIME.md`
 > describes (Agent `app-support`, Where Cloud, Account Curaden), with the FAQ
-> candidates, voice notes and dev tickets in its body. If the Asana or Notion
-> connector is missing, log `failed` with which one.
+> candidates, voice notes and dev tickets in its body. Use the Asana and Notion
+> connectors; if either is missing, log `failed` with which one.
 
 ## PC scheduled task (Personal desktop app): the Webex courier
 
@@ -225,8 +235,9 @@ pane; the sign-in persists).
 > Check the switch as `RUNTIME.md` describes, then do the "Webex courier" run exactly
 > as `docs/webex-courier.md` describes. Live: don't ask me first.
 
-Switch off on the Personal desktop app once the cloud copies run: Boom Boom Derek
-(PC) (still firing on 2 Dec and double-posted on 27 Nov: delete it), Roadmap watch (PC), Webex keep-alive (retired), Roadmap dashboard refresh (on
+Keep on the Personal desktop app: the Webex courier and the "Boom Boom Derek" backup
+poster (weekdays 08:45; only this account can post to Webex, Sean 2 Dec 2026). Switch
+off there: Roadmap watch (PC), Webex keep-alive (retired), Roadmap dashboard refresh (on
 click). Not moved: Boom Boom queued and the Asana ↔ Notion sync (retired), the old App
 team digest (delete).
 

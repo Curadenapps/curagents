@@ -46,11 +46,9 @@ what runs where; the table below is the background.
 
 1. Its prompt names the account it runs on (`Account: Curaden`, `Account: Personal`,
    or `Account: Fabian` for a Routine on Fabian Jöhl's Claude account, see the
-   paste-once prompt in `docs/webex-courier.md`). **A scheduled prompt that names no
-   account stops** (since 2 Dec 2026): write a run-log row with Outcome `no-op`,
-   Account `unknown` and Summary `switch: prompt names no account, delete or update
-   this task`, and do nothing else. Such prompts are old copies (the Personal PC task
-   "Boom Boom Derek" double-posted on 27 Nov this way); every current prompt names one.
+   paste-once prompt in `docs/webex-courier.md`). A prompt that names no account is from
+   before 23 Oct: skip the check, run as before, and log Account `unknown`. The run-log
+   check (`agents/orchestrator.md` §6a) lists those rows so Sean can update the old task.
 2. Find the row whose **Started by** names this task or Routine (read the registry in
    view mode, "Reading Notion" below; never SQL). If **Account** is
    `Paused`, or names another account, write a run-log row with Outcome `no-op` and
@@ -71,7 +69,7 @@ Done (Nov 2026). The history, runbook and prompts are in `docs/archive/`.
 
 | Agent | Where | Started by | Notes |
 |-------|-------|------------|-------|
-| `boom-boom-derek` | Cloud + courier | Claude Routine "Boom Boom Derek (Curaden)" (weekdays 08:20 Zurich); "boom boom" any time | Refreshes Derek's page from Notion, Asana, Jira, Confluence, the WBS and the Webex messages Webex Sweep captured; writes the ping to the Webex outbox (common chat by default). The courier posts it at 09:02. No PC backup any more (2 Dec 2026: the old Personal task double-posted on 27 Nov; delete it in the Personal desktop app) |
+| `boom-boom-derek` | Cloud + courier | Claude Routine "Boom Boom Derek (Curaden)" (weekdays 08:20 Zurich); "boom boom" any time | Refreshes Derek's page from Notion, Asana, Jira, Confluence, the WBS and the Webex messages Webex Sweep captured; writes the ping to the Webex outbox (common chat by default). The courier posts it at 09:02. Backup, kept on purpose (Sean, 2 Dec 2026: only the Personal account can post to Webex): the Personal PC task "Boom Boom Derek" (weekdays 08:45) posts today's Queued row at once (built-in browser, Claude in Chrome when signed out) and runs the full agent only if the Routine left no run-log row that day. No double post: it posts only a row that is still Queued and the Marker check (`markerCount`) stops a second copy; the courier then finds the row Posted and skips it |
 | `announcements` (post) | Courier | Sean ticks **Approved** on the Held outbox row (or says "post it") | The courier posts it on its next run |
 | `announcements` (draft) | Cloud | Claude Routine "Team update draft" (Thu 14:00 Zurich) | Writes the Notion draft and a Held outbox row |
 | `feedback-qa` (report) | Cloud + courier | Claude Routine "Feedback QA report (Curaden)" (Fri 10:10 Zurich); "send QA report" any time | Builds the PDF in the cloud and puts the post with the PDF attached in the outbox; the courier posts it to the QA space |
@@ -80,7 +78,7 @@ Done (Nov 2026). The history, runbook and prompts are in `docs/archive/`.
 | `truth-catcher` | Cloud | Claude Routine "Truth Catcher scan" (`trig_01BxmV4KaG4CPbZMU4GmMHa7`), weekdays 07:58 + 13:58 Zurich | Asana, Notion, GitHub connectors |
 | `roadmap-watch` (the Monday roadmap run) | Cloud + courier | Claude Routine "Roadmap watch (Curaden)" (Mon 07:40 Zurich); "roadmap watch" / "roadmap pack" any time | Since 2 Dec 2026 one run: step 0 Jira → roadmap sync (the only automation that writes roadmap rows from Jira), the drift report page, the pack (`skills/roadmap-pack`: picture and PDF on Roadmap Reports and Goals & Objectives), and two outbox rows for the common chat (Curaden / Phinamic, never App Team): the summary Queued, the pack Held until Sean ticks Approved. The old Routines "Roadmap pack (Curaden)" (Mon 08:40) and "Bob roadmap jira sync" (`trig_01EREg8Ra4divTV2Jomidy9g`, Thu 07:30) log `no-op` and stop until they're deleted |
 | Growth pulse, Rollout watch | Cloud | Claude Routines "Growth pulse (Curaden)" (Mon 09:10) and "Rollout watch (Curaden)" (Mon 09:40), **not created yet** (prompts in `docs/curaden-routines.md`; registry rows "On request" until then) | growth and market-rollout, drafts in Notion only |
-| Webex courier | **PC (Personal)** | Desktop app scheduled task "Webex courier (Personal)", weekdays 08:02, 09:02, 12:02, 17:02 Zurich | The only scheduled PC task: sign-in check, outbox, Webex Sweep (`docs/webex-courier.md`) |
+| Webex courier | **PC (Personal)** | Desktop app scheduled task "Webex courier (Personal)", weekdays 08:02, 09:02, 12:02, 17:02 Zurich | Sign-in check, outbox, Webex Sweep (`docs/webex-courier.md`). The other scheduled Personal PC task is the Boom Boom backup (row above) |
 | `webex-sweep` | **PC (courier)** | Inside the Personal task "Webex courier (Personal)" (weekdays 08:02, 09:02, 12:02, 17:02); "check webex" any time | Reads the watched spaces and new meetings (summary, action items, transcript); Inbox log rows (the check-up log), triage tasks in BOB App › Webex inbox, Asana comments, a "New in Jira" note in the common chat |
 | `bob-admin` CLI (BOB Admin) | **PC** | "bob admin …", "pending registrations", "create super user …" (`skills/bob-admin`) | Runs on the signed-in user's own session in `%USERPROFILE%\.bob-admin` (Sean or Fabian, each their own login). Not for cloud Routines: they have no sign-in. Writes only after a yes per action; prod writes locked by default |
 | `bob-support` CLI (App Support ↔ Admin Console) | **PC** | "bob-support", "support inbox", "check <task>" (`skills/bob-support`); Windows scheduled task "bob-support sweep (Fabian)", hourly 07:30–19:30 Mon–Thu (`bob-support schedule install`) | Ships with bob-admin; uses Fabian's bob-admin prod sign-in and his `ASANA_TOKEN`. The sweep is read-only in the Admin Console, writes internal Asana notes only when they change, and closes Awaiting Feedback tickets whose requester signed in since asking; with `NOTION_API_KEY` it checks registry row "Support sweep (Fabian)" and writes a run-log row (Agent `app-support`, Where PC), without the key it runs and logs to `%USERPROFILE%\.bob-admin\support-sweep.log` only. Admin Console changes only through `bob-support do`, on Fabian's yes, prod unlocked in his own shell |
@@ -204,5 +202,8 @@ lives in `agents/orchestrator.md` §6a since 2 Dec 2026. It writes its own run-l
 
 The paste-once prompt for PC tasks, the **Webex courier** run (steps 0–4) and the
 manual PC runs ("post it", "send QA report", "boom boom", "meeting notes") are in
-`docs/webex-courier.md`. A courier prompt that says "do the Webex courier run exactly
-as `RUNTIME.md` describes under 'PC runs'" means: follow `docs/webex-courier.md`.
+`docs/webex-courier.md`. A PC prompt that points at `RUNTIME.md` "PC runs" (the
+courier's "do the Webex courier run exactly as `RUNTIME.md` describes", or the Boom
+Boom backup's "`RUNTIME.md` ("PC runs" › "Webex courier" and "Manual PC runs")" and
+"the courier's step 1 and step 2 from `RUNTIME.md`") means the same sections of
+`docs/webex-courier.md`.
