@@ -221,8 +221,7 @@ inside the current BOB indexing workflow.
 ```
 
 **Monthly** (App Team; the Markets edition uses the same shape without
-Internals, and from December 2026; based on the April post in
-`scripts/send-webex-update.ps1`):
+Internals, and from December 2026; based on the April 2026 monthly post):
 
 ```markdown
 ## Updates — {Month YYYY}
