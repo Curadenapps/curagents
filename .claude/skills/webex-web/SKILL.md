@@ -5,7 +5,7 @@ description: >
   meetings (AI summary, action items, full transcript, recordings). Load it before
   any Webex step, for "post to Webex", "ping in Webex", "read the space", "what did
   he reply", "meeting summary", "meeting transcript", "Webex recording", "post the
-  update", "send QA report", "boom boom", or whenever an agent spec says Webex.
+  update", "send QA report", or whenever an agent spec says Webex.
   Runs in Webex web on Sean's own sign-in, in the Claude desktop app's built-in
   browser (Claude in Chrome as fallback), with three scripts: webex-post.js,
   webex-read.js, webex-meetings.js. No bot tokens.

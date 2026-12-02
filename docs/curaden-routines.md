@@ -84,7 +84,9 @@ Schedule: Thursdays 14:00.
 
 ### Boom Boom Derek (Curaden)
 
-Schedule: weekdays 08:20 (the Webex courier posts at 09:02). Connectors: Notion, Asana, Atlassian, GitHub.
+Schedule: weekdays 08:20. Connectors: Notion, Asana, Atlassian. Since 2 Dec 2026 it
+delivers itself in Jira (digest comment + ticket nudges), no Webex, no PC. The live
+prompt (updated 2 Dec) works before and after that spec change is on `main`:
 
 > Account: Curaden. Fetch `Curadenapps/curagents` and read every file from
 > `origin/main` (never merge or push). Check the switch as `RUNTIME.md` describes:
@@ -92,8 +94,10 @@ Schedule: weekdays 08:20 (the Webex courier posts at 09:02). Connectors: Notion,
 > isn't Curaden, log `no-op` and stop.
 > Then run Boom Boom Derek exactly as `agents/boom-boom-derek.md` describes for a
 > cloud run: refresh the page from Notion, Asana, Jira, Confluence, the WBS and what
-> Webex Sweep captured; if the rules say ping, write it to the Webex outbox (one row,
-> Status Queued). Never post to Webex yourself. Live: don't ask first.
+> Webex Sweep captured, and if the rules say ping, deliver it exactly as the spec says
+> (since 2 Dec 2026: the Jira digest comment and ticket nudges; an older spec on
+> `main` that still says Webex outbox: write that row). Never post to Webex yourself.
+> Live: don't ask first.
 > Last step, always, also on failure: one row in the Agent run log as `RUNTIME.md`
 > describes (Agent `boom-boom-derek`, Where Cloud, Account Curaden).
 
@@ -235,9 +239,9 @@ pane; the sign-in persists).
 > Check the switch as `RUNTIME.md` describes, then do the "Webex courier" run exactly
 > as `docs/webex-courier.md` describes. Live: don't ask me first.
 
-Keep on the Personal desktop app: the Webex courier and the "Boom Boom Derek" backup
-poster (weekdays 08:45; only this account can post to Webex, Sean 2 Dec 2026). Switch
-off there: Roadmap watch (PC), Webex keep-alive (retired), Roadmap dashboard refresh (on
+Keep on the Personal desktop app: the Webex courier. Switch off there: "Boom Boom
+Derek" (08:45; retired 2 Dec 2026 when Boom Boom moved to Jira, its prompt now only logs
+`no-op`), Roadmap watch (PC), Webex keep-alive (retired), Roadmap dashboard refresh (on
 click). Not moved: Boom Boom queued and the Asana ↔ Notion sync (retired), the old App
 team digest (delete).
 

@@ -27,10 +27,11 @@ Cloud Routine prompts take the same `Account:` first line.
 | Scheduled task | When (Zurich) | `{name}` |
 |----------------|---------------|----------|
 | Webex courier (Personal) | Weekdays 08:02, 09:02, 12:02, 17:02 (cron `2 8,9,12,17 * * 1-5`) | Webex courier |
-| Boom Boom Derek (Personal) | Weekdays 08:45 | Backup poster: posts today's Queued Boom Boom row (steps 1–2 of the courier run below for that one row), runs the full agent only if the cloud Routine left no run-log row today. Kept on purpose (2 Dec 2026): only this account can post to Webex |
 
-Roadmap watch, the roadmap pack, Feedback QA report, the team update and the Boom Boom
-thinking run as cloud Routines on Curaden (`docs/curaden-routines.md`).
+Roadmap watch, the roadmap pack, Feedback QA report, the team update and Boom Boom
+run as cloud Routines on Curaden (`docs/curaden-routines.md`). Boom Boom no longer
+uses Webex at all (2 Dec 2026: it delivers in Jira). The old Personal task "Boom Boom
+Derek" (08:45) is retired: its prompt logs `no-op`; switch it off when you're there.
 
 
 ## PC runs
@@ -76,11 +77,10 @@ between sessions and accounts, so more than one copy can fire for the same slot
      and say so in the Courier note.
    - Posted → Status `Posted`, **Posted at** now. Failed after the skill's retries →
      Status stays `Queued`, Courier note with the reason (3 failed runs → `Failed`).
-   - Boom Boom rows: before posting, check the space for replies since the row was
-     written that answer an item; if one does, set the row to `Held`, Courier note
-     "team replied since; say boom boom to refresh", and tell Sean once.
-   - After a Boom Boom post, add "posted {HH:MM} in {space}" to the ping history on
-     Derek's page. Never post from old local `.boom-boom-derek/outbox/` files.
+   - Boom Boom rows (Agent `boom-boom-derek`): never post them. Boom Boom delivers in
+     Jira since 2 Dec 2026, so such a row is old: set it to `Dropped` with Courier note
+     "Boom Boom moved to Jira". Never post from old local `.boom-boom-derek/outbox/`
+     files.
 3. **Webex Sweep.** Run `agents/webex-sweep.md` as its spec says (window from its last
    run-log row; Inbox log rows, triage tasks in BOB App › Webex inbox, Asana
    comments, its "New in Jira" note in the common chat). A space it can't read →
@@ -93,6 +93,5 @@ between sessions and accounts, so more than one copy can fire for the same slot
 ### Manual PC runs
 
 "post it" (posts a Held team-update or meeting-recap row now, same as the courier), "send QA report",
-"roadmap watch", "boom boom" and "meeting notes" work from any session on the PC; the
-Webex part follows the courier's steps 1–2. Start with the paste-once prompt's fetch
+"roadmap watch" and "meeting notes" work from any session on the PC; the Webex part follows the courier's steps 1–2. Start with the paste-once prompt's fetch
 step, read the agent's spec, and end like every PC run (run-log row, no spec edits).

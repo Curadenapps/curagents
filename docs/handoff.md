@@ -25,9 +25,13 @@ and of the specs. What changed, in one PR:
   optional sources are skipped with a line, `partial` only when roadmap or Jira fail.
 - **Run-log check** moved into `agents/orchestrator.md` §6a and now writes its own row
   (before, nothing showed it ran).
-- **Boom Boom PC backup kept:** the Personal task "Boom Boom Derek" (08:45) stays,
-  because only the Personal account can post to Webex (Sean, 2 Dec). It posts only a
-  Queued row and the Marker check stops a second copy.
+- **Boom Boom leaves Webex** (Sean, 2 Dec): it delivers in Jira, one digest comment a
+  day on a standing BA issue (label `boom-boom`, created by its first run) and short
+  nudges on the team's own tickets; detail stays on the Notion page. The Personal PC
+  backup task is retired (its prompt now only logs `no-op`; switch it off when you're
+  at the Personal app). Khanh's Jira account (`khanh.nq`) was found and added: confirm
+  it's him. Jira access from the Curaden cloud works again (2 Dec: 20 open BA tickets
+  read), so item 1 below may be stale.
 - **Fewer tokens per run:** App Support gate first (only that section is read on a
   quiet hour; `RUNTIME.md` rule 6), rarely used App Support sections moved to
   `docs/app-support-reference.md`, the courier steps to `docs/webex-courier.md`,
@@ -117,8 +121,8 @@ Decisions (Sean, 25 Nov):
 - **Gently: no escalation.** Fabian handles it. Issue #97 is closed; Truth Catcher
   doesn't re-escalate it.
 - **Shopify recommendation** (Asana 1219269079724491, Sony Nguyen, due 17 Nov):
-  Phinamic should answer. Boom Boom chases it in the common chat from Thu 26 Nov (noted
-  on its Notion page).
+  Phinamic should answer. Boom Boom chases it from Thu 26 Nov (noted on its Notion page;
+  in its Jira digest since 2 Dec).
 - **Fabian** runs the form requests with his own App Support agent (#101: his runs reach
   Notion through the API, once his key is set up). Sean's App Support covers him only
   while his registry row has no runs, and stops by itself after his first run. He also
@@ -142,8 +146,7 @@ Decisions (Sean, 25 Nov):
 Courier and Boom Boom should run on their own. Open on the Personal PC:
 - Two courier sessions fired for the 25 Nov 09:02 slot. That's fine now: the slot
   claim (RUNTIME step 0) stops the second copy before it opens Webex.
-- The old `boom-boom-derek` PC task still runs (24 and 25 Nov, no double posts). Switch
-  it off.
+- The old `boom-boom-derek` PC task: retired 2 Dec (prompt logs `no-op`). Switch it off.
 - The 17:02 and 08:02 slots are often missed (PC asleep or app closed).
 
 ## Needs Sean (he can't be done by an agent)
@@ -164,7 +167,7 @@ Courier and Boom Boom should run on their own. Open on the Personal PC:
      and meeting summaries, as Sean through Webex OAuth: no bot, no browser, no DOM. Two
      approvals: the Webex org admin enables the MCP server in Control Hub, and Curaden IT
      allows the connector for the Claude org. Then Sean connects it once on the Curaden
-     account, and the courier, Webex Sweep and the Boom Boom post can move into cloud
+     account, and the courier and Webex Sweep can move into cloud
      Routines; the two Personal PC tasks retire after a week of clean runs.
    - Fabian: sign in to Asana (or connect Claude in Chrome) on his PC (the invite run
      was signed out 4 times, 30 Nov – 2 Dec), and set `BOB_ADMIN_AUTO_APPROVE=1` as a

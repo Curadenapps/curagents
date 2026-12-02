@@ -32,7 +32,7 @@ follows this skill. Nothing else changes about who may write what.
 | orchestrator §8 | Section moves by rules M1–M3 and ticked subtasks; the standing task "Orchestrator: board moves to decide" and its subtasks |
 | market-rollout | Structural edits on BOB Market Rollouts `1220436356920176` after Sean says go; routine moves there by directive |
 | practice approvals (`skills/bob-admin`) | Exception subtasks on the owner's "needs you" task; duplicate sign-up tasks on App Tasks |
-| boom-boom-derek | Only on Sean's "delegate it": Derek's closed items as comments or ticks, each with its Webex source |
+| boom-boom-derek | Only on Sean's "delegate it": Derek's closed items as comments or ticks, each with its source |
 | feedback-qa | Only on a human's "promote": one task per promoted point |
 | `skills/dev-triage`, `skills/brand-check` | As those skills say (a dev ticket and an internal task; an `[Agent Audit]` approval comment) |
 
