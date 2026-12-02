@@ -870,10 +870,18 @@ Thursday, and on "invite {task link}" in any session on a PC with `ASANA_TOKEN`.
       Reply here and I'll see it.\n\n{the same line in the request's language, with the
       first name from the Name field, when it isn't English}\n\nFabian</body>` (escape
       `&` as `&amp;`). For a hand-written team comment the same line points to it.
-   5. Check: `GET /tasks/{form task}?opt_fields=followers.email,assignee.gid` shows the
-      follower and assignee, and the App Tasks board (`1200298616652229`)
-      `project_memberships` don't include their gid. Comment "Done: sent (invited
-      {date})" on the Review subtask (when there is one).
+   5. **Move it to Awaiting Feedback** (Fabian, 2 Dec 2026): `POST
+      /sections/1209694559164450/addTask` with `{"data":{"task":"{form task}"}}`,
+      when the task is in Inbox or Refinement (WIP); any other column stays.
+   6. Check: `GET /tasks/{form task}?opt_fields=followers.email,assignee.gid,memberships.section.name`
+      shows the follower, the assignee and Awaiting Feedback, and the App Tasks board
+      (`1200298616652229`) `project_memberships` don't include their gid. Comment
+      "Done: sent (invited {date})" on the Review subtask (when there is one).
+4b. **Hand back** (Fabian, 2 Dec 2026, a safety net for section 4 "When the submitter
+   answers", which the hourly Routine does): every open form task on the board that is
+   assigned to its requester and whose newest comment is from that requester goes back
+   to Fabian (`PUT /tasks/{gid}` with `assignee` `1196321462158324`), with no comment.
+   The hourly Routine then reads the answer as usual.
 5. **Anything unexpected** (an API error, the address rejected, they turn up as a
    board member): don't go on with that task. Comment "Invite failed: {reason}. Please
    add them by hand (+ next to the avatars, untick 'Also invite to project')." on the
@@ -881,7 +889,7 @@ Thursday, and on "invite {task link}" in any session on a PC with `ASANA_TOKEN`.
    and go on with the next.
 6. **Run log.** One row as `RUNTIME.md` describes: Agent `app-support`, Where `PC`,
    Account `Fabian`, Outcome `ok` / `partial` / `failed` / `no-op`, Summary "{n}
-   invited, {m} failed". No names or emails.
+   invited, {k} handed back, {m} failed". No names or emails.
 
 Hard limits: only addresses from the form's `Email address` field, only for a Review
 subtask the owner ticked or a comment a team member wrote by hand, only that one task
