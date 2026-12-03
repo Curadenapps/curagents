@@ -194,6 +194,8 @@ export class TitleScreen implements Screen {
   reveal(sound = true) {
     if (this.revealed) return; this.revealed = true;
     this.el.classList.add('is-revealed'); if (sound) this.g.audio.sfx('clink', { vol: 0.5, pitch: 1.2 });
+    // the tap that opened the menu must not also press the item under the finger
+    this.menu.style.pointerEvents = 'none'; setTimeout(() => { this.menu.style.pointerEvents = ''; }, 450);
     this.g.input.clear();
   }
   leave(fn: () => void) { if (this.leaving >= 0) return; this.leaving = 0; this.el.classList.add('is-leaving'); this.pending = fn; }

@@ -32,6 +32,9 @@ export class Input {
   axisX = 0; axisY = 0;
   usingPad = false;
   lastKey = '';
+  private lastTouch = -1e9;
+  /** The latest Confirm came from a tap on the screen (not a key or a button). Menus ignore it: their items are tapped directly. */
+  confirmFromTap = false;
   /** Keyboard layout; main.ts keeps it in step with the setting. */
   layout: Layout = 'zxc';
   private keys(code: string) { return LAYOUTS[this.layout]?.[code] ?? LAYOUTS.zxc[code]; }
@@ -48,11 +51,22 @@ export class Input {
       if (!acts) return;
       if (e.code === 'Space' || e.code.startsWith('Arrow') || e.code === 'Tab') e.preventDefault();
       if (e.repeat) return;
+      if (acts.includes('confirm')) this.confirmFromTap = false;
       for (const a of acts) { this.down.add(a); this.pending.add(a); }
     });
     target.addEventListener('keyup', (e) => { const acts = this.keys(e.code); if (acts) for (const a of acts) this.down.delete(a); });
     target.addEventListener('blur', () => { this.down.clear(); this.touchClear(); });
+    // Touch: a tap anywhere outside the on-screen controls and real buttons counts as Confirm, so "Tap to start",
+    // dialogue and the ending advance on phones. iPhones only send the follow-up mouse events to clickable elements,
+    // so this listens to pointer events; the mouse events a tap also produces on Android are ignored below.
+    target.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+      this.lastTouch = performance.now(); this.usingTouch = true; this.usingPad = false;
+      if ((e.target as HTMLElement)?.closest?.('.touch .t-btn, .touch .t-zone, #ui button, #ui input, #ui a, #ui .ui-item, #ui [data-card], #ui .step')) return;
+      this.pending.add('confirm'); this.confirmFromTap = true;
+    }, { capture: true });
     target.addEventListener('mousedown', (e) => {
+      if (performance.now() - this.lastTouch < 900) return; // the mouse event a touch tap also fires
       if ((e.target as HTMLElement)?.closest?.('#ui button, #ui input, #ui a')) return;
       // left = slash, right = interdental shot (hold to draw; Up + right = Rinse), middle = refill size
       const a: Action = e.button === 2 ? 'spell' : e.button === 1 ? 'size' : 'attack'; this.down.add(a); this.pending.add(a); if (a === 'spell') this.spellFromMouse = true;

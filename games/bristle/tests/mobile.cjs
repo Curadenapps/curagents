@@ -56,6 +56,24 @@ const PERSONAS = {
     check(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs[0] : '')); await ctx.close();
   }
 
+  console.log('iPhone-style taps (pointer events only, no mouse events)');
+  {
+    const { pg, errs, ctx } = await page(b, 'iPhone 13 landscape', FILE);
+    const tapOnly = (x, y) => pg.evaluate(([x, y]) => { const el = document.elementFromPoint(x, y) || document.body;
+      for (const t of ['pointerdown', 'pointerup']) el.dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true })); }, [x, y]);
+    await wait(pg, 1.5); await tapOnly(420, 200); await wait(pg, 0.8);
+    check(await pg.evaluate(() => document.querySelector('.title-scr')?.classList.contains('is-revealed') ?? false), 'a tap on "Tap to start" opens the title menu');
+    await pg.goto(FILE + '?room=crown-gate&god'); await pg.waitForTimeout(1200);
+    await pg.evaluate(() => { window.__wait = (s) => new Promise((r) => { const g = window.BRISTLE.g, t0 = g.time; const f = () => (g.time - t0 >= s ? r() : requestAnimationFrame(f)); f(); }); });
+    await wait(pg, 2.5);
+    await pg.evaluate(() => { window.BRISTLE.g.save.flags['met-derek'] = true; window.BRISTLE.g.ui.talk('derek'); });
+    await wait(pg, 1.5); const t0 = await pg.evaluate(() => document.querySelector('.dlg-text')?.textContent ?? '');
+    for (let i = 0; i < 3; i++) { await tapOnly(420, 120); await wait(pg, 0.5); }
+    const choices = await pg.evaluate(() => document.querySelectorAll('.dlg-choices.is-on .ui-item').length);
+    check(t0.length > 0 && choices > 0, 'taps advance Derek\'s dialogue to the choices');
+    check(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs[0] : '')); await ctx.close();
+  }
+
   for (const [name, run] of Object.entries(PERSONAS)) {
     console.log('persona: ' + name);
     const { pg, errs, ctx } = await page(b, 'iPhone 13 landscape', FILE + '?room=crown-gate&god');

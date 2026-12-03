@@ -77,6 +77,7 @@ export class List {
     if (dy) { let j = this.i; for (let k = 0; k < this.items.length; k++) { j = (j + dy + this.items.length) % this.items.length; if (!this.items[j].disabled) break; } if (j !== this.i) this.focus(j); }
     const it = this.items[this.i]; if (!it) return false;
     if (dx < 0 && it.left) it.left(); if (dx > 0 && it.right) it.right();
+    if (inp.confirmFromTap && inp.pressed('confirm', 0)) inp.consume('confirm'); // a stray screen tap: items are tapped directly
     if (confirmTap(inp) || inp.tap('interact')) { if (!it.disabled && it.confirm) { it.confirm(); return true; } }
     return false;
   }
