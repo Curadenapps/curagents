@@ -177,12 +177,37 @@ and Sean has no PC task for it ("I cannot handle this many agents").
   run, or Sean or Fabian in a session. **"my support requests"** limits a run to the
   operator's own requests.
 
+### Vacation cover: Janine, 4 – 22 Dec 2026 (Fabian, 3 Dec 2026)
+
+Fabian is away from Friday 4 Dec 2026 and back on Monday 4 Jan 2027; Sean is away
+too; the company is closed 24 Dec – 4 Jan. Every run, Sean's Friday cover runs
+included, picks the owner by today's date (Zurich):
+
+| Dates | Owner for Review, held and reminder subtasks and for hand-back | What goes out |
+|-------|------|------|
+| **4 – 22 Dec 2026** | **Janine Simone** (`1198201784164499`) | As usual: standard replies go straight out; the rest waits on a Review subtask for Janine. She ticks it (= send) or comments "skip". Replies still use Fabian's voice file and sign-off |
+| **23 Dec 2026 – 3 Jan 2027** | **Fabian** (back 4 Jan) | Standard replies go straight out. Every other new request gets one line, posted without a Review, in the request's language: "Thanks for your message. We're closed until 4 January and will get back to you then." plus the voice file's sign-off, and the request waits. No reminders in this window (the 5-day clock pauses) |
+| **From 4 Jan 2027** | **Fabian** | As usual |
+
+- **Review subtasks for Janine** stay under "App Support: needs you (Fabian)" but are
+  assigned to Janine, so they show in her My Tasks. Fabian told her to leave anything
+  assigned to him alone, so nothing new for her may be assigned to Fabian.
+- **"Fabian: change in BOB Admin" subtasks** stay with Fabian: Janine has no BOB Admin.
+  The requester waits; the reply holding it says we'll make the change in January.
+- **Handover** (done by every invite run, "Invite run" step 4c): from 4 Dec to 22 Dec,
+  open form tasks on the board and open Review / held subtasks (on "App Support: needs
+  you (Fabian)" and "(Sean)") that are assigned to Fabian or Sean go to Janine. From
+  23 Dec on, open board tasks and those subtasks assigned to Janine go back to Fabian.
+  "{Owner}: change in {system}" subtasks are never moved.
+- The invite run runs in the cloud for this (Routine "App Support invites (cloud)"),
+  so nothing depends on Fabian's PC while he's away.
+
 ### What runs where
 
 | Run | Account | When (Zurich) | Does |
 |-----|---------|---------------|------|
 | **App Support (Fabian)**: cloud Routine | Fabian's | Hourly 07:20–19:20, Mon–Thu | Everything in "Scheduled run", for every request |
-| **App Support invites (Fabian)**: desktop-app scheduled task on Fabian's PC | Fabian's | 09:10, 13:10 and 16:10, Mon–Thu | Adds the submitters whose Review subtask was ticked ("Invite run") |
+| **App Support invites (cloud)**: cloud Routine, `ASANA_TOKEN` in its environment | Fabian's | 09:10, 13:10 and 16:10, Mon–Fri | Adds the submitters whose Review subtask was ticked, hands back, cover handover ("Invite run"). Replaced the desktop task "App Support invites (Fabian)" on 3 Dec 2026, which is paused, so nothing depends on Fabian's PC |
 | **App Support (Curaden)**: cloud Routine | Sean's Curaden account | Hourly 07:50–19:50, **Fridays only** | Sean's Friday cover (below) |
 | **Support sweep (Fabian)**: Windows scheduled task on Fabian's PC, `bob-support sweep --all --post --close-solved --scheduled` (`skills/bob-support`) | Fabian's Admin Console sign-in and Asana token | Hourly 07:30–19:30, Mon–Thu | Looks every open request on the board up in the Admin Console (`--all`, Fabian owns them all), **read-only**, and leaves the facts in Asana: a comment on the "Fabian: change in BOB Admin" subtask, or an "Admin Console check" subtask on the form task (no email addresses), only when they changed. Closes an **Awaiting Feedback** ticket on its own when the requester has signed in to BOB **after** sending it (registration, activation and login requests; account active, temporary password replaced, practice active; Fabian, 25 Nov), with the reason in the check note. Never changes the Admin Console and never writes to a requester |
 
