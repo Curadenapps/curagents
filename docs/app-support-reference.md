@@ -40,22 +40,26 @@ details himself.
 
 ## Invite run (Fabian's PC)
 
+(Heading kept for links. Since 3 Dec 2026 it runs in the cloud.)
+
 Adds a submitter to their form task. Since 2 Dec 2026 it uses the Asana REST API with
-Fabian's personal token (`ASANA_TOKEN`, Windows user variable, the one `bob-support`
-uses), **no browser**: the browser version stopped whenever Asana got signed out
-(app restart, expired session), which happened most weeks. The connector can't do it
-(`add_followers` with an email → "Not a valid actor ID"), but the REST API can in two
-calls (tested 2 Dec 2026 on six tasks). It runs as a desktop-app scheduled task on
-Fabian's PC, "App Support invites (Fabian)", at 09:10, 13:10 and 16:10 Monday to
-Thursday, and on "invite {task link}" in any session on a PC with `ASANA_TOKEN`. Each run:
+Fabian's personal token (`ASANA_TOKEN`, the one `bob-support` uses), **no browser**:
+the browser version stopped whenever Asana got signed out (app restart, expired
+session), which happened most weeks. The connector can't do it (`add_followers` with
+an email → "Not a valid actor ID"), but the REST API can in two calls (tested 2 Dec
+2026 on six tasks). Since 3 Dec 2026 it runs as the cloud Routine **"App Support
+invites (cloud)"** on Fabian's account at 09:10, 13:10 and 16:10 Zurich, Monday to
+Friday, with `ASANA_TOKEN` and `NOTION_API_KEY` in the Routine's environment and
+`app.asana.com` and `api.notion.com` allowed in its network access, so it never
+depends on Fabian's PC (the desktop task "App Support invites (Fabian)" is paused).
+"invite {task link}" in any session with `ASANA_TOKEN` runs it for one task. Each run:
 
 1. **Switch.** Read the Agent registry row "App Support (Fabian)" (`RUNTIME.md`, "The
    switch"). If its Account isn't `Fabian`, log `no-op` and stop.
-2. **Token.** Read `ASANA_TOKEN` from the process environment, else from the Windows
-   user scope (`[Environment]::GetEnvironmentVariable("ASANA_TOKEN","User")`). Never
-   print it. Missing, or `GET /users/me` fails: `PushNotification` once ("ASANA_TOKEN
-   missing or expired: run `bob-support setup`, and the next invite run catches up."),
-   log `failed` ("Asana token") and stop.
+2. **Token.** Read `ASANA_TOKEN` from the environment (on a Windows PC also the user
+   scope, `[Environment]::GetEnvironmentVariable("ASANA_TOKEN","User")`). Never print
+   it. Missing, or `GET /users/me` fails: log `failed` ("Asana token") and say so in
+   the final message (on a PC also `PushNotification`), and stop.
 3. **Find the approved ones** with the connector: the subtasks of each "App Support:
    needs you" task (search it as in "Scheduled run" step 5), completed in the last 14
    days. An `Invite:` subtask is a standard reply the hourly run already posted and
@@ -74,8 +78,8 @@ Thursday, and on "invite {task link}" in any session on a PC with `ASANA_TOKEN`.
    (bob-admin)") are invited like any form task, both on a ticked Review and on a
    hand-written team comment. Their `Email address` line is the form email.
 4. **Invite**, one task at a time, through `https://app.asana.com/api/1.0` with the
-   header `Authorization: Bearer {token}` (PowerShell `Invoke-RestMethod`; send JSON as
-   UTF-8 bytes so accents survive):
+   header `Authorization: Bearer {token}` (curl or Python in the cloud, `Invoke-RestMethod`
+   on a PC; send JSON as UTF-8 so accents survive; never echo the header):
    1. `POST /workspaces/1171371475355741/addUser` with `{"data":{"user":"{email}"}}`
       (the email exactly as in the form). It returns the person's user gid; an outside
       address becomes a workspace guest, and someone already in Asana just comes back.
@@ -99,16 +103,26 @@ Thursday, and on "invite {task link}" in any session on a PC with `ASANA_TOKEN`.
 4b. **Hand back** (Fabian, 2 Dec 2026, a safety net for section 4 "When the submitter
    answers", which the hourly Routine does): every open form task on the board that is
    assigned to its requester and whose newest comment is from that requester goes back
-   to Fabian (`PUT /tasks/{gid}` with `assignee` `1196321462158324`), with no comment.
-   The hourly Routine then reads the answer as usual.
+   to the owner for today (`agents/app-support.md` "Vacation cover": Janine
+   `1198201784164499` from 4 to 22 Dec 2026, otherwise Fabian `1196321462158324`) with
+   `PUT /tasks/{gid}` and `assignee`, with no comment. The hourly Routine then reads the
+   answer as usual.
+4c. **Cover handover** ("Vacation cover"), REST, no comments: from 4 to 22 Dec 2026,
+   every open task on the board (`1200298616652229`, not in Done or Archived/Rejected)
+   assigned to Fabian or Sean, and every open subtask of "App Support: needs you
+   (Fabian)" or "(Sean)" assigned to Fabian or Sean whose name doesn't contain
+   ": change in", goes to Janine (`1198201784164499`). From 23 Dec 2026 on, the same
+   tasks and subtasks assigned to Janine go back to Fabian. Board tasks only; nothing
+   outside the board and those two "needs you" tasks is touched.
 5. **Anything unexpected** (an API error, the address rejected, they turn up as a
    board member): don't go on with that task. Comment "Invite failed: {reason}. Please
    add them by hand (+ next to the avatars, untick 'Also invite to project')." on the
    Review subtask (or tell Fabian in the run summary when there's none), reopen it,
    and go on with the next.
-6. **Run log.** One row as `RUNTIME.md` describes: Agent `app-support`, Where `PC`,
-   Account `Fabian`, Outcome `ok` / `partial` / `failed` / `no-op`, Summary "{n}
-   invited, {k} handed back, {m} failed". No names or emails.
+6. **Run log.** One row as `RUNTIME.md` describes: Agent `app-support`, Where `Cloud`
+   (or `PC` for a session), Account `Fabian`, Outcome `ok` / `partial` / `failed` /
+   `no-op`, Summary "{n} invited, {k} handed back, {h} handed over, {m} failed". No
+   names or emails.
 
 Hard limits: only addresses from the form's `Email address` field, only for a Review
 subtask the owner ticked or a comment a team member wrote by hand, only that one task
