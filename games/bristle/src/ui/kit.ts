@@ -114,13 +114,14 @@ export function wordmark(cls = 'wordmark') {
 }
 
 export type KeyAction = 'confirm' | 'back' | 'move' | 'jump' | 'attack' | 'spell' | 'dash' | 'interact' | 'focus' | 'size' | 'up' | 'down' | 'rinse';
-export const KEY_NAMES: Record<'zxc' | 'qwer' | 'pad', Record<KeyAction, string>> = {
+export const KEY_NAMES: Record<'zxc' | 'qwer' | 'pad' | 'touch', Record<KeyAction, string>> = {
   zxc: { confirm: 'Enter', back: 'Esc', move: '← →', jump: 'Z', attack: 'X', spell: 'V', dash: 'C', interact: 'S', focus: 'A', size: 'D', up: '↑', down: '↓', rinse: '↑ + V' },
   qwer: { confirm: 'Enter', back: 'Esc', move: 'A / D', jump: 'Space', attack: 'Q', spell: 'E', dash: 'Shift', interact: 'G', focus: 'F', size: 'T', up: 'W', down: 'S', rinse: 'R' },
+  touch: { confirm: 'tap', back: 'Pause', move: 'the stick', jump: 'Jump', attack: 'Slash', spell: 'Shot', dash: 'Dash', interact: 'stick up', focus: 'Heal', size: 'the size badge', up: 'stick up', down: 'stick down', rinse: 'stick up + Shot' },
   pad: { confirm: 'A', back: 'B', move: 'Left stick', jump: 'A', attack: 'X', spell: 'Y', dash: 'RB', interact: 'Up', focus: 'LB', size: 'R3', up: 'Up', down: 'Down', rinse: 'Up + Y' },
 };
 /** Keyboard (for the chosen layout) or gamepad name for an action, for hints and cards. */
 export function keyName(g: GameCore, a: KeyAction) {
-  const set = g.input.usingPad ? 'pad' : ((g.save.settings as any).layout === 'qwer' ? 'qwer' : 'zxc');
+  const set = g.input.usingTouch ? 'touch' : g.input.usingPad ? 'pad' : ((g.save.settings as any).layout === 'qwer' ? 'qwer' : 'zxc');
   return KEY_NAMES[set][a];
 }

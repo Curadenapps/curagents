@@ -20,6 +20,24 @@ Read this first when you pick BRISTLE up in a new session. Sean asked: do not bu
 - Ownership: Sean says BRISTLE is his own idea, built for himself and possibly Phinamic, not for Curaden. Keep it
   modular so it can be pitched to other oral-care brands.
 
+## Phones (built 3 Dec 2026)
+
+- **On-screen controls** (`src/ui/touch.ts`): a floating thumb stick on the left half; Jump, Slash, Dash, Shot and Heal
+  buttons on the right; pause top right. They drive the same actions as the keyboard (`Input.touch`), so every combo
+  works (hold Slash for Deep Clean or Circle Stroke, stick up + Slash for Rising Sweep, hold Shot to draw). Shown in
+  play when Settings > Touch controls is On, or on Auto once the screen is touched; hidden in menus. Hints name the
+  buttons while you play by touch.
+- Landscape only: portrait touch screens show a "turn your phone sideways" card. The first tap asks for full screen and
+  a landscape lock where the browser allows it. Safe-area insets keep the game clear of notches; menus are compact on
+  short screens. Quality steps down on its own when frames run slow (off once Quality is chosen in Settings).
+- `node tests/mobile.cjs`: an emulated iPhone in landscape, driven only by touch: title -> New Game, four synthetic
+  players (idle, masher, edge sweeper, hesitant; from OpenGame's mobile gates, github.com/nexu-io/opengame,
+  Apache-2.0) with no page errors, NaN or overflow, the pause button, and the portrait card.
+- **Next (planned, not built):** wrap the web build as iOS and Android apps with Capacitor (haptics, saves kept
+  across updates, store icons), then TestFlight / Play internal testing via Phinamic's developer accounts.
+  OpenGame itself was reviewed and not adopted: it targets Chinese mini-game platforms and ad networks, not the
+  App Store or Google Play.
+
 ## Run and check
 
 ```

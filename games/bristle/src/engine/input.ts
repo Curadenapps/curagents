@@ -20,6 +20,11 @@ const PAD: Record<number, Action[]> = { 0: ['jump', 'confirm'], 1: ['dash', 'bac
 export class Input {
   private down = new Set<Action>();
   private padDown = new Set<Action>();
+  private touchDown = new Set<Action>(); // on-screen controls (src/ui/touch.ts)
+  /** True while the on-screen touch controls drive the game; hints then name the buttons. */
+  usingTouch = false;
+  /** On-screen thumb stick, -1..1 each (0 when untouched). */
+  touchAx = 0; touchAy = 0;
   private pressT = new Map<Action, number>(); // time of last press
   private consumed = new Map<Action, number>();
   private pending = new Set<Action>(); // presses since the last poll; stamped with the poll time
@@ -39,14 +44,14 @@ export class Input {
 
   constructor(target: Window = window) {
     target.addEventListener('keydown', (e) => {
-      const acts = this.keys(e.code); this.lastKey = e.code; this.usingPad = false; if (acts?.includes('spell')) this.spellFromMouse = false;
+      const acts = this.keys(e.code); this.lastKey = e.code; this.usingPad = false; this.usingTouch = false; if (acts?.includes('spell')) this.spellFromMouse = false;
       if (!acts) return;
       if (e.code === 'Space' || e.code.startsWith('Arrow') || e.code === 'Tab') e.preventDefault();
       if (e.repeat) return;
       for (const a of acts) { this.down.add(a); this.pending.add(a); }
     });
     target.addEventListener('keyup', (e) => { const acts = this.keys(e.code); if (acts) for (const a of acts) this.down.delete(a); });
-    target.addEventListener('blur', () => { this.down.clear(); });
+    target.addEventListener('blur', () => { this.down.clear(); this.touchClear(); });
     target.addEventListener('mousedown', (e) => {
       if ((e.target as HTMLElement)?.closest?.('#ui button, #ui input, #ui a')) return;
       // left = slash, right = interdental shot (hold to draw; Up + right = Rinse), middle = refill size
@@ -76,11 +81,18 @@ export class Input {
     if (ax < -0.3) now.add('left'); if (ax > 0.3) now.add('right'); if (ay < -0.5) now.add('up'); if (ay > 0.5) now.add('down');
     for (const a of now) if (!this.padDown.has(a)) { this.pressT.set(a, time); this.usingPad = true; this.mouseAim = false; }
     this.padDown = now;
-    const k = (a: Action) => this.down.has(a) || now.has(a);
-    this.axisX = ax || (k('right') ? 1 : 0) - (k('left') ? 1 : 0);
-    this.axisY = ay || (k('down') ? 1 : 0) - (k('up') ? 1 : 0);
+    const k = (a: Action) => this.down.has(a) || now.has(a) || this.touchDown.has(a);
+    this.axisX = ax || this.touchAx || (k('right') ? 1 : 0) - (k('left') ? 1 : 0);
+    this.axisY = ay || this.touchAy || (k('down') ? 1 : 0) - (k('up') ? 1 : 0);
   }
-  held(a: Action) { return this.down.has(a) || this.padDown.has(a); }
+  held(a: Action) { return this.down.has(a) || this.padDown.has(a) || this.touchDown.has(a); }
+  /** Press or release an action from the on-screen controls. A press is buffered like a key press. */
+  touch(a: Action, down: boolean) {
+    this.usingTouch = true; this.usingPad = false; this.mouseAim = false;
+    if (down) { if (!this.touchDown.has(a)) { this.touchDown.add(a); this.pending.add(a); } } else this.touchDown.delete(a);
+  }
+  /** Release every on-screen control (finger lifted off the screen, controls hidden, or the page lost focus). */
+  touchClear() { this.touchDown.clear(); this.touchAx = 0; this.touchAy = 0; }
   /** True if `a` was pressed within the last `buffer` seconds and not yet consumed. */
   pressed(a: Action, buffer = 0) {
     const t = this.pressT.get(a); if (t === undefined) return false;
@@ -90,5 +102,5 @@ export class Input {
   consume(a: Action) { const t = this.pressT.get(a); if (t !== undefined) this.consumed.set(a, t); }
   /** Pressed this frame (no buffer) and consume it. Handy for menus. */
   tap(a: Action) { if (this.pressed(a, 0)) { this.consume(a); return true; } return false; }
-  clear() { this.down.clear(); this.pending.clear(); for (const [a, t] of this.pressT) this.consumed.set(a, t); }
+  clear() { this.down.clear(); this.touchDown.clear(); this.pending.clear(); for (const [a, t] of this.pressT) this.consumed.set(a, t); }
 }

@@ -1,5 +1,6 @@
 // Title: an atmospheric night over Ivoria drawn on the game's own canvases (so it gets the light, bloom and
 // grain of the post chain), with the logo and menu as DOM on top.
+import { touchCapable } from './touch';
 import type { GameCore } from '../game/game';
 import { DEFAULT_GRADE } from '../engine/post';
 import { TAU, clamp, easeOut, hash2 } from '../engine/math';
@@ -165,7 +166,7 @@ export class TitleScreen implements Screen {
   constructor(private g: GameCore, private hooks: TitleHooks, skipPress = false) {
     const word = h('h1', { class: 'logo-word', 'aria-label': 'Bristle' });
     'BRISTLE'.split('').forEach((ch, i) => word.append(h('span', { style: `--i:${i}`, text: ch })));
-    this.press = h('div', { class: 'title-press', text: 'Press any key' });
+    this.press = h('div', { class: 'title-press', text: touchCapable() ? 'Tap to start' : 'Press any key' });
     this.menu = h('nav', { class: 'menu title-menu', 'aria-label': 'Main menu' });
     this.el = h('div', { class: 'scr title-scr' },
       h('div', { class: 'logo' }, word, h('div', { class: 'logo-rule' }), h('div', { class: 'logo-sub', text: 'Knight of the Crown' })),
