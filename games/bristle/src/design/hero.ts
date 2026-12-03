@@ -87,13 +87,15 @@ export interface OrderArt {
   back?(c: Ctx, p: RigPose): void; offhand?(c: Ctx, p: RigPose): void; chest(c: Ctx, p: RigPose): void;
   weapon?(c: Ctx, p: RigPose): void; front?(c: Ctx, p: RigPose): void; shoulders?(c: Ctx, p: RigPose): void;
   helm(c: Ctx, p: RigPose): void; glow(c: Ctx, p: RigPose, halo: HaloFn): void;
+  skin?: string;                       // bare-hand glove colour (default enamel white)
+  collar?(c: Ctx, p: RigPose): void;   // drawn instead of the orchid collar
 }
 function arm(ctx: Ctx, from: V2, to: V2, col: string, w: number, bend: number) {
   const mx = (from[0] + to[0]) / 2 + bend, my = (from[1] + to[1]) / 2 + Math.abs(bend) * 0.4;
   ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(from[0], from[1]); ctx.quadraticCurveTo(mx, my, to[0], to[1]); ctx.stroke();
 }
-function hand(ctx: Ctx, at: V2, gauntlet: boolean, dark = false) {
-  if (!gauntlet) { ctx.fillStyle = dark ? KE.shade : KE.base; ctx.beginPath(); ctx.arc(at[0], at[1], 2.6, 0, TAU); ctx.fill(); ctx.strokeStyle = KE.stroke; ctx.lineWidth = 0.7; ctx.stroke(); return; }
+function hand(ctx: Ctx, at: V2, gauntlet: boolean, dark = false, skin?: string) {
+  if (!gauntlet) { ctx.fillStyle = skin ? (dark ? mix(skin, '#000000', 0.18) : skin) : dark ? KE.shade : KE.base; ctx.beginPath(); ctx.arc(at[0], at[1], 2.6, 0, TAU); ctx.fill(); ctx.strokeStyle = KE.stroke; ctx.lineWidth = 0.7; ctx.stroke(); return; }
   plate(ctx, fnPath((p) => p.roundRect(at[0] - 2.8, at[1] - 2.7, 5.6, 5.4, 1.9)), dark ? { base: KE.shade, shade: KE.deep, sx: at[0] + 1, sy: at[1] - 1, sr: 3 } : { sx: at[0] + 1, sy: at[1] - 1, sr: 3.4 });
   ctx.strokeStyle = 'rgba(120,140,185,0.7)'; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(at[0] - 1.6, at[1] - 0.6); ctx.lineTo(at[0] + 1.8, at[1] - 0.6); ctx.stroke();
 }
@@ -120,13 +122,13 @@ export function drawRig(ctx: Ctx, art: OrderArt, p: RigPose, mode: 'scene' | 'gl
   legs(ctx, art, p);
   ctx.save(); ctx.translate(0, -p.lift);
   const bh: V2 = [p.backHand[0], p.backHand[1] + p.lift * 0.3], fh = p.frontHand;
-  arm(ctx, RIG.back, bh, '#0D1430', 3.8, -2); hand(ctx, bh, art.gauntlet, true); art.offhand?.(ctx, { ...p, backHand: bh });
+  arm(ctx, RIG.back, bh, '#0D1430', 3.8, -2); hand(ctx, bh, art.gauntlet, true, art.skin); art.offhand?.(ctx, { ...p, backHand: bh });
   ctx.fillStyle = KE.cloth; ctx.beginPath(); ctx.roundRect(-7.6, -38, 15.2, 19, 4); ctx.fill();
   art.chest(ctx, p);
   if (hooks.blade) hooks.blade(ctx); else art.weapon?.(ctx, p);
-  arm(ctx, RIG.front, fh, KE.cloth, 4, 1.5); hand(ctx, fh, art.gauntlet);
+  arm(ctx, RIG.front, fh, KE.cloth, 4, 1.5); hand(ctx, fh, art.gauntlet, false, art.skin);
   art.front?.(ctx, p); art.shoulders?.(ctx, p);
-  ctx.fillStyle = B.orchid; ctx.beginPath(); ctx.ellipse(0.5, -38.6, 8.6, 2.2, 0, 0, TAU); ctx.fill();
+  if (art.collar) art.collar(ctx, p); else { ctx.fillStyle = B.orchid; ctx.beginPath(); ctx.ellipse(0.5, -38.6, 8.6, 2.2, 0, 0, TAU); ctx.fill(); }
   head(() => art.helm(ctx, p));
   ctx.restore();
 }
@@ -138,7 +140,10 @@ const VANGUARD_VISOR = poly([-0.5, -48.6, 8.8, -48.6, 8.8, -46.6, 4.6, -46.6, 4.
 const RANGER_SLIT = poly([0.5, -48.4, 9.4, -51.6, 9.6, -49.4, 0.5, -46.6]);
 const LANCER_VISOR = poly([0, -48.4, 10, -48.4, 10, -46.8, 5.6, -46.8, 5.6, -43.4, 4.2, -43.4, 4.2, -46.8, 0, -46.8]);
 const DUELIST_SLIT = fnPath((p) => p.roundRect(-0.5, -46.4, 11.5, 3, 1.5));
-const INITIATE_SLIT = fnPath((p) => p.roundRect(-2.5, -49.4, 13, 3.6, 1.8));
+const INITIATE_SLIT = fnPath((p) => { p.moveTo(-8, -51); p.lineTo(12.5, -51); p.quadraticCurveTo(13, -42.5, 2.2, -42.2); p.quadraticCurveTo(-8.6, -42.5, -8, -51); p.closePath(); });
+/** The Initiate's head: a big glossy tooth crown (two soft cusps, a central fissure), as on the 3 Dec 2026 hero sheet. */
+const INITIATE_HEAD = fnPath((q) => { q.moveTo(-12, -40); q.quadraticCurveTo(-15.4, -52, -13.2, -60); q.quadraticCurveTo(-11, -66.4, -4.6, -64.6); q.quadraticCurveTo(0.6, -62.4, 6, -64.6); q.quadraticCurveTo(12.4, -66.4, 14.4, -60); q.quadraticCurveTo(16.4, -52, 13, -40); q.quadraticCurveTo(11.6, -35.2, 0.5, -35.2); q.quadraticCurveTo(-10.6, -35.2, -12, -40); q.closePath(); });
+const IVORY = { base: '#E6D8C0', shade: '#C9B496', glove: '#E2D3BA', boot: '#D9C8AC' };
 const shield = (c: Ctx, x: number, y: number) => {
   const pr = B.blue, dk = B.blueDark;
   plate(c, fnPath((p) => p.arc(x, y, 9.5, 0, TAU)), { sx: x + 2, sy: y - 2, sr: 9 });
@@ -180,18 +185,30 @@ export const DUELIST_TUFTS = { front: ['#E8519A', '#D8F24A'], back: ['#2A4FBF', 
 export function orderArts(): Record<OrderId, OrderArt> {
   const pr = B.blue, dk = B.blueDark, S = idb.sizes;
   const initiate: OrderArt = {
-    id: 'initiate', name: 'Initiate', line: 'Today\'s hero: a round helm, a plain cloak, a short brush. Where everyone starts.', earned: 'Start of the game, Crown Gate.',
-    stats: { health: 3, speed: 3, reach: 2, guard: 1 }, boot: KE.boot, knees: false, gauntlet: false, hands: { front: [10, -26], back: [-8, -25] }, visor: [5, -48],
-    cape: { color: dk, edge: pr, width: 1 },
-    back(c, p) { if (p.game) return; const q = fnPath((q) => { q.moveTo(-4, -37); q.quadraticCurveTo(-14, -24, -13, -8); q.lineTo(-3, -10); q.quadraticCurveTo(-2, -24, 2, -37); q.closePath(); }); c.fillStyle = dk; c.fill(q); c.strokeStyle = pr; c.lineWidth = 1.2; c.stroke(q); },
-    chest(c) { c.fillStyle = pr; c.beginPath(); c.moveTo(-8, -37); c.quadraticCurveTo(-10, -27, -6.5, -20); c.lineTo(2, -22); c.quadraticCurveTo(3.5, -30, 3, -37.5); c.closePath(); c.fill(); c.fillStyle = '#FFFFFF'; c.fillRect(-6.8, -21.6, 8, 1.4); },
-    weapon(c) { brush(c, 9, -24, 24, { angle: -1.15, handle: B.cerise }); },
-    helm(c) {
-      c.save(); c.translate(0.5, -49.2);
-      const h = fnPath((q) => { q.moveTo(-10, 6); q.quadraticCurveTo(-12, -4, -9.6, -9); q.quadraticCurveTo(-8, -14, -5.2, -11.2); q.quadraticCurveTo(-3.4, -14.2, -1.2, -11.4); q.quadraticCurveTo(1, -13.8, 3.2, -11.2); q.quadraticCurveTo(5.8, -14.4, 8.2, -10.6); q.quadraticCurveTo(12, -5, 10, 6); q.quadraticCurveTo(8.5, 9.6, 0, 9.8); q.quadraticCurveTo(-8.5, 9.6, -10, 6); q.closePath(); });
-      plate(c, h, { sx: 4, sy: -1, sr: 12, gloss: [4.5, -7.5, 2.6, 1.3] }); c.restore(); c.fillStyle = B.ink; c.fill(INITIATE_SLIT);
+    id: 'initiate', name: 'Initiate', line: 'Today\'s hero: a tooth-crown helm with a wide visor, a blue scarf and cape, a white brush. Where everyone starts.', earned: 'Start of the game, Crown Gate.',
+    stats: { health: 3, speed: 3, reach: 2, guard: 1 }, boot: IVORY.boot, knees: false, gauntlet: false, hands: { front: [10, -26], back: [-8, -25] }, visor: [3, -47],
+    cape: { color: '#3566C0', edge: '#6E9BE0', width: 1.75 }, skin: IVORY.glove,
+    back(c, p) { if (p.game) return; const q = fnPath((q) => { q.moveTo(-4, -37); q.quadraticCurveTo(-15, -24, -14, -7); q.lineTo(-3, -9); q.quadraticCurveTo(-2, -24, 2, -37); q.closePath(); }); c.fillStyle = '#3B6FC6'; c.fill(q); c.strokeStyle = '#6E9BE0'; c.lineWidth = 1.2; c.stroke(q); },
+    chest(c) { c.fillStyle = 'rgba(255,255,255,0.08)'; c.beginPath(); c.roundRect(-6.5, -36, 6, 15, 3); c.fill(); c.fillStyle = '#0B1530'; c.fillRect(-7.4, -22.4, 14.8, 1.6); },
+    collar(c, p) {
+      // the scarf: a soft royal-blue wrap at the neck with a short tail blowing back
+      const sway = (p.sway ?? 0) * 2;
+      c.fillStyle = '#2F5FB8'; c.beginPath(); c.moveTo(-6, -37.6); c.quadraticCurveTo(-12 - sway, -34, -13 - sway, -29); c.quadraticCurveTo(-9, -31.5, -5, -34.5); c.closePath(); c.fill();
+      c.fillStyle = '#3B6FC6'; c.beginPath(); c.ellipse(0.5, -37.4, 9.4, 3.1, 0, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(255,255,255,0.18)'; c.beginPath(); c.ellipse(2.5, -38.4, 5.5, 1, 0, 0, TAU); c.fill();
     },
-    glow(c, p, halo) { visorGlow(c, INITIATE_SLIT, 5, -48, 16, halo, p.open ?? 1); },
+    weapon(c) { brush(c, 9, -24, 24, { angle: -1.15, handle: '#F3F6FC', filament: '#2B50C8' }); },
+    helm(c) {
+      plate(c, INITIATE_HEAD, { base: IVORY.base, shade: IVORY.shade, sx: 5, sy: -52, sr: 15.5, gloss: [-5.5, -58.5, 3.6, 1.7] });
+      c.strokeStyle = 'rgba(139,184,232,0.95)'; c.lineWidth = 1.3; c.stroke(INITIATE_HEAD);          // the sky-blue rim light
+      c.strokeStyle = 'rgba(170,150,120,0.5)'; c.lineWidth = 0.8; c.beginPath(); c.moveTo(-2.4, -61.6); c.quadraticCurveTo(0.6, -60, 3.6, -61.6); c.stroke(); // the fissure
+      // the visor: one solid glass band, deeper at the bottom, a single soft reflection at the top-front corner
+      const vg = c.createLinearGradient(0, -51, 0, -42.2); vg.addColorStop(0, '#6FD0EA'); vg.addColorStop(1, '#2C8FC0');
+      c.fillStyle = vg; c.fill(INITIATE_SLIT);
+      c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.ellipse(8.5, -49.2, 2.6, 0.8, -0.15, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(20,50,100,0.5)'; c.lineWidth = 0.7; c.stroke(INITIATE_SLIT);
+    },
+    glow(c, p, halo) { visorGlow(c, INITIATE_SLIT, 3, -47, 18, halo, (p.open ?? 1) * 0.7); },
   };
   const vanguard: OrderArt = {
     id: 'vanguard', name: 'Vanguard', line: 'The sword of the Order, master of the brush: the CS 5460 as a two-handed greatsword. Big sweeping strokes.', earned: 'When the Glutton is rinsed away: one of four Orders to choose.',

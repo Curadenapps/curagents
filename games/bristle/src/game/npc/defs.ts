@@ -21,6 +21,7 @@ export const RELICS: { id: keyof GameCore['save']['abilities']; name: string; te
 ];
 
 export const BRUSH_COLOURS: { id: string; name: string; hex: string }[] = [
+  { id: 'white', name: 'Classic white', hex: '#F3F6FC' },
   { id: 'blue', name: BT.name + ' primary', hex: BR.blue },
   { id: 'cerise', name: 'Cerise', hex: '#E31C79' },
   { id: 'lime', name: 'Lime', hex: '#C4D600' },
@@ -53,7 +54,7 @@ const SCRIPTS: Record<string, Script> = {
       { text: 'Rinse at your fingertips now. Up and spell, if I remember the old drills. Mind the furniture.', when: ab('rinse') },
       { text: 'Floss Grip. So you climb walls now. I used to climb walls. Then I discovered stairs.', when: ab('grip') },
       { text: 'Pip sold you a paste tube? Good. Throw it like it owes you shine.', when: (g) => !!g.flag('paste') },
-      { text: 'New colour on the handle. The Film will not notice. I did.', when: (g) => !!g.flag('brush-colour') && g.flag('brush-colour') !== 'blue' },
+      { text: 'New colour on the handle. The Film will not notice. I did.', when: (g) => !!g.flag('brush-colour') && g.flag('brush-colour') !== 'white' },
       { text: 'The towers used to sing when the light hit them. Give them a reason to sing again.', when: notBoss },
       { text: 'The fountain water is free. Everything else in Ivoria costs shine, mostly to Pip.' },
       { text: `A ${BT.name} blade, ${BT.filaments} filaments, the Order's oath. Every one of them still standing. Unlike my knees.` },
@@ -205,7 +206,7 @@ export interface Ware {
 }
 
 const setMaxHp = (g: GameCore, n: number) => { g.save.maxHp = n; if (g.player) { g.player.maxHp = n; applyOrder(g as any); g.player.heal(99); } g.save.hp = n; };
-const ownedColours = (g: GameCore) => String(g.flag('brush-colours-owned') ?? 'blue').split(',').filter(Boolean);
+const ownedColours = (g: GameCore) => String(g.flag('brush-colours-owned') ?? 'white,blue').split(',').filter(Boolean);
 export const colourIndex = { v: 0 }; // the swatch shown in the shop row
 
 export const WARES: Ware[] = [
@@ -223,7 +224,7 @@ export const WARES: Ware[] = [
     price: () => 240, owned: (g) => Number(g.flag('paste')) >= 1, buy: (g) => g.setFlag('paste', 1) },
   { id: 'colour', name: 'Brush Colourway', icon: 'colour', blurb: 'A fresh colour for your brush handle. Purely for looks. Colours you own are free to switch.', pip: 'Very fetching. The Film will not notice. Everyone else will.',
     price: (g) => (ownedColours(g).includes(BRUSH_COLOURS[colourIndex.v].id) ? 0 : 60),
-    owned: (g) => String(g.flag('brush-colour') ?? 'blue') === BRUSH_COLOURS[colourIndex.v].id,
+    owned: (g) => String(g.flag('brush-colour') ?? 'white') === BRUSH_COLOURS[colourIndex.v].id,
     buy: (g) => { const c = BRUSH_COLOURS[colourIndex.v].id, own = ownedColours(g); if (!own.includes(c)) own.push(c); g.setFlag('brush-colours-owned', own.join(',')); g.setFlag('brush-colour', c); } },
   { id: 'ballad', name: `Ballad of the ${BT.orderShort}`, icon: 'scroll', blurb: 'An old song of the Order, copied out by Pip. You can read it in your field notes.', pip: 'Pip wrote it down from memory! Some of the words are even the right ones.',
     price: () => 40, owned: (g) => !!g.flag('lore-ballad'), buy: (g) => g.setFlag('lore-ballad', true) },

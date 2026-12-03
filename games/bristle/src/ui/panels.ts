@@ -166,7 +166,7 @@ export class FieldNotes implements Screen {
   stat(label: string, value: string, note?: string) { return h('div', { class: 'stat' }, h('span', { class: 'stat-label', text: label }), h('span', { class: 'stat-value', text: value }), note ? h('span', { class: 'stat-note', text: note }) : null); }
   knight() {
     const g = this.g, s = g.save, blade = Number(g.flag('blade')) || 0, mins = Math.floor(s.playTime / 60);
-    const colour = BRUSH_COLOURS.find((c) => c.id === String(g.flag('brush-colour') ?? 'blue')) ?? BRUSH_COLOURS[0];
+    const colour = BRUSH_COLOURS.find((c) => c.id === String(g.flag('brush-colour') ?? 'white')) ?? BRUSH_COLOURS[0];
     return h('div', { class: 'stats' },
       this.stat('Enamel', `${g.player?.hp ?? s.hp} / ${s.maxHp}`, 'shards of health'),
       this.stat('Brush-blade', blade ? `Bristle Edge ${blade === 1 ? 'I' : 'II'}` : 'Standard tuft', `${BT.name}, ${BT.filaments} filaments`),
