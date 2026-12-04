@@ -174,8 +174,13 @@ prod. Each run:
    the subtask. Fridays: create it without an assignee; Monday's first run assigns it.
 6. **Duplicate sign-ups.** Run `bob-admin --env prod --json practices duplicates
    --days 14`. For each `strong` group that isn't `internal` and has no task yet
-   (`search_tasks` on App Tasks, Requests & Feedback `1200298616652229` for the
-   group's `key`, open and completed), at most 5 new ones a run:
+   (`search_tasks` on App Tasks, Requests & Feedback `1200298616652229`, open and
+   completed). A key lists the group's practice IDs (`dup:1504-82211`) and grows when
+   a new sign-up joins (`dup:1504-82211-94713`), so an exact key search misses the
+   existing task. Search on each practice ID of the group (`dup key:` notes) and treat
+   a task that shares any ID as the same group: don't open a second one, add a
+   comment on the existing task naming the new practice instead. At most 5 new tasks
+   a run:
    - Read the practices with `bob-admin --env prod --json practices get {id}` for
      the contact details. They go only into the task's notes, never a comment.
    - Create a task on `1200298616652229`, section Inbox `1200681385779294`, assigned
