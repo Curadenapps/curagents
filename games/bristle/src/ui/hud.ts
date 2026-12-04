@@ -12,7 +12,7 @@ export class Hud {
   shown = { hp: 5, shine: 0, fluor: 0 }; hpFlash = 0; shineT = 0;
   constructor(cv: HTMLCanvasElement) { this.cv = cv; this.ctx = cv.getContext('2d')!; }
   areaTitle(text: string, sub = '') { this.title = { text, sub, t: 0 }; }
-  toast(text: string, ms = 3800) { this.toasts.push({ text, t: 0, ms }); if (this.toasts.length > 3) this.toasts.shift(); }
+  toast(text: string, ms = 3800) { if (this.toasts.some((t) => t.text === text)) return; this.toasts.push({ text, t: 0, ms: Math.min(ms, 6000) }); if (this.toasts.length > 3) this.toasts.splice(1, 1); }
   draw(g: GameCore, dt: number) {
     const cv = this.cv, pr = Math.min(window.devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
     const W = Math.round(r.width * pr), H = Math.round(r.height * pr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
@@ -68,14 +68,23 @@ export class Hud {
         const w = 120 * clamp(t / 1.2, 0, 1); c.beginPath(); c.moveTo(vw / 2 - w, vh * 0.3 + 34); c.lineTo(vw / 2 + w, vh * 0.3 + 34); c.stroke(); c.globalAlpha = 1;
       }
     }
-    // toasts
-    c.textAlign = 'center'; c.font = '400 17px ' + FONT; let ty = vh - 70;
-    for (let i = this.toasts.length - 1; i >= 0; i--) {
-      const t = this.toasts[i]; t.t += dt * 1000; if (t.t > t.ms) { this.toasts.splice(i, 1); continue; }
-      const a = clamp(t.t / 250, 0, 1) * clamp((t.ms - t.t) / 400, 0, 1); c.globalAlpha = a;
-      const lines = wrap(c, t.text, Math.min(620, vw - 80)); const h = lines.length * 24 + 18;
-      c.fillStyle = 'rgba(6,14,36,0.82)'; c.beginPath(); c.roundRect(vw / 2 - Math.min(660, vw - 40) / 2, ty - h, Math.min(660, vw - 40), h, 12); c.fill();
-      c.fillStyle = '#E8EEF9'; lines.forEach((l, k) => c.fillText(l, vw / 2, ty - h + 21 + k * 24)); ty -= h + 10; c.globalAlpha = 1;
+    // toasts: one small bar at the top centre (the one place the stats, the pause button and the touch controls leave
+    // free), clear of the knight; the next one waits its turn. Text stays at least ~12.5 css px on small phones.
+    const k = s / pr, fs = Math.max(14, 12.5 / k), lh = fs * 1.35;
+    c.textAlign = 'center'; c.font = '400 ' + fs.toFixed(1) + 'px ' + FONT;
+    const t = this.toasts[0];
+    if (t) {
+      t.t += dt * 1000;
+      if (t.t > t.ms) this.toasts.shift();
+      else {
+        const a = clamp(t.t / 220, 0, 1) * clamp((t.ms - t.t) / 350, 0, 1), maxW = Math.min(440, vw * 0.46);
+        const lines = wrap(c, t.text, maxW), w = Math.min(maxW, Math.max(...lines.map((l) => c.measureText(l).width))) + fs * 2.2, h = lines.length * lh + fs * 0.9, x = vw / 2 - w / 2, y = 14 - (1 - a) * 8;
+        c.globalAlpha = a * 0.9; c.fillStyle = 'rgba(6,14,36,0.62)'; c.beginPath(); c.roundRect(x, y, w, h, h / 2 > 18 ? 14 : h / 2); c.fill();
+        c.strokeStyle = 'rgba(139,184,232,0.28)'; c.lineWidth = 1; c.stroke();
+        c.fillStyle = '#8BB8E8'; c.beginPath(); c.arc(x + fs * 0.75, y + fs * 0.45 + lh / 2, fs * 0.16, 0, TAU); c.fill();
+        c.globalAlpha = a; c.fillStyle = 'rgba(232,238,249,0.92)'; lines.forEach((l, i) => c.fillText(l, vw / 2 + fs * 0.3, y + fs * 0.45 + lh * (i + 0.72)));
+        c.globalAlpha = 1;
+      }
     }
     // content hooks (boss bars...): same scaled space, view size = canvas size / transform scale
     for (const h of g.hudHooks) { c.save(); h(c, g); c.restore(); }

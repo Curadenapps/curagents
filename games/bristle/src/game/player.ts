@@ -13,8 +13,8 @@ import { singleTuft, sonicLance, DUELIST_TUFTS } from '../design/hero';
 
 export const C = { blue: BR.blue, blueDk: BR.blueDark, blue80: BR.blue80, blue60: BR.blue60, sky: '#8BB8E8', white: '#FFFFFF', enamel: '#F3F6FC', enamelShade: '#C7D3EA', ink: '#0A1F44', ink2: '#132B57', cerise: BR.cerise, yellow: '#FCE300', orange: '#FF8200', orchid: '#F277C6', lime: '#C4D600' };
 
-export const BRUSH: Record<string, string> = { cerise: BR.cerise, blue: BR.blue80, lime: '#C4D600', orange: '#FF8200', sky: '#8BB8E8' };
-const brushColour = (g: Game) => BRUSH[String(g.save.flags['brush-colour'] ?? 'cerise')] ?? BRUSH.cerise;
+export const BRUSH: Record<string, string> = { white: '#F3F6FC', cerise: BR.cerise, blue: BR.blue80, lime: '#C4D600', orange: '#FF8200', sky: '#8BB8E8' };
+const brushColour = (g: Game) => BRUSH[String(g.save.flags['brush-colour'] ?? 'white')] ?? BRUSH.white;
 
 const RUN = 300, ACC_G = 5200, ACC_A = 3400, JUMP_V = 830, GRAV_UP = 2500, GRAV_DOWN = 3100, MAX_FALL = 820;
 const COYOTE = 0.09, JUMP_BUF = 0.13, ATK_CD = 0.36, DASH_T = 0.19, DASH_V = 820, DASH_CD = 0.5;
@@ -407,7 +407,7 @@ export class Player extends Actor implements PlayerApi {
     // cloak: verlet chain hanging from the shoulders
     const ax0 = this.x - this.facing * 2, ay0 = this.y - 7 + this.bob * 0.5, wind = -this.vx * 0.012;
     const c = this.cloak; c[0].x = ax0; c[0].y = ay0;
-    for (let i = 1; i < c.length; i++) { const p = c[i], vx = (p.x - p.px) * 0.9, vy = (p.y - p.py) * 0.9; p.px = p.x; p.py = p.y; p.x += vx + wind * dt * 60 * 0.5 - this.facing * 0.15 + Math.sin(this.animT * 3 + i) * 0.04; p.y += vy + 900 * dt * dt; }
+    for (let i = 1; i < c.length; i++) { const p = c[i], vx = (p.x - p.px) * 0.9, vy = (p.y - p.py) * 0.9; p.px = p.x; p.py = p.y; p.x += vx + wind * dt * 60 * 0.5 - this.facing * 0.035 + Math.sin(this.animT * 3 + i) * 0.03; p.y += vy + 1500 * dt * dt; } // hangs at rest, streams back when running
     for (let it = 0; it < 3; it++) for (let i = 1; i < c.length; i++) { const a = c[i - 1], b = c[i], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, k = (d - 4.2) / d; b.x -= dx * k; b.y -= dy * k; }
     void ax;
   }
@@ -495,14 +495,15 @@ export class Player extends Actor implements PlayerApi {
     this.drawBlade(ctx, hx, hy, a, col);
   }
   /** A CURAPROX CS 5460-style brush held at (hx, hy): slim faceted handle, clear neck, compact head, dense filaments. */
-  drawBlade(ctx: CanvasRenderingContext2D, hx: number, hy: number, a: number, col = BRUSH.cerise) {
+  drawBlade(ctx: CanvasRenderingContext2D, hx: number, hy: number, a: number, col = BRUSH.white) {
+    const white = col === BRUSH.white; // the classic white handle carries royal-blue bristles (3 Dec 2026 hero sheet)
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(a);
     ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(-6, -1.9, 24, 3.8, 1.9); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(-4.5, -1.4, 21, 0.9);
     ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(-4.5, 0.7, 21, 0.8);
     ctx.fillStyle = 'rgba(230,240,255,0.85)'; ctx.beginPath(); ctx.moveTo(17, -1.6); ctx.lineTo(25, -2.4); ctx.lineTo(25, 0.6); ctx.lineTo(17, 1.6); ctx.closePath(); ctx.fill();
     ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(24, -2.2, 9.5, 3.4, 1.6); ctx.fill();
-    for (let i = 0; i < 9; i++) { const x = 24.8 + i * 1.0; ctx.strokeStyle = i % 2 ? '#ffffff' : '#dbe8fb'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(x, -2.2); ctx.lineTo(x + (i - 4) * 0.08, -7.4 - (i % 3) * 0.25); ctx.stroke(); }
+    for (let i = 0; i < 9; i++) { const x = 24.8 + i * 1.0; ctx.strokeStyle = white ? (i % 2 ? '#2B50C8' : '#3D66DA') : i % 2 ? '#ffffff' : '#dbe8fb'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(x, -2.2); ctx.lineTo(x + (i - 4) * 0.08, -7.4 - (i % 3) * 0.25); ctx.stroke(); }
     ctx.restore();
   }
   drawEmissive(ctx: CanvasRenderingContext2D, g: Game) {
