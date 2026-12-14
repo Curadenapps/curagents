@@ -1,4 +1,4 @@
-# Handoff: state of curagents (latest section 2 Dec 2026)
+# Handoff: state of curagents (latest section 14 Dec 2026)
 
 Read this after `CLAUDE.md`, `RUNTIME.md` and `dream.md` when you pick up maintenance
 in a new session. Update it (or delete the lines that are done) by PR whenever you
@@ -6,6 +6,16 @@ finish one of the items, so the next session starts from the truth.
 
 
 Older sections (6–23 Nov and the 5 Nov "Where things stand") are in `docs/archive/handoff-history.md`.
+
+## 14 Dec: plan for a leaner system (goals, skillsets, one orchestrator)
+
+Sean wants a heavy restructure when he's back in January: far fewer agents, proper
+skillsets, goals instead of tasks. The proposal is in
+[`docs/restructure-2027.md`](restructure-2027.md): five goals with a goal board in
+Notion, seven skillsets replacing the 11 agents and 16 skills, three agents (by who
+they act as) and four schedules, with one "beat" Routine whose calendar lives in the
+repo. Nothing is built yet: Sean answers the five decisions in its section 9 first.
+Until then, no new agents; new capability goes in `skills/`.
 
 ## 2 Dec (later): emoji signals and the weekly reminder round
 
