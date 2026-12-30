@@ -27,7 +27,7 @@ subagents), so its description and trigger phrases are already listed in every
 session. After adding or renaming a skill run `bash scripts/sync-skill-wrappers.sh`
 (`--check` to verify).
 
-- Work: `feedback-qa`, `curaden-communications`, `market-rollout`, `growth`, `dev-triage`, `uat`
+- Work: `feedback-qa`, `curaden-communications`, `market-rollout`, `growth`, `dev-triage`, `uat`, `idea-pooler` (market and competitor research into rated product ideas; the pool is [`docs/idea-pool.md`](docs/idea-pool.md))
 - Tools and systems: `webex-web` (the only way to work in Webex; load it before any Webex step), `bob-admin`, `bob-support`, `bob-qa` (PC only, the person's own sign-in)
 - Shared rules: `asana-writes` (every Asana write), `emoji-signals` (what reactions mean, the weekly reminder round), `brand-check` (approval gates, clinical claims, Webflow gate), `release` (manual only), `roadmap-pack`, `swarm` (building with subagents)
 

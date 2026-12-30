@@ -14,7 +14,7 @@ tools: Read, Write, AsanaAPI, NotionAPI, JiraAPI, Bash
 trigger:
   # Routing lives in §1 (single source). Where and when each agent runs lives in RUNTIME.md.
   - type: manual
-    phrases: ["run agents", "orchestrate", "what needs attention", "agent status", "dispatch", "inbox check-up", "check the inbox", "what did the agents pick up", "attention swarm", "build swarm", "swarm build", "make a skill for", "add skill", "judge panel", "run-log check"]
+    phrases: ["run agents", "orchestrate", "what needs attention", "agent status", "dispatch", "inbox check-up", "check the inbox", "what did the agents pick up", "attention swarm", "build swarm", "swarm build", "make a skill for", "add skill", "judge panel", "run-log check", "idea pool", "idea pooler", "pool this idea", "idea round"]
   - type: schedule
     cron: "CRON_TZ=Europe/Zurich 45 7 * * 1-5"
     label: 'Claude Routine "Orchestrator daily (Fabian)" while Sean is away (any account may run a copy; the first of the day works, the rest stop), weekdays 07:45: board moves, moves to decide (§8)'
@@ -88,6 +88,7 @@ moved to `skills/swarm`; the run-log check moved here from `RUNTIME.md` (§6a).
 | `do the board moves` / `board moves` | Orchestrator itself, §8 steps 2–4 now (any instance; it still writes its run-log row) |
 | `qa the bob app` / `bob-qa *` / `run the qa scenario` / `smoke test bob` / `check the coach flow` | Orchestrator itself with `skills/bob-qa` (the `bob-qa` CLI). PC only, on Sean's own coach sign-in on test. `qa run smoke` straight away; `qa run coach-loop` and other writes only after Sean's yes for that run; never on prod |
 | `growth plan *` / `acquisition plan *` / `growth review` / `growth pulse` / `content calendar` / `draft post *` / `partner kit *` / `event prep *` / `website check` / `store listing check` / `follow up sign-ups *` / `new experiment *` / `campaign brief *` / `how do we get more clinics` | growth (drafts in BOB Growth only; website and clinical-wording checks via `skills/brand-check`, approved clinics to market-rollout) |
+| `idea pool` / `idea pooler` / `pool this idea: *` / `add to the idea pool` / `idea round` / `new ideas for the app` / `what is the market missing` / `what are competitors doing` / `rate the idea pool` / `where would * fit` / `show the pool` | Orchestrator itself with `skills/idea-pooler` (market and competitor research, 3 to 5 rated ideas a round, fit in BOB or the Curaprox app). Its only write is `docs/idea-pool.md` through a PR; nothing goes to the roadmap, Asana or Jira unless Sean sets an idea to `Promoted`. An idea past the medical-device line (§2 check 7) is flagged, never shortlisted |
 | `sync revolvenote` / `push revolvenote` | curaden-communications › revolvenote-sync |
 | `sync BOB` / `sync jira` | curaden-communications › jira-notion-bob-sync |
 | `brand review` / `check approvals` / `clinical claim check` / `publish to webflow` / `sync assets to webflow` | Orchestrator itself with `skills/brand-check` (dry run first; approvals and publishing only after a yes) |
