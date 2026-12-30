@@ -19,7 +19,7 @@ export class ShopScreen implements Screen {
   private shownShine: number; private t = 0;
   constructor(private g: GameCore, private onClose: () => void) {
     this.shownShine = g.save.shine;
-    const current = String(g.flag('brush-colour') ?? 'blue');
+    const current = String(g.flag('brush-colour') ?? 'white');
     colourIndex.v = Math.max(0, BRUSH_COLOURS.findIndex((c) => c.id === current));
     this.purse = h('div', { class: 'purse' }, h('span', { class: 'purse-gem', 'aria-hidden': 'true' }), h('span', { class: 'purse-n', text: String(g.save.shine) }), h('span', { class: 'purse-l', text: 'shine' }));
     const listEl = h('div', { class: 'shop-list', role: 'listbox', 'aria-label': 'Wares' });
